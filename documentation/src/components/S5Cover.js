@@ -17,14 +17,14 @@ const COPY = {
   pt: {
     eyebrow: 'Nosso modelo mais inteligente',
     p: 'Analise documentos, trabalhe com dados e resolva tarefas complexas. Use no chat ou integre aos seus produtos pela API.',
-    cta1: 'Conhecer o S5', cta1Href: '/pt/modelos',
+    cta1: 'Conhecer o S5', cta1Href: '/pt/s5',
     cta2: 'Começo rápido', cta2Href: '/pt/api/comeco-rapido',
     replay: 'Ver de novo',
   },
   en: {
     eyebrow: 'Our most intelligent model',
     p: 'Analyze documents, work with data, and solve complex tasks. Use it in the chat or integrate it into your products through the API.',
-    cta1: 'Meet S5', cta1Href: '/en/models',
+    cta1: 'Meet S5', cta1Href: '/en/s5',
     cta2: 'Quick start', cta2Href: '/en/api/quick-start',
     replay: 'Replay',
   },

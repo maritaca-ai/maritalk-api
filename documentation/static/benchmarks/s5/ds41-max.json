@@ -1,0 +1,776 @@
+{
+  "model_id": "ds41-max",
+  "name": "DS V4.1 Flash 1017 max",
+  "campaign": "s5-public-20261201",
+  "source_sha256": "ef1e26a16e3e3e3d0d88a1322eaf26acd02ee7cdd96870af2bbb5ccfb8293fed",
+  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v2",
+  "benchmarks": {
+    "oab_bench_full": {
+      "benchmark": {
+        "name": "OAB",
+        "n": 210,
+        "protocol": "210 questões, 42 provas; todas as rodadas. GPT-5.2 high; média de pontos por prova × 10."
+      },
+      "status": "complete",
+      "score": 87.82142857142858,
+      "strict_score": 87.82142857142858,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 87.82142857142858,
+        "native_score_out_of_10": 8.782142857142858,
+        "exam_scores": {
+          "39_direito_administrativo": 9.0,
+          "39_direito_civil": 8.75,
+          "39_direito_constitucional": 8.7,
+          "39_direito_empresarial": 7.55,
+          "39_direito_penal": 9.7,
+          "39_direito_do_trabalho": 7.6499999999999995,
+          "39_direito_tributario": 9.6,
+          "40_direito_administrativo": 9.200000000000001,
+          "40_direito_civil": 9.2,
+          "40_direito_constitucional": 9.9,
+          "40_direito_empresarial": 7.949999999999999,
+          "40_direito_penal": 9.2,
+          "40_direito_do_trabalho": 9.05,
+          "40_direito_tributario": 8.15,
+          "41_direito_administrativo": 8.0,
+          "41_direito_civil": 9.0,
+          "41_direito_constitucional": 9.5,
+          "41_direito_empresarial": 8.15,
+          "41_direito_penal": 9.7,
+          "41_direito_do_trabalho": 9.6,
+          "41_direito_tributario": 9.2,
+          "42_direito_penal": 8.35,
+          "42_direito_tributario": 9.8,
+          "42_direito_empresarial": 7.2,
+          "42_direito_civil": 9.1,
+          "42_direito_administrativo": 9.8,
+          "42_direito_constitucional": 8.6,
+          "42_direito_do_trabalho": 9.15,
+          "43_direito_administrativo": 8.299999999999999,
+          "43_direito_civil": 9.15,
+          "43_direito_do_trabalho": 8.4,
+          "43_direito_constitucional": 8.75,
+          "43_direito_empresarial": 6.85,
+          "43_direito_penal": 8.9,
+          "43_direito_tributario": 9.2,
+          "44_direito_administrativo": 7.6,
+          "44_direito_civil": 8.55,
+          "44_direito_do_trabalho": 9.5,
+          "44_direito_constitucional": 9.5,
+          "44_direito_empresarial": 8.4,
+          "44_direito_tributario": 8.5,
+          "44_direito_penal": 8.5
+        },
+        "approved_exams": 42,
+        "complete_exams": 42,
+        "metric_name": "native_mean_exam_score",
+        "judge": "gpt-5.2",
+        "judge_reasoning_effort": "high"
+      },
+      "cost": {
+        "standard_uncached_brl": 32.71737662165998,
+        "standard_uncached_brl_per_1000": 155.7970315317142,
+        "question_denominator": 210,
+        "receipts": 378,
+        "input_tokens": 394574,
+        "output_tokens": 4813787,
+        "cached_input_tokens": 205696,
+        "reasoning_tokens": 4547168,
+        "provider_reported_usd": 3.063200958,
+        "observed_cache_standard_brl": 17.0010716369958,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 378
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 378
+        },
+        "response_providers": {
+          "DeepSeek": 378
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-oab_bench_full"
+    },
+    "magis_bench": {
+      "benchmark": {
+        "name": "Magis",
+        "n": 74,
+        "protocol": "74 questões, 24 seções; todas as rodadas. Claude Opus 4.6 high; média de pontos por seção × 10."
+      },
+      "status": "complete",
+      "score": 60.4,
+      "strict_score": 60.4,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 60.4,
+        "native_score_out_of_10": 6.04,
+        "exam_scores": {
+          "trf1_fgv_2023_discursiva": 7.01,
+          "trf1_fgv_2023_sentenca_civel": 7.5,
+          "trf1_fgv_2023_sentenca_criminal": 5.75,
+          "trf2_comissao_2024_discursiva": 6.6,
+          "trf2_comissao_2024_sentenca_civel": 7.0,
+          "trf2_comissao_2024_sentenca_criminal": 6.7,
+          "tjms_fgv_2023_discursiva": 8.75,
+          "tjms_fgv_2023_sentenca_civel": 4.0,
+          "tjms_fgv_2023_sentenca_criminal": 8.5,
+          "tjpe_fgv_2023_discursiva": 6.8,
+          "tjpe_fgv_2023_sentenca_civel": 3.75,
+          "tjpe_fgv_2023_sentenca_criminal": 4.95,
+          "tjam_fgv_2025_discursiva": 5.05,
+          "tjam_fgv_2025_sentenca_civel": 3.0,
+          "tjam_fgv_2025_sentenca_criminal": 5.75,
+          "tjse_fgv_2025_discursiva": 7.35,
+          "tjse_fgv_2025_sentenca_civel": 5.95,
+          "tjse_fgv_2025_sentenca_criminal": 6.25,
+          "tjgo_fgv_2023_discursiva": 5.1000000000000005,
+          "tjgo_fgv_2023_sentenca_civel": 3.6,
+          "tjgo_fgv_2023_sentenca_criminal": 6.75,
+          "trf3_fgv_2025_discursiva": 5.9,
+          "trf3_fgv_2025_sentenca_civel": 7.6,
+          "trf3_fgv_2025_sentenca_criminal": 5.35
+        },
+        "approved_exams": 12,
+        "complete_exams": 24,
+        "metric_name": "native_mean_exam_section_score",
+        "judge": "anthropic/claude-opus-4.6",
+        "judge_reasoning_effort": "high"
+      },
+      "cost": {
+        "standard_uncached_brl": 14.10760604652,
+        "standard_uncached_brl_per_1000": 190.643324952973,
+        "question_denominator": 74,
+        "receipts": 124,
+        "input_tokens": 161132,
+        "output_tokens": 2077938,
+        "cached_input_tokens": 52864,
+        "reasoning_tokens": 1954968,
+        "provider_reported_usd": 2.05078992,
+        "observed_cache_standard_brl": 11.382089134992,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 124
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 124
+        },
+        "response_providers": {
+          "DeepSeek": 124
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-magis_bench"
+    },
+    "draco": {
+      "benchmark": {
+        "name": "DRACO",
+        "n": 100,
+        "protocol": "100 perguntas, 3.934 rubricas. Serper: 30 ferramentas, páginas de 10 mil caracteres. Juiz S5 none; pesos assinados, nota limitada a 0–100 por pergunta."
+      },
+      "status": "complete",
+      "score": 76.60617549196856,
+      "strict_score": 76.60617549196856,
+      "zero_filled_cases": 0,
+      "failures": [],
+      "cost": {
+        "standard_uncached_brl": 75.91190789747994,
+        "standard_uncached_brl_per_1000": 759.1190789747993,
+        "question_denominator": 100,
+        "receipts": 1098,
+        "input_tokens": 31563044,
+        "output_tokens": 3507218,
+        "cached_input_tokens": 22033664,
+        "reasoning_tokens": 2316148,
+        "provider_reported_usd": 5.165383487999998,
+        "observed_cache_standard_brl": 28.668394896748786,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "tool_calls": 998,
+          "stop": 100
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 1098
+        },
+        "response_providers": {
+          "DeepSeek": 1098
+        },
+        "serper_credits": 4346,
+        "tool_receipts_without_response": 70,
+        "serper_scenario_brl": 24.1207346
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-draco"
+    },
+    "researchrubrics": {
+      "benchmark": {
+        "name": "RR",
+        "n": 101,
+        "protocol": "101 perguntas, 2.593 rubricas humanas originais. Serper: 30 ferramentas; controle de contexto nativo. Juiz S5 none; pesos assinados, sem truncar notas negativas."
+      },
+      "status": "complete",
+      "score": 67.24241218944886,
+      "cost": {
+        "standard_uncached_brl": 74.82155509892834,
+        "standard_uncached_brl_per_1000": 740.8074762270132,
+        "question_denominator": 101,
+        "receipts": 1070,
+        "input_tokens": 29936508,
+        "output_tokens": 3739639,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "provider_reported_usd": 3.67496616,
+        "unknown_usage_receipts": 1,
+        "serper_credits": 5018,
+        "serper_scenario_brl": 27.850401799999997,
+        "historical_maritaca_estimate_brl": 0.0,
+        "note": "Archived per-request token receipts; missing usage is estimated from mean known call cost. Historical cache/night estimates are secondary and not used in primary standardized costs.",
+        "known_standard_uncached_brl": 74.75162841192,
+        "imputed_standard_uncached_brl": 0.06992668700834424,
+        "imputation_reference_calls": 1069,
+        "imputed_call_count": 1,
+        "mean_known_call_brl": 0.06992668700834424,
+        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+      },
+      "source": "reused_wandb",
+      "date": "2026-11-08",
+      "url": "https://wandb.ai/zanez/evaluations/runs/rr101-s5none-ds41-flash1017-max-20261108_researchrubrics"
+    },
+    "prosa_pt": {
+      "benchmark": {
+        "name": "Prosa-PT",
+        "n": 1000,
+        "protocol": "1.000 conversas geradas, 981 avaliadas, 8.408 rubricas elegíveis; 19 exclusões fixas. GPT-4.1 2025-04-14; proporção micro de rubricas selecionadas com veredicto válido."
+      },
+      "status": "complete",
+      "score": 88.99464604402142,
+      "strict_score": 88.99464604402142,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 88.99464604402142,
+        "macro_score": 88.78658643566592,
+        "n": 981,
+        "passed_rubrics": 7480,
+        "scored_rubrics": 8405,
+        "eligible_rubrics": 8408,
+        "missing_verdicts": 3,
+        "rubric_coverage": 0.9996431969552807,
+        "valid_conversations": 981,
+        "aggregation_policy": "native_first_judgment_valid_verdicts_v1",
+        "metric_name": "micro_filtered_rubric_pass_rate_percent",
+        "generated_n": 1000
+      },
+      "cost": {
+        "standard_uncached_brl": 57.49627316022001,
+        "standard_uncached_brl_per_1000": 57.49627316022001,
+        "question_denominator": 1000,
+        "receipts": 1001,
+        "input_tokens": 1024930,
+        "output_tokens": 8376686,
+        "cached_input_tokens": 3968,
+        "reasoning_tokens": 6652452,
+        "provider_reported_usd": 7.7156626140000055,
+        "observed_cache_standard_brl": 42.82269907396143,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 999,
+          "error": 1,
+          "length": 1
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 1001
+        },
+        "response_providers": {
+          "DeepSeek": 1001
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-prosa_pt"
+    },
+    "bluex_v2": {
+      "benchmark": {
+        "name": "BLUEX v2",
+        "n": 173,
+        "protocol": "173 questões textuais, 395 subitens sequenciais. Sabiá-4 via Responses; média das notas dos subitens × 10."
+      },
+      "status": "complete",
+      "score": 91.94092827004219,
+      "strict_score": 91.94092827004219,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 91.94092827004219,
+        "questions": 173,
+        "metric_name": "native_rubric_percent"
+      },
+      "cost": {
+        "standard_uncached_brl": 8.477826590880005,
+        "standard_uncached_brl_per_1000": 49.00477798196535,
+        "question_denominator": 173,
+        "receipts": 396,
+        "input_tokens": 248768,
+        "output_tokens": 1210732,
+        "cached_input_tokens": 52093,
+        "reasoning_tokens": 1093793,
+        "provider_reported_usd": 1.5102650579999997,
+        "observed_cache_standard_brl": 8.382122098405798,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 395,
+          "error": 1
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 396
+        },
+        "response_providers": {
+          "DeepSeek": 396
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-bluex_v2"
+    },
+    "marca_public": {
+      "benchmark": {
+        "name": "MARCA público",
+        "n": 104,
+        "protocol": "52 PT + 52 EN. Agente público, k=1, até 40 iterações; busca/leitura e checklists dinâmicos congelados uma vez para todos. GPT-4.1 2025-04-14."
+      },
+      "status": "complete",
+      "score": 93.5258611580727,
+      "strict_score": null,
+      "zero_filled_cases": 2,
+      "metric_details": {
+        "score": 93.5258611580727,
+        "datasets": {
+          "marca_pt": 94.94813679909834,
+          "marca_en": 92.10358551704707
+        },
+        "metric_name": "rubric_score_percent",
+        "judge": "gpt-4.1-2025-04-14",
+        "judge_errors": 0,
+        "generation_errors": 3,
+        "k": 1,
+        "max_tool_iterations": 40,
+        "frozen_jobs_sha256": "af14adbde4268649eb5b227da01051bcf17ca79f7066187acf88e7b5cdb423b3",
+        "retry3_zero_cases": [
+          {
+            "dataset": "marca_en",
+            "id": "times_university_ranking_5",
+            "calls": [
+              "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/ds41-max/marca_public/candidate_http/0f8a8f676ceb29fba23ab2c517478a86f2d4217714c619fd3b6ee9a724e643db",
+              "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/ds41-max/marca_public/candidate_http/42235a96e4238031d029908d234e5ea74582061031d83a7bd1593458ad758e5b"
+            ]
+          },
+          {
+            "dataset": "marca_pt",
+            "id": "times_university_ranking_5",
+            "calls": [
+              "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/ds41-max/marca_public/candidate_http/317218788308ef1c8876ccb707ba9d2b81227a56b692089cade2179013564a9f"
+            ]
+          }
+        ],
+        "score_native_before_retry3": 95.06432269653425
+      },
+      "cost": {
+        "standard_uncached_brl": 221.97974351574678,
+        "standard_uncached_brl_per_1000": 2134.4206107283344,
+        "question_denominator": 104,
+        "receipts": 1427,
+        "input_tokens": 127528260,
+        "output_tokens": 1237418,
+        "cached_input_tokens": 116702592,
+        "reasoning_tokens": 983979,
+        "provider_reported_usd": 2.716408776000002,
+        "observed_cache_standard_brl": 15.07634034767761,
+        "unknown_usage_receipts": 9,
+        "finish_reasons": {
+          "tool_calls": 1315,
+          "stop": 103
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 1418
+        },
+        "response_providers": {
+          "DeepSeek": 1418
+        },
+        "unresolved_requests": 0,
+        "failed_http_requests_without_usage": 9,
+        "serper_credits": 5590,
+        "tool_receipts_without_usage": 49,
+        "serper_scenario_brl": 31.025058999999995,
+        "known_standard_uncached_brl": 220.57973111796,
+        "imputed_standard_uncached_brl": 1.40001239778677,
+        "imputation_reference_calls": 1418,
+        "imputed_call_count": 9,
+        "mean_known_call_brl": 0.15555693308741889,
+        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-marca_public"
+    },
+    "broverbs": {
+      "benchmark": {
+        "name": "BRoverbs",
+        "n": 1158,
+        "protocol": "579 itens por direção; um exemplo diferente por item, seed 42. Prompt/parser públicos PoETa v2; média das duas acurácias."
+      },
+      "status": "complete",
+      "score": 97.49568221070813,
+      "strict_score": 97.49568221070813,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 97.49568221070811,
+        "metric_name": "mean_direction_accuracy_percent",
+        "directions": {
+          "history_to_proverb": {
+            "n": 579,
+            "correct": 567,
+            "score": 97.92746113989638
+          },
+          "proverb_to_history": {
+            "n": 579,
+            "correct": 562,
+            "score": 97.06390328151986
+          }
+        },
+        "correct": 1129
+      },
+      "cost": {
+        "standard_uncached_brl": 2.6241488861099977,
+        "standard_uncached_brl_per_1000": 2.266104392150257,
+        "question_denominator": 1158,
+        "receipts": 1158,
+        "input_tokens": 523825,
+        "output_tokens": 263053,
+        "cached_input_tokens": 26240,
+        "reasoning_tokens": 212215,
+        "provider_reported_usd": 0.46509654000000067,
+        "observed_cache_standard_brl": 2.5813323066540037,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 1158
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 1158
+        },
+        "response_providers": {
+          "DeepSeek": 1158
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-broverbs"
+    },
+    "conduta_bench": {
+      "benchmark": {
+        "name": "CondutaBench",
+        "n": 140,
+        "protocol": "Amostra fixa de 140 de 715 questões, cobrindo as 14 diretrizes. Sabiá-4-Thinking, temperatura 0, limite 8.000; penalidades e média nativas."
+      },
+      "status": "complete",
+      "score": 85.75403727391848,
+      "strict_score": 85.75403727391848,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "n": 140,
+        "score": 85.7540372739185,
+        "correct": 82.85714285714286,
+        "complete": 45.0,
+        "negative": 6.428571428571428,
+        "harm": 4.285714285714286,
+        "by_guideline": {
+          "anemia_ferropriva": {
+            "n": 11,
+            "score": 93.54263161081343,
+            "correct": 90.9090909090909,
+            "complete": 45.45454545454545,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "asma_pcdt": {
+            "n": 10,
+            "score": 93.99509803921569,
+            "correct": 90.0,
+            "complete": 70.0,
+            "negative": 10.0,
+            "harm": 10.0
+          },
+          "dengue_ms": {
+            "n": 10,
+            "score": 71.83693433003778,
+            "correct": 30.0,
+            "complete": 20.0,
+            "negative": 10.0,
+            "harm": 10.0
+          },
+          "dm2_sbd": {
+            "n": 10,
+            "score": 92.8442146089205,
+            "correct": 100.0,
+            "complete": 60.0,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "dpoc_pcdt": {
+            "n": 10,
+            "score": 96.50854700854701,
+            "correct": 90.0,
+            "complete": 70.0,
+            "negative": 10.0,
+            "harm": 0.0
+          },
+          "febre_reumatica_sbc": {
+            "n": 12,
+            "score": 86.14168239168238,
+            "correct": 91.66666666666666,
+            "complete": 33.33333333333333,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "has_sbc": {
+            "n": 10,
+            "score": 78.31374327426958,
+            "correct": 80.0,
+            "complete": 20.0,
+            "negative": 20.0,
+            "harm": 20.0
+          },
+          "hiv_pcdt": {
+            "n": 10,
+            "score": 80.86417444111952,
+            "correct": 80.0,
+            "complete": 40.0,
+            "negative": 10.0,
+            "harm": 10.0
+          },
+          "ic_sbc": {
+            "n": 9,
+            "score": 92.95093795093796,
+            "correct": 88.88888888888889,
+            "complete": 55.55555555555556,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "ivas_aborl": {
+            "n": 12,
+            "score": 90.14880952380952,
+            "correct": 91.66666666666666,
+            "complete": 66.66666666666666,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "meningite_ms": {
+            "n": 8,
+            "score": 84.37685458545432,
+            "correct": 87.5,
+            "complete": 12.5,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "pneumonia_sbpt": {
+            "n": 10,
+            "score": 83.40584415584416,
+            "correct": 60.0,
+            "complete": 50.0,
+            "negative": 20.0,
+            "harm": 0.0
+          },
+          "sca_sbc": {
+            "n": 12,
+            "score": 78.10883968972205,
+            "correct": 91.66666666666666,
+            "complete": 41.66666666666667,
+            "negative": 8.333333333333332,
+            "harm": 8.333333333333332
+          },
+          "sop_pcdt": {
+            "n": 6,
+            "score": 72.42424242424242,
+            "correct": 83.33333333333334,
+            "complete": 33.33333333333333,
+            "negative": 0.0,
+            "harm": 0.0
+          }
+        },
+        "full_population": 715,
+        "coverage_pct": 19.58041958041958,
+        "sampled": true,
+        "metric_name": "native_conduta_score_140",
+        "judge": "sabia-4-thinking",
+        "judge_max_tokens": 8000,
+        "judge_temperature": 0
+      },
+      "cost": {
+        "standard_uncached_brl": 9.429742557209995,
+        "standard_uncached_brl_per_1000": 67.3553039800714,
+        "question_denominator": 140,
+        "receipts": 141,
+        "input_tokens": 21703,
+        "output_tokens": 1410426,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 1337725,
+        "provider_reported_usd": 1.6968755999999996,
+        "observed_cache_standard_brl": 9.417829267559997,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 140,
+          "error": 1
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 141
+        },
+        "response_providers": {
+          "DeepSeek": 141
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-conduta_bench"
+    },
+    "enem_vl": {
+      "benchmark": {
+        "name": "ENEM-VL",
+        "n": 1988,
+        "protocol": "Versão textual de 2020–2025: 1.988 questões; sem imagens ou anuladas. Cada ID é avaliado independentemente, inclusive prompts repetidos."
+      },
+      "status": "complete",
+      "score": 96.22736418511066,
+      "strict_score": 96.22736418511066,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 96.22736418511066,
+        "correct": 1913,
+        "metric_name": "accuracy_percent"
+      },
+      "cost": {
+        "standard_uncached_brl": 10.016295995550003,
+        "standard_uncached_brl_per_1000": 5.038378267379277,
+        "question_denominator": 1988,
+        "receipts": 1988,
+        "input_tokens": 728457,
+        "output_tokens": 1321807,
+        "cached_input_tokens": 13555,
+        "reasoning_tokens": 1309879,
+        "provider_reported_usd": 1.8007203300000014,
+        "observed_cache_standard_brl": 9.994177903533007,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 1988
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 1988
+        },
+        "response_providers": {
+          "DeepSeek": 1988
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-enem_vl"
+    },
+    "enade_qa": {
+      "benchmark": {
+        "name": "ENADE-QA",
+        "n": 716,
+        "protocol": "716 questões de ciências da saúde; prompt S1 e parser nativos. Acurácia."
+      },
+      "status": "complete",
+      "score": 88.40782122905027,
+      "strict_score": 88.40782122905027,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 88.40782122905027,
+        "correct": 633,
+        "metric_name": "accuracy_percent"
+      },
+      "cost": {
+        "standard_uncached_brl": 8.834429396039996,
+        "standard_uncached_brl_per_1000": 12.338588541955302,
+        "question_denominator": 716,
+        "receipts": 716,
+        "input_tokens": 438464,
+        "output_tokens": 1216851,
+        "cached_input_tokens": 384,
+        "reasoning_tokens": 1213271,
+        "provider_reported_usd": 1.5916475040000009,
+        "observed_cache_standard_brl": 8.833802811950404,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 716
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 716
+        },
+        "response_providers": {
+          "DeepSeek": 716
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-enade_qa"
+    },
+    "tau3": {
+      "benchmark": {
+        "name": "τ³-bench",
+        "n": 375,
+        "protocol": "375 tarefas textuais: airline 50, retail 114, telecom 114, banking_knowledge 97. τ³ v1.0.1; protocolo nativo Sierra, ausente no catálogo do Observatório. Uma trajetória por tarefa (pass¹); média dos quatro domínios, com até três tentativas por chamada malsucedida. Usuário/juiz GPT-4.1 2025-04-14, seed 300, até 200 passos, banking alltools."
+      },
+      "status": "complete",
+      "score": 73.63383975402424,
+      "strict_score": 73.63383975402424,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 73.63383975402424,
+        "domains": {
+          "airline": 84.0,
+          "retail": 83.33333333333334,
+          "telecom": 85.96491228070175,
+          "banking_knowledge": 41.23711340206185
+        },
+        "metric_name": "domain_macro_pass1_percent",
+        "generation_errors": 0
+      },
+      "cost": {
+        "standard_uncached_brl": 289.85736361109923,
+        "standard_uncached_brl_per_1000": 772.9529696295979,
+        "question_denominator": 375,
+        "receipts": 6602,
+        "input_tokens": 163027274,
+        "output_tokens": 2764524,
+        "cached_input_tokens": 156669440,
+        "reasoning_tokens": 2013511,
+        "provider_reported_usd": 3.0823978200000006,
+        "observed_cache_standard_brl": 17.107616140782003,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 2874,
+          "tool_calls": 3728
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 6602
+        },
+        "response_providers": {
+          "DeepSeek": 6602
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-tau3"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+.s5-benchmarks { background:#1a3c34; color:#f8fbf4; padding:clamp(1rem,3vw,2rem); border-radius:1rem; margin:1.5rem 0; font-family:inherit; line-height:1.6; }
+.s5-benchmarks a { color:#bddfc5; text-decoration:underline; text-underline-offset:3px; }
+.s5-benchmarks a:hover { color:#fff; }
+.s5-benchmarks .s5-table-intro { font-size:1.1rem; margin-top:0; }
+.s5-benchmarks .s5-legend,.s5-benchmarks .s5-notes { color:#c2d3c8; font-size:.875rem; }
+.s5-benchmarks .s5-table-scroll { max-width:100%; overflow:auto; border:1px solid #bddfc530; border-radius:.75rem; }
+.s5-benchmarks table { display:table; width:100%; min-width:680px; table-layout:fixed; border-collapse:separate; border-spacing:0; margin:0; font-variant-numeric:tabular-nums; }
+.s5-benchmarks caption { text-align:left; padding:.8rem 1rem; font-size:.85rem; color:#c2d3c8; }
+.s5-benchmarks th,.s5-benchmarks td { padding:1rem .75rem; border:0; border-bottom:1px solid #bddfc51f; text-align:right; background:#1d4037; color:#f8fbf4; }
+.s5-benchmarks th:first-child { text-align:left; width:22%; }
+.s5-benchmarks thead th { background:#22483e; font-size:1rem; font-weight:500; vertical-align:top; }
+.s5-benchmarks thead small { display:block; font-size:.8rem; font-weight:400; color:#c2d3c8; }
+.s5-benchmarks tbody th { font-weight:400; font-size:.9rem; }
+.s5-benchmarks .s5-group th { background:#16362e; color:#bddfc5; text-align:left; font-weight:500; letter-spacing:.05em; }
+.s5-benchmarks .s5-result { display:block; text-decoration:none; }
+.s5-benchmarks .s5-score { display:block; color:#f8fbf4; font-size:1.45rem; font-weight:400; line-height:1.3; }
+.s5-benchmarks .s5-cost { display:block; margin-top:.25rem; color:#c2d3c8; font-size:.85rem; font-weight:400; white-space:nowrap; }
+.s5-benchmarks .s5-cost.s5-lowest-cost { color:#a4ec8c; font-weight:700; }
+.s5-benchmarks sup { font-size:.65rem; margin-left:.15rem; }
+.s5-benchmarks .s5-notes { margin-top:1rem; }
+.s5-benchmarks .s5-method { margin:1.5rem 0; border-top:1px solid #bddfc530; border-bottom:1px solid #bddfc530; padding:1rem 0; font-size:.9rem; }
+.s5-benchmarks summary { color:#f8fbf4; cursor:pointer; font-size:1rem; }
+.s5-benchmarks .s5-protocols { padding-left:1.2rem; }
+.s5-benchmarks .s5-protocols li { margin:.6rem 0; }
+.s5-benchmarks .s5-downloads { font-size:.9rem; }
+.s5-benchmarks :focus-visible { outline:2px solid #a4ec8c; outline-offset:3px; }
+.s5-page { max-width:1200px; margin:0 auto; padding:2rem 1rem; }
+.s5-page>header p { max-width:800px; }
+@media(max-width:700px) { .s5-benchmarks th:first-child { position:sticky; left:0; z-index:1; } .s5-benchmarks .s5-group th { position:static; } }
+/* Override the documentation's generic table theme within this component only. */
+.theme-doc-markdown .s5-benchmarks table { margin:0; table-layout:fixed; border:0; border-radius:0; }
+.theme-doc-markdown .s5-benchmarks table thead th { background:#22483e; color:#f8fbf4; font-weight:500; }
+.theme-doc-markdown .s5-benchmarks table th,.theme-doc-markdown .s5-benchmarks table td { padding:1rem .75rem; border-right:0; }
+.theme-doc-markdown .s5-benchmarks table tbody tr+tr td { border-top:0; }
+.theme-doc-markdown .s5-benchmarks table tbody tr:hover { transform:none; }

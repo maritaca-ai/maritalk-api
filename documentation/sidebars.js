@@ -9,6 +9,7 @@ module.exports = {
         'pt/visao-geral',
         'pt/introducao',
         'pt/primeiros-passos-s5',
+        'pt/s5',
         'pt/modelos',
         'pt/precos',
         {
@@ -71,6 +72,7 @@ module.exports = {
         'en/overview',
         'en/introduction',
         'en/s5-quick-start',
+        'en/s5',
         'en/models',
         'en/precos',
         {
