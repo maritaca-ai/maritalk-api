@@ -2,8 +2,8 @@
   "model_id": "s5-xhigh",
   "name": "S5 xhigh",
   "campaign": "s5-public-20261201",
-  "source_sha256": "ef1e26a16e3e3e3d0d88a1322eaf26acd02ee7cdd96870af2bbb5ccfb8293fed",
-  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v2",
+  "source_sha256": "6fdcb5b029b2672b63cce9028b9f4e86dcc5239adbdf82a9d5d7e4488940fa53",
+  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v3",
   "benchmarks": {
     "oab_bench_full": {
       "benchmark": {
@@ -723,39 +723,49 @@
         "generation_errors": 0
       },
       "cost": {
-        "standard_uncached_brl": 76.7076281939667,
-        "standard_uncached_brl_per_1000": 204.5536751839112,
+        "standard_uncached_brl": 73.64110200000007,
+        "standard_uncached_brl_per_1000": 196.3762720000002,
         "question_denominator": 375,
-        "receipts": 6430,
-        "input_tokens": 115383559,
-        "output_tokens": 7453640,
-        "cached_input_tokens": 69956213,
-        "reasoning_tokens": 6535814,
+        "receipts": 6067,
+        "input_tokens": 110814019,
+        "output_tokens": 7293637,
+        "cached_input_tokens": 67260591,
+        "reasoning_tokens": 6419193,
         "provider_reported_usd": null,
-        "observed_cache_standard_brl": 44.84558364999991,
-        "unknown_usage_receipts": 32,
+        "observed_cache_standard_brl": 43.37383604999998,
+        "unknown_usage_receipts": 0,
         "finish_reasons": {
-          "tool_calls": 3666,
-          "stop": 2732
+          "tool_calls": 3392,
+          "stop": 2675
         },
         "response_models": {
-          "S5": 6398
+          "S5": 6067
         },
         "response_providers": {
-          "null": 6398
+          "null": 6067
         },
-        "unresolved_requests": 0,
-        "failed_http_requests_without_usage": 32,
-        "known_standard_uncached_brl": 76.32587949999983,
-        "imputed_standard_uncached_brl": 0.3817486939668638,
-        "imputation_reference_calls": 6398,
-        "imputed_call_count": 32,
-        "mean_known_call_brl": 0.011929646686464493,
-        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+        "revision": {
+          "affected_cases": 32,
+          "reused_receipts": 5140,
+          "new_receipts": 927,
+          "superseded_receipts": 1290,
+          "previous_unknown_usage_receipts": 32,
+          "incremental_standard_uncached_brl": 24.821876499999988,
+          "previous_evaluation_standard_uncached_brl": 76.7076281939667,
+          "superseded_known_standard_uncached_brl": 27.50665400000001,
+          "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+        }
       },
-      "source": "new_run",
+      "source": "missing_usage_cases_rerun",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-tau3"
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-s5-xhigh-tau3",
+      "usage_revision": {
+        "previous_score": 62.34680774100199,
+        "revised_cases": 32,
+        "reused_cases": 343,
+        "artifact": "zanez/evaluations/public-20261201-usage-rerun-s5-xhigh-tau3-receipts:v0",
+        "verification_sha256": "b58a507eedef5fa3e38aa860ecc1012d5b59fa26790a2f1fe9b153083408c341"
+      }
     }
   }
 }

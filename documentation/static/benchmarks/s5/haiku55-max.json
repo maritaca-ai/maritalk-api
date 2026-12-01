@@ -2,8 +2,8 @@
   "model_id": "haiku55-max",
   "name": "Haiku 5.5 max",
   "campaign": "s5-public-20261201",
-  "source_sha256": "ef1e26a16e3e3e3d0d88a1322eaf26acd02ee7cdd96870af2bbb5ccfb8293fed",
-  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v2",
+  "source_sha256": "6fdcb5b029b2672b63cce9028b9f4e86dcc5239adbdf82a9d5d7e4488940fa53",
+  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v3",
   "benchmarks": {
     "oab_bench_full": {
       "benchmark": {
@@ -1014,54 +1014,67 @@
         "protocol": "375 tarefas textuais: airline 50, retail 114, telecom 114, banking_knowledge 97. τ³ v1.0.1; protocolo nativo Sierra, ausente no catálogo do Observatório. Uma trajetória por tarefa (pass¹); média dos quatro domínios, com até três tentativas por chamada malsucedida. Usuário/juiz GPT-4.1 2025-04-14, seed 300, até 200 passos, banking alltools."
       },
       "status": "complete",
-      "score": 70.81759811900886,
-      "strict_score": 70.81759811900886,
+      "score": 70.59829987339482,
+      "strict_score": 70.59829987339482,
       "zero_filled_cases": 0,
       "metric_details": {
-        "score": 70.81759811900886,
+        "score": 70.59829987339482,
         "domains": {
           "airline": 88.0,
           "retail": 85.96491228070175,
-          "telecom": 76.31578947368422,
+          "telecom": 75.43859649122807,
           "banking_knowledge": 32.98969072164948
         },
         "metric_name": "domain_macro_pass1_percent",
         "generation_errors": 0
       },
       "cost": {
-        "standard_uncached_brl": 826.5262154749863,
-        "standard_uncached_brl_per_1000": 2204.069907933297,
+        "standard_uncached_brl": 790.5885139464309,
+        "standard_uncached_brl_per_1000": 2108.2360371904824,
         "question_denominator": 375,
-        "receipts": 6901,
-        "input_tokens": 364161496,
-        "output_tokens": 15108825,
+        "receipts": 6710,
+        "input_tokens": 351384251,
+        "output_tokens": 14322852,
         "cached_input_tokens": 0,
-        "reasoning_tokens": 13891711,
-        "provider_reported_usd": 148.2088316999998,
-        "observed_cache_standard_brl": 822.5738368181687,
-        "unknown_usage_receipts": 33,
+        "reasoning_tokens": 13153592,
+        "unknown_usage_receipts": 0,
         "finish_reasons": {
-          "stop": 2750,
-          "tool_calls": 4118
+          "stop": 2708,
+          "tool_calls": 4002
         },
         "response_models": {
-          "anthropic/claude-haiku-5.5": 6868
+          "anthropic/claude-haiku-5.5": 6710
         },
         "response_providers": {
-          "Anthropic": 6868
+          "Anthropic": 5875,
+          "Anthropic direct Batch": 835
         },
-        "unresolved_requests": 0,
-        "failed_http_requests_without_usage": 33,
-        "known_standard_uncached_brl": 822.5738368181721,
-        "imputed_standard_uncached_brl": 3.9523786568141643,
-        "imputation_reference_calls": 6868,
-        "imputed_call_count": 33,
-        "mean_known_call_brl": 0.11976905020648983,
-        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+        "provider_reported_usd_partial": 121.75330550000004,
+        "provider_reported_usd": null,
+        "observed_cache_standard_brl_partial": 675.7430208555502,
+        "observed_cache_standard_brl": null,
+        "revision": {
+          "affected_cases": 33,
+          "reused_receipts": 5875,
+          "new_receipts": 835,
+          "superseded_receipts": 1026,
+          "previous_unknown_usage_receipts": 33,
+          "incremental_standard_uncached_brl": 114.84549309087986,
+          "previous_evaluation_standard_uncached_brl": 826.5262154749863,
+          "superseded_known_standard_uncached_brl": 146.83081596262002,
+          "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+        }
       },
-      "source": "new_run",
+      "source": "missing_usage_cases_rerun",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-tau3"
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-haiku55-max-tau3",
+      "usage_revision": {
+        "previous_score": 70.81759811900886,
+        "revised_cases": 33,
+        "reused_cases": 342,
+        "artifact": "zanez/evaluations/public-20261201-usage-rerun-haiku55-max-tau3-receipts:v0",
+        "verification_sha256": "a6dbf36af0cf91557257b7d339320e396e32e2877f7e537f9cf2e9a27ba267c9"
+      }
     }
   }
 }
