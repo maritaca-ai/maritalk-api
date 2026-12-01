@@ -2,8 +2,8 @@
   "model_id": "luna6-max",
   "name": "Luna 6 max",
   "campaign": "s5-public-20261201",
-  "source_sha256": "6fdcb5b029b2672b63cce9028b9f4e86dcc5239adbdf82a9d5d7e4488940fa53",
-  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v3",
+  "source_sha256": "951f3003e6749e3b56c7ed5593379fcdc8dd05c700ead52b73448165578e8ee2",
+  "reproduction_url": "https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5",
   "benchmarks": {
     "oab_bench_full": {
       "benchmark": {
@@ -92,8 +92,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-oab_bench_full"
+      "date": "2026-12-01"
     },
     "magis_bench": {
       "benchmark": {
@@ -166,8 +165,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-magis_bench"
+      "date": "2026-12-01"
     },
     "draco": {
       "benchmark": {
@@ -217,12 +215,10 @@
       },
       "source": "missing_usage_cases_rerun",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-luna6-max-draco",
       "usage_revision": {
         "previous_score": 58.02353220521686,
         "revised_cases": 1,
         "reused_cases": 99,
-        "artifact": "zanez/evaluations/public-20261201-usage-rerun-luna6-max-draco-receipts:v0",
         "verification_sha256": "269008054c51be5fdeb8d5ce96f7360a9b5b38766176eaac92f4e5e525fc0b41"
       }
     },
@@ -274,8 +270,7 @@
         "serper_scenario_brl": 20.746273799999997
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-researchrubrics"
+      "date": "2026-12-01"
     },
     "prosa_pt": {
       "benchmark": {
@@ -329,8 +324,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-prosa_pt"
+      "date": "2026-12-01"
     },
     "bluex_v2": {
       "benchmark": {
@@ -371,8 +365,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-bluex_v2"
+      "date": "2026-12-01"
     },
     "marca_public": {
       "benchmark": {
@@ -439,12 +432,10 @@
       },
       "source": "missing_usage_cases_rerun",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-luna6-max-marca_public",
       "usage_revision": {
         "previous_score": 91.68542488494411,
         "revised_cases": 3,
         "reused_cases": 101,
-        "artifact": "zanez/evaluations/public-20261201-usage-rerun-luna6-max-marca_public-receipts:v0",
         "verification_sha256": "c666c55855505f668016f459d2d0326118ba94aa7dad76850fb795171e4be9b8"
       }
     },
@@ -499,8 +490,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-broverbs"
+      "date": "2026-12-01"
     },
     "conduta_bench": {
       "benchmark": {
@@ -665,8 +655,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-conduta_bench"
+      "date": "2026-12-01"
     },
     "enem_vl": {
       "benchmark": {
@@ -707,8 +696,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-enem_vl"
+      "date": "2026-12-01"
     },
     "enade_qa": {
       "benchmark": {
@@ -749,8 +737,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-enade_qa"
+      "date": "2026-12-01"
     },
     "tau3": {
       "benchmark": {
@@ -809,12 +796,10 @@
       },
       "source": "missing_usage_cases_rerun",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-luna6-max-tau3",
       "usage_revision": {
         "previous_score": 65.99764876107795,
         "revised_cases": 33,
         "reused_cases": 342,
-        "artifact": "zanez/evaluations/public-20261201-usage-rerun-luna6-max-tau3-receipts:v0",
         "verification_sha256": "3c1fe799043e7212d485d200ca76185f70d7c7c4d181a42abb4d9c7cc95c3711"
       }
     }

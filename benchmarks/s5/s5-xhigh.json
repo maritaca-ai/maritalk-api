@@ -2,8 +2,8 @@
   "model_id": "s5-xhigh",
   "name": "S5 xhigh",
   "campaign": "s5-public-20261201",
-  "source_sha256": "6fdcb5b029b2672b63cce9028b9f4e86dcc5239adbdf82a9d5d7e4488940fa53",
-  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v3",
+  "source_sha256": "951f3003e6749e3b56c7ed5593379fcdc8dd05c700ead52b73448165578e8ee2",
+  "reproduction_url": "https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5",
   "benchmarks": {
     "oab_bench_full": {
       "benchmark": {
@@ -92,8 +92,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-oab_bench_full"
+      "date": "2026-12-01"
     },
     "magis_bench": {
       "benchmark": {
@@ -164,8 +163,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-magis_bench"
+      "date": "2026-12-01"
     },
     "draco": {
       "benchmark": {
@@ -214,8 +212,7 @@
         "serper_scenario_brl": 21.9117948
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-draco"
+      "date": "2026-12-01"
     },
     "researchrubrics": {
       "benchmark": {
@@ -241,9 +238,8 @@
         "historical_maritaca_estimate_brl": 13.2370537,
         "note": "Archived per-request token receipts; missing usage is estimated from mean known call cost. Historical cache/night estimates are secondary and not used in primary standardized costs."
       },
-      "source": "reused_wandb",
-      "date": "2026-11-08",
-      "url": "https://wandb.ai/zanez/evaluations/runs/rr101-s5none-s5-xhigh-20261108_researchrubrics"
+      "source": "reused_prior_evaluation",
+      "date": "2026-11-08"
     },
     "prosa_pt": {
       "benchmark": {
@@ -297,8 +293,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-prosa_pt"
+      "date": "2026-12-01"
     },
     "bluex_v2": {
       "benchmark": {
@@ -339,8 +334,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-bluex_v2"
+      "date": "2026-12-01"
     },
     "marca_public": {
       "benchmark": {
@@ -394,8 +388,7 @@
         "serper_scenario_brl": 16.8112529
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-marca_public"
+      "date": "2026-12-01"
     },
     "broverbs": {
       "benchmark": {
@@ -448,8 +441,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-broverbs"
+      "date": "2026-12-01"
     },
     "conduta_bench": {
       "benchmark": {
@@ -614,8 +606,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-conduta_bench"
+      "date": "2026-12-01"
     },
     "enem_vl": {
       "benchmark": {
@@ -656,8 +647,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-enem_vl"
+      "date": "2026-12-01"
     },
     "enade_qa": {
       "benchmark": {
@@ -698,8 +688,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-enade_qa"
+      "date": "2026-12-01"
     },
     "tau3": {
       "benchmark": {
@@ -758,12 +747,10 @@
       },
       "source": "missing_usage_cases_rerun",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-s5-xhigh-tau3",
       "usage_revision": {
         "previous_score": 62.34680774100199,
         "revised_cases": 32,
         "reused_cases": 343,
-        "artifact": "zanez/evaluations/public-20261201-usage-rerun-s5-xhigh-tau3-receipts:v0",
         "verification_sha256": "b58a507eedef5fa3e38aa860ecc1012d5b59fa26790a2f1fe9b153083408c341"
       }
     }
