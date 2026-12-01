@@ -2,8 +2,8 @@
   "model_id": "ds41-max",
   "name": "DS V4.1 Flash 1017 max",
   "campaign": "s5-public-20261201",
-  "source_sha256": "ef1e26a16e3e3e3d0d88a1322eaf26acd02ee7cdd96870af2bbb5ccfb8293fed",
-  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v2",
+  "source_sha256": "6fdcb5b029b2672b63cce9028b9f4e86dcc5239adbdf82a9d5d7e4488940fa53",
+  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v3",
   "benchmarks": {
     "oab_bench_full": {
       "benchmark": {
@@ -215,32 +215,56 @@
         "protocol": "101 perguntas, 2.593 rubricas humanas originais. Serper: 30 ferramentas; controle de contexto nativo. Juiz S5 none; pesos assinados, sem truncar notas negativas."
       },
       "status": "complete",
-      "score": 67.24241218944886,
+      "score": 67.24241218944884,
       "cost": {
-        "standard_uncached_brl": 74.82155509892834,
-        "standard_uncached_brl_per_1000": 740.8074762270132,
+        "standard_uncached_brl": 74.98064163321007,
+        "standard_uncached_brl_per_1000": 742.3825904278225,
         "question_denominator": 101,
-        "receipts": 1070,
-        "input_tokens": 29936508,
-        "output_tokens": 3739639,
-        "cached_input_tokens": null,
-        "reasoning_tokens": null,
-        "provider_reported_usd": 3.67496616,
-        "unknown_usage_receipts": 1,
-        "serper_credits": 5018,
-        "serper_scenario_brl": 27.850401799999997,
-        "historical_maritaca_estimate_brl": 0.0,
-        "note": "Archived per-request token receipts; missing usage is estimated from mean known call cost. Historical cache/night estimates are secondary and not used in primary standardized costs.",
-        "known_standard_uncached_brl": 74.75162841192,
-        "imputed_standard_uncached_brl": 0.06992668700834424,
-        "imputation_reference_calls": 1069,
-        "imputed_call_count": 1,
-        "mean_known_call_brl": 0.06992668700834424,
-        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+        "receipts": 1076,
+        "input_tokens": 30110763,
+        "output_tokens": 3730461,
+        "cached_input_tokens": 342400,
+        "reasoning_tokens": 18719,
+        "provider_reported_usd": 3.6688977059999996,
+        "observed_cache_standard_brl": 20.362749158070596,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "null": 1060,
+          "tool_calls": 15,
+          "stop": 1
+        },
+        "response_models": {
+          "deepseek/deepseek-v4.1-flash-1017": 1076
+        },
+        "response_providers": {
+          "deepseek": 1060,
+          "DeepSeek": 16
+        },
+        "revision": {
+          "affected_cases": 1,
+          "reused_receipts": 1060,
+          "new_receipts": 16,
+          "superseded_receipts": 10,
+          "previous_unknown_usage_receipts": 1,
+          "incremental_standard_uncached_brl": 0.9182473946999999,
+          "previous_evaluation_standard_uncached_brl": 74.82155509892834,
+          "superseded_known_standard_uncached_brl": 0.6892341734099998,
+          "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+        }
       },
-      "source": "reused_wandb",
-      "date": "2026-11-08",
-      "url": "https://wandb.ai/zanez/evaluations/runs/rr101-s5none-ds41-flash1017-max-20261108_researchrubrics"
+      "source": "missing_usage_cases_rerun",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-ds41-max-researchrubrics",
+      "strict_score": 67.24241218944884,
+      "zero_filled_cases": 0,
+      "usage_revision": {
+        "previous_score": 67.24241218944886,
+        "revised_cases": 1,
+        "reused_cases": 100,
+        "artifact": "zanez/evaluations/public-20261201-usage-rerun-ds41-max-researchrubrics-receipts:v0",
+        "verification_sha256": "7a997cc5f93c5fd7a8470d7a547e99c38c4dfbaf52bc722e0c2a04d9cc1598a5"
+      },
+      "failures": []
     },
     "prosa_pt": {
       "benchmark": {
@@ -363,60 +387,75 @@
         "frozen_jobs_sha256": "af14adbde4268649eb5b227da01051bcf17ca79f7066187acf88e7b5cdb423b3",
         "retry3_zero_cases": [
           {
-            "dataset": "marca_en",
-            "id": "times_university_ranking_5",
-            "calls": [
-              "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/ds41-max/marca_public/candidate_http/0f8a8f676ceb29fba23ab2c517478a86f2d4217714c619fd3b6ee9a724e643db",
-              "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/ds41-max/marca_public/candidate_http/42235a96e4238031d029908d234e5ea74582061031d83a7bd1593458ad758e5b"
-            ]
-          },
-          {
             "dataset": "marca_pt",
             "id": "times_university_ranking_5",
             "calls": [
-              "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/ds41-max/marca_public/candidate_http/317218788308ef1c8876ccb707ba9d2b81227a56b692089cade2179013564a9f"
+              "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/usage-rerun/runs/ds41-max/marca_public/candidate_http/65b345f6a525b9cc92d4a857ec47233598801b80f8379f0128a0ff8040b49312"
+            ]
+          },
+          {
+            "dataset": "marca_en",
+            "id": "times_university_ranking_5",
+            "calls": [
+              "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/usage-rerun/runs/ds41-max/marca_public/candidate_http/41286d3b7e56f1307330f45b7f5f67f0fe6e0c4514a60d13ccead2668c52c8ce"
             ]
           }
         ],
-        "score_native_before_retry3": 95.06432269653425
+        "revision": {
+          "affected_cases": 2,
+          "reused_cases": 102
+        }
       },
       "cost": {
-        "standard_uncached_brl": 221.97974351574678,
-        "standard_uncached_brl_per_1000": 2134.4206107283344,
+        "standard_uncached_brl": 216.92639050850465,
+        "standard_uncached_brl_per_1000": 2085.8306779663912,
         "question_denominator": 104,
-        "receipts": 1427,
-        "input_tokens": 127528260,
-        "output_tokens": 1237418,
-        "cached_input_tokens": 116702592,
-        "reasoning_tokens": 983979,
-        "provider_reported_usd": 2.716408776000002,
-        "observed_cache_standard_brl": 15.07634034767761,
-        "unknown_usage_receipts": 9,
+        "receipts": 1447,
+        "input_tokens": 124896786,
+        "output_tokens": 1211691,
+        "cached_input_tokens": 114299648,
+        "reasoning_tokens": 964364,
+        "provider_reported_usd": 2.6594842440000037,
+        "observed_cache_standard_brl": 14.760403502624419,
+        "unknown_usage_receipts": 6,
         "finish_reasons": {
-          "tool_calls": 1315,
-          "stop": 103
+          "tool_calls": 1340,
+          "stop": 101
         },
         "response_models": {
-          "deepseek/deepseek-v4.1-flash-1017": 1418
+          "deepseek/deepseek-v4.1-flash-1017": 1441
         },
         "response_providers": {
-          "DeepSeek": 1418
+          "DeepSeek": 1441
         },
-        "unresolved_requests": 0,
-        "failed_http_requests_without_usage": 9,
-        "serper_credits": 5590,
-        "tool_receipts_without_usage": 49,
-        "serper_scenario_brl": 31.025058999999995,
-        "known_standard_uncached_brl": 220.57973111796,
-        "imputed_standard_uncached_brl": 1.40001239778677,
-        "imputation_reference_calls": 1418,
-        "imputed_call_count": 9,
-        "mean_known_call_brl": 0.15555693308741889,
-        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+        "known_standard_uncached_brl": 216.0269030564998,
+        "imputed_standard_uncached_brl": 0.8994874520048569,
+        "imputation_reference_calls": 1441,
+        "imputed_call_count": 6,
+        "mean_known_call_brl": 0.14991457533414282,
+        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound.",
+        "revision": {
+          "affected_cases": 2,
+          "reused_receipts": 1321,
+          "new_receipts": 126,
+          "superseded_receipts": 106,
+          "previous_unknown_usage_receipts": 9,
+          "incremental_standard_uncached_brl": 5.037180126866999,
+          "previous_evaluation_standard_uncached_brl": 221.97974351574678,
+          "superseded_known_standard_uncached_brl": 9.350142467999996,
+          "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+        }
       },
-      "source": "new_run",
+      "source": "missing_usage_cases_rerun",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-marca_public"
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-ds41-max-marca_public",
+      "usage_revision": {
+        "previous_score": 93.5258611580727,
+        "revised_cases": 2,
+        "reused_cases": 102,
+        "artifact": "zanez/evaluations/public-20261201-usage-rerun-ds41-max-marca_public-receipts:v0",
+        "verification_sha256": "8dd13f0e84f1160425b363083fda1e659b8f22fe972dbb1085d46ca4936490ae"
+      }
     },
     "broverbs": {
       "benchmark": {

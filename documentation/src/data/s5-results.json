@@ -1,6 +1,6 @@
 {
   "status": "complete",
-  "updated_at": "2026-12-01T14:38:00.322806+00:00",
+  "updated_at": "2026-12-01T17:13:15.193492+00:00",
   "completed_cells": 48,
   "total_cells": 48,
   "models": {
@@ -848,22 +848,22 @@
       },
       "luna6-max": {
         "status": "complete",
-        "score": 58.02353220521686,
-        "strict_score": 58.02353220521686,
+        "score": 58.057545810659036,
+        "strict_score": 58.057545810659036,
         "zero_filled_cases": 0,
         "failures": [],
         "cost": {
-          "standard_uncached_brl": 13.169023770648755,
-          "standard_uncached_brl_per_1000": 131.69023770648755,
+          "standard_uncached_brl": 13.13247623193001,
+          "standard_uncached_brl_per_1000": 131.3247623193001,
           "question_denominator": 100,
-          "receipts": 440,
-          "input_tokens": 9594237,
-          "output_tokens": 2815876,
-          "cached_input_tokens": 5177071,
-          "reasoning_tokens": 2117282,
-          "provider_reported_usd": 2.009039935000001,
-          "observed_cache_standard_brl": 11.150372543243504,
-          "unknown_usage_receipts": 1,
+          "receipts": 439,
+          "input_tokens": 9594383,
+          "output_tokens": 2813462,
+          "cached_input_tokens": 5166039,
+          "reasoning_tokens": 2117199,
+          "provider_reported_usd": 2.009119865000001,
+          "observed_cache_standard_brl": 11.150816162736506,
+          "unknown_usage_receipts": 0,
           "finish_reasons": {
             "tool_calls": 336,
             "stop": 100,
@@ -875,19 +875,28 @@
           "response_providers": {
             "OpenAI": 439
           },
-          "serper_credits": 3387,
-          "tool_receipts_without_response": 17,
-          "serper_scenario_brl": 18.798188699999997,
-          "known_standard_uncached_brl": 13.139094171170008,
-          "imputed_standard_uncached_brl": 0.02992959947874717,
-          "imputation_reference_calls": 439,
-          "imputed_call_count": 1,
-          "mean_known_call_brl": 0.02992959947874717,
-          "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+          "revision": {
+            "affected_cases": 1,
+            "reused_receipts": 436,
+            "new_receipts": 3,
+            "superseded_receipts": 4,
+            "previous_unknown_usage_receipts": 1,
+            "incremental_standard_uncached_brl": 0.10433688491,
+            "previous_evaluation_standard_uncached_brl": 13.169023770648755,
+            "superseded_known_standard_uncached_brl": 0.11095482415,
+            "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+          }
         },
-        "source": "new_run",
+        "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-draco"
+        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-luna6-max-draco",
+        "usage_revision": {
+          "previous_score": 58.02353220521686,
+          "revised_cases": 1,
+          "reused_cases": 99,
+          "artifact": "zanez/evaluations/public-20261201-usage-rerun-luna6-max-draco-receipts:v0",
+          "verification_sha256": "269008054c51be5fdeb8d5ce96f7360a9b5b38766176eaac92f4e5e525fc0b41"
+        }
       },
       "haiku55-max": {
         "status": "complete",
@@ -1114,32 +1123,56 @@
       },
       "ds41-max": {
         "status": "complete",
-        "score": 67.24241218944886,
+        "score": 67.24241218944884,
         "cost": {
-          "standard_uncached_brl": 74.82155509892834,
-          "standard_uncached_brl_per_1000": 740.8074762270132,
+          "standard_uncached_brl": 74.98064163321007,
+          "standard_uncached_brl_per_1000": 742.3825904278225,
           "question_denominator": 101,
-          "receipts": 1070,
-          "input_tokens": 29936508,
-          "output_tokens": 3739639,
-          "cached_input_tokens": null,
-          "reasoning_tokens": null,
-          "provider_reported_usd": 3.67496616,
-          "unknown_usage_receipts": 1,
-          "serper_credits": 5018,
-          "serper_scenario_brl": 27.850401799999997,
-          "historical_maritaca_estimate_brl": 0.0,
-          "note": "Archived per-request token receipts; missing usage is estimated from mean known call cost. Historical cache/night estimates are secondary and not used in primary standardized costs.",
-          "known_standard_uncached_brl": 74.75162841192,
-          "imputed_standard_uncached_brl": 0.06992668700834424,
-          "imputation_reference_calls": 1069,
-          "imputed_call_count": 1,
-          "mean_known_call_brl": 0.06992668700834424,
-          "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+          "receipts": 1076,
+          "input_tokens": 30110763,
+          "output_tokens": 3730461,
+          "cached_input_tokens": 342400,
+          "reasoning_tokens": 18719,
+          "provider_reported_usd": 3.6688977059999996,
+          "observed_cache_standard_brl": 20.362749158070596,
+          "unknown_usage_receipts": 0,
+          "finish_reasons": {
+            "null": 1060,
+            "tool_calls": 15,
+            "stop": 1
+          },
+          "response_models": {
+            "deepseek/deepseek-v4.1-flash-1017": 1076
+          },
+          "response_providers": {
+            "deepseek": 1060,
+            "DeepSeek": 16
+          },
+          "revision": {
+            "affected_cases": 1,
+            "reused_receipts": 1060,
+            "new_receipts": 16,
+            "superseded_receipts": 10,
+            "previous_unknown_usage_receipts": 1,
+            "incremental_standard_uncached_brl": 0.9182473946999999,
+            "previous_evaluation_standard_uncached_brl": 74.82155509892834,
+            "superseded_known_standard_uncached_brl": 0.6892341734099998,
+            "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+          }
         },
-        "source": "reused_wandb",
-        "date": "2026-11-08",
-        "url": "https://wandb.ai/zanez/evaluations/runs/rr101-s5none-ds41-flash1017-max-20261108_researchrubrics"
+        "source": "missing_usage_cases_rerun",
+        "date": "2026-12-01",
+        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-ds41-max-researchrubrics",
+        "strict_score": 67.24241218944884,
+        "zero_filled_cases": 0,
+        "usage_revision": {
+          "previous_score": 67.24241218944886,
+          "revised_cases": 1,
+          "reused_cases": 100,
+          "artifact": "zanez/evaluations/public-20261201-usage-rerun-ds41-max-researchrubrics-receipts:v0",
+          "verification_sha256": "7a997cc5f93c5fd7a8470d7a547e99c38c4dfbaf52bc722e0c2a04d9cc1598a5"
+        },
+        "failures": []
       }
     },
     "prosa_pt": {
@@ -1627,77 +1660,72 @@
       },
       "luna6-max": {
         "status": "complete",
-        "score": 91.68542488494411,
-        "strict_score": null,
-        "zero_filled_cases": 2,
+        "score": 93.30802103879027,
+        "strict_score": 93.30802103879027,
+        "zero_filled_cases": 0,
         "metric_details": {
-          "score": 91.68542488494411,
+          "score": 93.30802103879027,
           "datasets": {
-            "marca_pt": 90.87351483986099,
-            "marca_en": 92.49733493002724
+            "marca_pt": 92.55620714755331,
+            "marca_en": 94.05983493002724
           },
           "metric_name": "rubric_score_percent",
           "judge": "gpt-4.1-2025-04-14",
           "judge_errors": 0,
-          "generation_errors": 2,
+          "generation_errors": 0,
           "k": 1,
           "max_tool_iterations": 40,
           "frozen_jobs_sha256": "af14adbde4268649eb5b227da01051bcf17ca79f7066187acf88e7b5cdb423b3",
-          "retry3_zero_cases": [
-            {
-              "dataset": "marca_pt",
-              "id": "brazil_notable_government_positions_3",
-              "calls": [
-                "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/luna6-max/marca_public/candidate_http/b1db00c41509540b1d73d367c7f397d5d33139385bedf303365ea7500e08db21"
-              ]
-            },
-            {
-              "dataset": "marca_en",
-              "id": "misc1_2",
-              "calls": [
-                "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/luna6-max/marca_public/candidate_http/d733fcb9f3cd01075edd31b556d2f44b08d292afec1f1e31ac003575b15acfa1"
-              ]
-            }
-          ],
-          "score_native_before_retry3": 93.30802103879027
+          "retry3_zero_cases": [],
+          "revision": {
+            "affected_cases": 3,
+            "reused_cases": 101
+          }
         },
         "cost": {
-          "standard_uncached_brl": 89.22976446033393,
-          "standard_uncached_brl_per_1000": 857.9785044262877,
+          "standard_uncached_brl": 81.88385962077494,
+          "standard_uncached_brl_per_1000": 787.3448040459128,
           "question_denominator": 104,
-          "receipts": 1116,
-          "input_tokens": 101051906,
-          "output_tokens": 1329632,
-          "cached_input_tokens": 89434930,
-          "reasoning_tokens": 1056245,
-          "provider_reported_usd": 3.947140935000001,
-          "observed_cache_standard_brl": 21.907026903343503,
-          "unknown_usage_receipts": 7,
+          "receipts": 1071,
+          "input_tokens": 93828241,
+          "output_tokens": 1307084,
+          "cached_input_tokens": 83629488,
+          "reasoning_tokens": 1043556,
+          "provider_reported_usd": 3.557729960000001,
+          "observed_cache_standard_brl": 19.745757050996005,
+          "unknown_usage_receipts": 0,
           "finish_reasons": {
-            "tool_calls": 1004,
-            "stop": 105
+            "tool_calls": 967,
+            "stop": 104
           },
           "response_models": {
-            "openai/gpt-6-luna": 1109
+            "openai/gpt-6-luna": 1071
           },
           "response_providers": {
-            "OpenAI": 1109
+            "OpenAI": 1071
           },
-          "unresolved_requests": 0,
-          "failed_http_requests_without_usage": 6,
-          "serper_credits": 7925,
-          "tool_receipts_without_usage": 90,
-          "serper_scenario_brl": 43.984542499999996,
-          "known_standard_uncached_brl": 88.67007955780495,
-          "imputed_standard_uncached_brl": 0.5596849025289763,
-          "imputation_reference_calls": 1109,
-          "imputed_call_count": 7,
-          "mean_known_call_brl": 0.07995498607556804,
-          "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+          "revision": {
+            "affected_cases": 3,
+            "reused_receipts": 1011,
+            "new_receipts": 60,
+            "superseded_receipts": 105,
+            "previous_unknown_usage_receipts": 7,
+            "incremental_standard_uncached_brl": 23.13707261668,
+            "previous_evaluation_standard_uncached_brl": 89.22976446033393,
+            "superseded_known_standard_uncached_brl": 29.923292553710013,
+            "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+          }
         },
-        "source": "new_run",
+        "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-marca_public"
+        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-luna6-max-marca_public",
+        "usage_revision": {
+          "previous_score": 91.68542488494411,
+          "revised_cases": 3,
+          "reused_cases": 101,
+          "artifact": "zanez/evaluations/public-20261201-usage-rerun-luna6-max-marca_public-receipts:v0",
+          "verification_sha256": "c666c55855505f668016f459d2d0326118ba94aa7dad76850fb795171e4be9b8"
+        }
       },
       "haiku55-max": {
         "status": "complete",
@@ -1769,60 +1797,75 @@
           "frozen_jobs_sha256": "af14adbde4268649eb5b227da01051bcf17ca79f7066187acf88e7b5cdb423b3",
           "retry3_zero_cases": [
             {
-              "dataset": "marca_en",
-              "id": "times_university_ranking_5",
-              "calls": [
-                "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/ds41-max/marca_public/candidate_http/0f8a8f676ceb29fba23ab2c517478a86f2d4217714c619fd3b6ee9a724e643db",
-                "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/ds41-max/marca_public/candidate_http/42235a96e4238031d029908d234e5ea74582061031d83a7bd1593458ad758e5b"
-              ]
-            },
-            {
               "dataset": "marca_pt",
               "id": "times_university_ranking_5",
               "calls": [
-                "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/ds41-max/marca_public/candidate_http/317218788308ef1c8876ccb707ba9d2b81227a56b692089cade2179013564a9f"
+                "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/usage-rerun/runs/ds41-max/marca_public/candidate_http/65b345f6a525b9cc92d4a857ec47233598801b80f8379f0128a0ff8040b49312"
+              ]
+            },
+            {
+              "dataset": "marca_en",
+              "id": "times_university_ranking_5",
+              "calls": [
+                "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/usage-rerun/runs/ds41-max/marca_public/candidate_http/41286d3b7e56f1307330f45b7f5f67f0fe6e0c4514a60d13ccead2668c52c8ce"
               ]
             }
           ],
-          "score_native_before_retry3": 95.06432269653425
+          "revision": {
+            "affected_cases": 2,
+            "reused_cases": 102
+          }
         },
         "cost": {
-          "standard_uncached_brl": 221.97974351574678,
-          "standard_uncached_brl_per_1000": 2134.4206107283344,
+          "standard_uncached_brl": 216.92639050850465,
+          "standard_uncached_brl_per_1000": 2085.8306779663912,
           "question_denominator": 104,
-          "receipts": 1427,
-          "input_tokens": 127528260,
-          "output_tokens": 1237418,
-          "cached_input_tokens": 116702592,
-          "reasoning_tokens": 983979,
-          "provider_reported_usd": 2.716408776000002,
-          "observed_cache_standard_brl": 15.07634034767761,
-          "unknown_usage_receipts": 9,
+          "receipts": 1447,
+          "input_tokens": 124896786,
+          "output_tokens": 1211691,
+          "cached_input_tokens": 114299648,
+          "reasoning_tokens": 964364,
+          "provider_reported_usd": 2.6594842440000037,
+          "observed_cache_standard_brl": 14.760403502624419,
+          "unknown_usage_receipts": 6,
           "finish_reasons": {
-            "tool_calls": 1315,
-            "stop": 103
+            "tool_calls": 1340,
+            "stop": 101
           },
           "response_models": {
-            "deepseek/deepseek-v4.1-flash-1017": 1418
+            "deepseek/deepseek-v4.1-flash-1017": 1441
           },
           "response_providers": {
-            "DeepSeek": 1418
+            "DeepSeek": 1441
           },
-          "unresolved_requests": 0,
-          "failed_http_requests_without_usage": 9,
-          "serper_credits": 5590,
-          "tool_receipts_without_usage": 49,
-          "serper_scenario_brl": 31.025058999999995,
-          "known_standard_uncached_brl": 220.57973111796,
-          "imputed_standard_uncached_brl": 1.40001239778677,
-          "imputation_reference_calls": 1418,
-          "imputed_call_count": 9,
-          "mean_known_call_brl": 0.15555693308741889,
-          "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+          "known_standard_uncached_brl": 216.0269030564998,
+          "imputed_standard_uncached_brl": 0.8994874520048569,
+          "imputation_reference_calls": 1441,
+          "imputed_call_count": 6,
+          "mean_known_call_brl": 0.14991457533414282,
+          "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound.",
+          "revision": {
+            "affected_cases": 2,
+            "reused_receipts": 1321,
+            "new_receipts": 126,
+            "superseded_receipts": 106,
+            "previous_unknown_usage_receipts": 9,
+            "incremental_standard_uncached_brl": 5.037180126866999,
+            "previous_evaluation_standard_uncached_brl": 221.97974351574678,
+            "superseded_known_standard_uncached_brl": 9.350142467999996,
+            "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+          }
         },
-        "source": "new_run",
+        "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-marca_public"
+        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-ds41-max-marca_public",
+        "usage_revision": {
+          "previous_score": 93.5258611580727,
+          "revised_cases": 2,
+          "reused_cases": 102,
+          "artifact": "zanez/evaluations/public-20261201-usage-rerun-ds41-max-marca_public-receipts:v0",
+          "verification_sha256": "8dd13f0e84f1160425b363083fda1e659b8f22fe972dbb1085d46ca4936490ae"
+        }
       }
     },
     "broverbs": {
@@ -3051,141 +3094,174 @@
           "generation_errors": 0
         },
         "cost": {
-          "standard_uncached_brl": 76.7076281939667,
-          "standard_uncached_brl_per_1000": 204.5536751839112,
+          "standard_uncached_brl": 73.64110200000007,
+          "standard_uncached_brl_per_1000": 196.3762720000002,
           "question_denominator": 375,
-          "receipts": 6430,
-          "input_tokens": 115383559,
-          "output_tokens": 7453640,
-          "cached_input_tokens": 69956213,
-          "reasoning_tokens": 6535814,
+          "receipts": 6067,
+          "input_tokens": 110814019,
+          "output_tokens": 7293637,
+          "cached_input_tokens": 67260591,
+          "reasoning_tokens": 6419193,
           "provider_reported_usd": null,
-          "observed_cache_standard_brl": 44.84558364999991,
-          "unknown_usage_receipts": 32,
+          "observed_cache_standard_brl": 43.37383604999998,
+          "unknown_usage_receipts": 0,
           "finish_reasons": {
-            "tool_calls": 3666,
-            "stop": 2732
+            "tool_calls": 3392,
+            "stop": 2675
           },
           "response_models": {
-            "S5": 6398
+            "S5": 6067
           },
           "response_providers": {
-            "null": 6398
+            "null": 6067
           },
-          "unresolved_requests": 0,
-          "failed_http_requests_without_usage": 32,
-          "known_standard_uncached_brl": 76.32587949999983,
-          "imputed_standard_uncached_brl": 0.3817486939668638,
-          "imputation_reference_calls": 6398,
-          "imputed_call_count": 32,
-          "mean_known_call_brl": 0.011929646686464493,
-          "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+          "revision": {
+            "affected_cases": 32,
+            "reused_receipts": 5140,
+            "new_receipts": 927,
+            "superseded_receipts": 1290,
+            "previous_unknown_usage_receipts": 32,
+            "incremental_standard_uncached_brl": 24.821876499999988,
+            "previous_evaluation_standard_uncached_brl": 76.7076281939667,
+            "superseded_known_standard_uncached_brl": 27.50665400000001,
+            "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+          }
         },
-        "source": "new_run",
+        "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-tau3"
+        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-s5-xhigh-tau3",
+        "usage_revision": {
+          "previous_score": 62.34680774100199,
+          "revised_cases": 32,
+          "reused_cases": 343,
+          "artifact": "zanez/evaluations/public-20261201-usage-rerun-s5-xhigh-tau3-receipts:v0",
+          "verification_sha256": "b58a507eedef5fa3e38aa860ecc1012d5b59fa26790a2f1fe9b153083408c341"
+        }
       },
       "luna6-max": {
         "status": "complete",
-        "score": 65.99764876107795,
-        "strict_score": 65.99764876107795,
+        "score": 64.1550913365889,
+        "strict_score": 64.1550913365889,
         "zero_filled_cases": 0,
         "metric_details": {
-          "score": 65.99764876107795,
+          "score": 64.1550913365889,
           "domains": {
             "airline": 76.0,
-            "retail": 80.7017543859649,
+            "retail": 81.57894736842105,
             "telecom": 70.17543859649122,
-            "banking_knowledge": 37.11340206185567
+            "banking_knowledge": 28.865979381443296
           },
           "metric_name": "domain_macro_pass1_percent",
           "generation_errors": 0
         },
         "cost": {
-          "standard_uncached_brl": 157.65461470041433,
-          "standard_uncached_brl_per_1000": 420.4123058677716,
+          "standard_uncached_brl": 131.97615091581966,
+          "standard_uncached_brl_per_1000": 351.9364024421858,
           "question_denominator": 375,
-          "receipts": 6724,
-          "input_tokens": 253361180,
-          "output_tokens": 5148202,
-          "cached_input_tokens": 238009646,
-          "reasoning_tokens": 4584008,
-          "provider_reported_usd": 6.919970049999986,
-          "observed_cache_standard_brl": 38.40652577450492,
-          "unknown_usage_receipts": 33,
+          "receipts": 6204,
+          "input_tokens": 215191217,
+          "output_tokens": 4519873,
+          "cached_input_tokens": 203904207,
+          "reasoning_tokens": 4025661,
+          "provider_reported_usd": 5.709389519999992,
+          "observed_cache_standard_brl": 31.687682774951956,
+          "unknown_usage_receipts": 0,
           "finish_reasons": {
-            "tool_calls": 3969,
-            "stop": 2722
+            "tool_calls": 3485,
+            "stop": 2719
           },
           "response_models": {
-            "openai/gpt-6-luna": 6691
+            "openai/gpt-6-luna": 6204
           },
           "response_providers": {
-            "OpenAI": 6691
+            "OpenAI": 6204
           },
-          "unresolved_requests": 0,
-          "failed_http_requests_without_usage": 32,
-          "known_standard_uncached_brl": 156.88087848906488,
-          "imputed_standard_uncached_brl": 0.7737362113494457,
-          "imputation_reference_calls": 6691,
-          "imputed_call_count": 33,
-          "mean_known_call_brl": 0.023446551859074113,
-          "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+          "revision": {
+            "affected_cases": 33,
+            "reused_receipts": 5207,
+            "new_receipts": 997,
+            "superseded_receipts": 1517,
+            "previous_unknown_usage_receipts": 33,
+            "incremental_standard_uncached_brl": 55.08979642106001,
+            "previous_evaluation_standard_uncached_brl": 157.65461470041433,
+            "superseded_known_standard_uncached_brl": 79.99452399430508,
+            "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+          }
         },
-        "source": "new_run",
+        "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-tau3"
+        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-luna6-max-tau3",
+        "usage_revision": {
+          "previous_score": 65.99764876107795,
+          "revised_cases": 33,
+          "reused_cases": 342,
+          "artifact": "zanez/evaluations/public-20261201-usage-rerun-luna6-max-tau3-receipts:v0",
+          "verification_sha256": "3c1fe799043e7212d485d200ca76185f70d7c7c4d181a42abb4d9c7cc95c3711"
+        }
       },
       "haiku55-max": {
         "status": "complete",
-        "score": 70.81759811900886,
-        "strict_score": 70.81759811900886,
+        "score": 70.59829987339482,
+        "strict_score": 70.59829987339482,
         "zero_filled_cases": 0,
         "metric_details": {
-          "score": 70.81759811900886,
+          "score": 70.59829987339482,
           "domains": {
             "airline": 88.0,
             "retail": 85.96491228070175,
-            "telecom": 76.31578947368422,
+            "telecom": 75.43859649122807,
             "banking_knowledge": 32.98969072164948
           },
           "metric_name": "domain_macro_pass1_percent",
           "generation_errors": 0
         },
         "cost": {
-          "standard_uncached_brl": 826.5262154749863,
-          "standard_uncached_brl_per_1000": 2204.069907933297,
+          "standard_uncached_brl": 790.5885139464309,
+          "standard_uncached_brl_per_1000": 2108.2360371904824,
           "question_denominator": 375,
-          "receipts": 6901,
-          "input_tokens": 364161496,
-          "output_tokens": 15108825,
+          "receipts": 6710,
+          "input_tokens": 351384251,
+          "output_tokens": 14322852,
           "cached_input_tokens": 0,
-          "reasoning_tokens": 13891711,
-          "provider_reported_usd": 148.2088316999998,
-          "observed_cache_standard_brl": 822.5738368181687,
-          "unknown_usage_receipts": 33,
+          "reasoning_tokens": 13153592,
+          "unknown_usage_receipts": 0,
           "finish_reasons": {
-            "stop": 2750,
-            "tool_calls": 4118
+            "stop": 2708,
+            "tool_calls": 4002
           },
           "response_models": {
-            "anthropic/claude-haiku-5.5": 6868
+            "anthropic/claude-haiku-5.5": 6710
           },
           "response_providers": {
-            "Anthropic": 6868
+            "Anthropic": 5875,
+            "Anthropic direct Batch": 835
           },
-          "unresolved_requests": 0,
-          "failed_http_requests_without_usage": 33,
-          "known_standard_uncached_brl": 822.5738368181721,
-          "imputed_standard_uncached_brl": 3.9523786568141643,
-          "imputation_reference_calls": 6868,
-          "imputed_call_count": 33,
-          "mean_known_call_brl": 0.11976905020648983,
-          "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+          "provider_reported_usd_partial": 121.75330550000004,
+          "provider_reported_usd": null,
+          "observed_cache_standard_brl_partial": 675.7430208555502,
+          "observed_cache_standard_brl": null,
+          "revision": {
+            "affected_cases": 33,
+            "reused_receipts": 5875,
+            "new_receipts": 835,
+            "superseded_receipts": 1026,
+            "previous_unknown_usage_receipts": 33,
+            "incremental_standard_uncached_brl": 114.84549309087986,
+            "previous_evaluation_standard_uncached_brl": 826.5262154749863,
+            "superseded_known_standard_uncached_brl": 146.83081596262002,
+            "policy": "Retained original cases plus fresh complete affected trajectories, including every new retry. All old receipts of affected cases are superseded, with historical spend retained separately. Standard uncached list rates; no Batch discount. Missing new usage, if any, still uses the same-model and benchmark mean."
+          }
         },
-        "source": "new_run",
+        "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-tau3"
+        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-haiku55-max-tau3",
+        "usage_revision": {
+          "previous_score": 70.81759811900886,
+          "revised_cases": 33,
+          "reused_cases": 342,
+          "artifact": "zanez/evaluations/public-20261201-usage-rerun-haiku55-max-tau3-receipts:v0",
+          "verification_sha256": "a6dbf36af0cf91557257b7d339320e396e32e2877f7e537f9cf2e9a27ba267c9"
+        }
       },
       "ds41-max": {
         "status": "complete",
@@ -3274,7 +3350,7 @@
   "source_commit": "59f5f6a97ae761266baab21d7defd1aaca34b347",
   "cost_policy": "R$ por mil perguntas nativas; tokens de entrada e saída efetivamente registrados, incluindo raciocínio e tentativas retornadas, às tarifas atuais sem cache/desconto noturno/batch. Não inclui juiz, busca ou leitura. Após até três tentativas totais por chamada, falhas sem resposta recebem zero; custos sem recibo são imputados pela média do mesmo modelo/benchmark e identificados como estimativa.",
   "generation_note": "Prompts, dados, ferramentas, juízes, parsers e agregadores do Observatório fixados por commit. Perfis de API substituem o sampler de modelos abertos: esforço solicitado, limite de saída do perfil, demais parâmetros padrão do provedor. Endpoints oficiais fixados, sem fallback. τ³ usa o protocolo nativo Sierra v1.0.1, comum aos quatro modelos. Haiku: chamadas completas originais preservadas; casos truncados em 128 mil tokens reavaliados na API direta Anthropic com limite de 256 mil e esforço max.",
-  "strict_complete_cells": 41,
+  "strict_complete_cells": 42,
   "tau3_source_commit": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
   "outcome_policy": {
     "user_instruction": "nada de limite inferior. se nao completou a chamada especifica, tente 3x. se nao retornou nas 3, compute score como zero e a media de custos",
@@ -3310,5 +3386,47 @@
     "baseline_data_sha256": "99f5d67e7e618e386a3fd266ce6d772d90f86236c4324dfeb5cf3f4acae88481",
     "scope": "All 12 Haiku scores audited. Regenerate only cases with any original 128k truncation; retain complete earlier turns. DRACO/RR affected trajectories restart because thinking signatures are account-bound. Three total identical attempts per incomplete call, then zero.",
     "cost_policy": "Revised cost retains unaffected original calls and new 256k calls, including retries; excludes superseded old calls and derived later turns. Historical and incremental spend remain in per-cell provenance. Standard uncached tariff, without Batch discount."
+  },
+  "usage_revision": {
+    "complete": true,
+    "affected_cases": 105,
+    "previous_missing_usage_receipts": 116,
+    "baseline_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v2",
+    "baseline_sha256": "ef1e26a16e3e3e3d0d88a1322eaf26acd02ee7cdd96870af2bbb5ccfb8293fed",
+    "revised_cells": [
+      {
+        "benchmark": "draco",
+        "model": "luna6-max"
+      },
+      {
+        "benchmark": "researchrubrics",
+        "model": "ds41-max"
+      },
+      {
+        "benchmark": "marca_public",
+        "model": "luna6-max"
+      },
+      {
+        "benchmark": "marca_public",
+        "model": "ds41-max"
+      },
+      {
+        "benchmark": "tau3",
+        "model": "s5-xhigh"
+      },
+      {
+        "benchmark": "tau3",
+        "model": "luna6-max"
+      },
+      {
+        "benchmark": "tau3",
+        "model": "haiku55-max"
+      }
+    ],
+    "remaining_unknown_usage_receipts": 6,
+    "scope": "Restart only affected full native cases; preserve unaffected cases and superseded historical records. Replace affected-case score/cost with fresh results, including three-attempt retries.",
+    "disk_reserve_gib": 3,
+    "haiku_provider": "Anthropic direct Batch; effort max; max_tokens 256000",
+    "cost_policy": "Replace all old calls of each affected case with new full-trajectory receipts, including up to three identical attempts per incomplete call. Preserve historical spend separately. Any new response without token usage retains the same mean-imputation rule for every model."
   }
 }
