@@ -17,6 +17,8 @@ Nosso modelo mais inteligente, indicado para analisar documentos, trabalhar com 
 
 **Detalhes da API:** O parâmetro `reasoning_effort` controla a intensidade do raciocínio (`none`, `low` ou `minimal`, `medium`, `xhigh` ou `high`; padrão: `xhigh`). O S5 suporta até 1 milhão de tokens de contexto e 64K tokens de saída, e está disponível também na Batch API. Nomes aceitos na API: `S5` ou `s5`.
 
+[Ver scores, custos e protocolos na página exclusiva do S5](s5).
+
 ### <span className="inline-title"><span className="geo-icon geo-icon-sabiazinho4 geo-icon-small" aria-hidden="true"></span><span>S5 BR-SP</span></span>
 
 O mesmo modelo S5, com **inferência e processamento realizados 100% em território nacional** — indicado para casos de uso que exigem soberania e residência de dados no Brasil. Capacidades, contexto e dados de treinamento são idênticos ao S5; o custo é 30% superior. Nomes aceitos na API: `S5-br-sp` ou `s5-br-sp`.

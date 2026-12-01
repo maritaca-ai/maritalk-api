@@ -1,0 +1,808 @@
+{
+  "model_id": "luna6-max",
+  "name": "Luna 6 max",
+  "campaign": "s5-public-20261201",
+  "source_sha256": "ef1e26a16e3e3e3d0d88a1322eaf26acd02ee7cdd96870af2bbb5ccfb8293fed",
+  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v2",
+  "benchmarks": {
+    "oab_bench_full": {
+      "benchmark": {
+        "name": "OAB",
+        "n": 210,
+        "protocol": "210 questões, 42 provas; todas as rodadas. GPT-5.2 high; média de pontos por prova × 10."
+      },
+      "status": "complete",
+      "score": 94.95238095238095,
+      "strict_score": 94.95238095238095,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 94.95238095238095,
+        "native_score_out_of_10": 9.495238095238095,
+        "exam_scores": {
+          "39_direito_administrativo": 9.9,
+          "39_direito_civil": 9.7,
+          "39_direito_constitucional": 9.1,
+          "39_direito_empresarial": 8.75,
+          "39_direito_penal": 9.9,
+          "39_direito_do_trabalho": 9.4,
+          "39_direito_tributario": 9.7,
+          "40_direito_administrativo": 10.0,
+          "40_direito_civil": 9.8,
+          "40_direito_constitucional": 9.6,
+          "40_direito_empresarial": 7.9,
+          "40_direito_penal": 9.8,
+          "40_direito_do_trabalho": 8.95,
+          "40_direito_tributario": 9.3,
+          "41_direito_administrativo": 10.0,
+          "41_direito_civil": 9.35,
+          "41_direito_constitucional": 9.9,
+          "41_direito_empresarial": 8.3,
+          "41_direito_penal": 9.8,
+          "41_direito_do_trabalho": 9.9,
+          "41_direito_tributario": 9.7,
+          "42_direito_penal": 9.2,
+          "42_direito_tributario": 9.4,
+          "42_direito_empresarial": 9.15,
+          "42_direito_civil": 9.75,
+          "42_direito_administrativo": 9.9,
+          "42_direito_constitucional": 8.5,
+          "42_direito_do_trabalho": 9.9,
+          "43_direito_administrativo": 9.8,
+          "43_direito_civil": 9.5,
+          "43_direito_do_trabalho": 9.8,
+          "43_direito_constitucional": 9.35,
+          "43_direito_empresarial": 9.2,
+          "43_direito_penal": 9.8,
+          "43_direito_tributario": 10.0,
+          "44_direito_administrativo": 9.9,
+          "44_direito_civil": 10.0,
+          "44_direito_do_trabalho": 9.8,
+          "44_direito_constitucional": 9.3,
+          "44_direito_empresarial": 8.75,
+          "44_direito_tributario": 9.25,
+          "44_direito_penal": 9.8
+        },
+        "approved_exams": 42,
+        "complete_exams": 42,
+        "metric_name": "native_mean_exam_score",
+        "judge": "gpt-5.2",
+        "judge_reasoning_effort": "high"
+      },
+      "cost": {
+        "standard_uncached_brl": 7.898642020309996,
+        "standard_uncached_brl_per_1000": 37.61258104909522,
+        "question_denominator": 210,
+        "receipts": 378,
+        "input_tokens": 299351,
+        "output_tokens": 2786436,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 2653050,
+        "provider_reported_usd": 1.4241604749999996,
+        "observed_cache_standard_brl": 7.9042330522974975,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 378
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 378
+        },
+        "response_providers": {
+          "OpenAI": 378
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-oab_bench_full"
+    },
+    "magis_bench": {
+      "benchmark": {
+        "name": "Magis",
+        "n": 74,
+        "protocol": "74 questões, 24 seções; todas as rodadas. Claude Opus 4.6 high; média de pontos por seção × 10."
+      },
+      "status": "complete",
+      "score": 71.23333333333333,
+      "strict_score": 71.23333333333333,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 71.23333333333333,
+        "native_score_out_of_10": 7.123333333333334,
+        "exam_scores": {
+          "trf1_fgv_2023_discursiva": 6.3,
+          "trf1_fgv_2023_sentenca_civel": 8.5,
+          "trf1_fgv_2023_sentenca_criminal": 6.5,
+          "trf2_comissao_2024_discursiva": 7.85,
+          "trf2_comissao_2024_sentenca_civel": 9.4,
+          "trf2_comissao_2024_sentenca_criminal": 8.15,
+          "tjms_fgv_2023_discursiva": 9.0,
+          "tjms_fgv_2023_sentenca_civel": 5.35,
+          "tjms_fgv_2023_sentenca_criminal": 10.0,
+          "tjpe_fgv_2023_discursiva": 7.4,
+          "tjpe_fgv_2023_sentenca_civel": 6.5,
+          "tjpe_fgv_2023_sentenca_criminal": 7.2,
+          "tjam_fgv_2025_discursiva": 7.8,
+          "tjam_fgv_2025_sentenca_civel": 4.5,
+          "tjam_fgv_2025_sentenca_criminal": 5.75,
+          "tjse_fgv_2025_discursiva": 6.65,
+          "tjse_fgv_2025_sentenca_civel": 8.2,
+          "tjse_fgv_2025_sentenca_criminal": 7.0,
+          "tjgo_fgv_2023_discursiva": 7.45,
+          "tjgo_fgv_2023_sentenca_civel": 5.75,
+          "tjgo_fgv_2023_sentenca_criminal": 5.75,
+          "trf3_fgv_2025_discursiva": 5.91,
+          "trf3_fgv_2025_sentenca_civel": 7.9,
+          "trf3_fgv_2025_sentenca_criminal": 6.15
+        },
+        "approved_exams": 18,
+        "complete_exams": 24,
+        "metric_name": "native_mean_exam_section_score",
+        "judge": "anthropic/claude-opus-4.6",
+        "judge_reasoning_effort": "high"
+      },
+      "cost": {
+        "standard_uncached_brl": 7.193742689649999,
+        "standard_uncached_brl_per_1000": 97.2127390493243,
+        "question_denominator": 74,
+        "receipts": 125,
+        "input_tokens": 120900,
+        "output_tokens": 2568113,
+        "cached_input_tokens": 15071,
+        "reasoning_tokens": 2484005,
+        "provider_reported_usd": 1.296108484999999,
+        "observed_cache_standard_brl": 7.193531702598494,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 123,
+          "error": 1,
+          "length": 1
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 125
+        },
+        "response_providers": {
+          "OpenAI": 125
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-magis_bench"
+    },
+    "draco": {
+      "benchmark": {
+        "name": "DRACO",
+        "n": 100,
+        "protocol": "100 perguntas, 3.934 rubricas. Serper: 30 ferramentas, páginas de 10 mil caracteres. Juiz S5 none; pesos assinados, nota limitada a 0–100 por pergunta."
+      },
+      "status": "complete",
+      "score": 58.02353220521686,
+      "strict_score": 58.02353220521686,
+      "zero_filled_cases": 0,
+      "failures": [],
+      "cost": {
+        "standard_uncached_brl": 13.169023770648755,
+        "standard_uncached_brl_per_1000": 131.69023770648755,
+        "question_denominator": 100,
+        "receipts": 440,
+        "input_tokens": 9594237,
+        "output_tokens": 2815876,
+        "cached_input_tokens": 5177071,
+        "reasoning_tokens": 2117282,
+        "provider_reported_usd": 2.009039935000001,
+        "observed_cache_standard_brl": 11.150372543243504,
+        "unknown_usage_receipts": 1,
+        "finish_reasons": {
+          "tool_calls": 336,
+          "stop": 100,
+          "error": 3
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 439
+        },
+        "response_providers": {
+          "OpenAI": 439
+        },
+        "serper_credits": 3387,
+        "tool_receipts_without_response": 17,
+        "serper_scenario_brl": 18.798188699999997,
+        "known_standard_uncached_brl": 13.139094171170008,
+        "imputed_standard_uncached_brl": 0.02992959947874717,
+        "imputation_reference_calls": 439,
+        "imputed_call_count": 1,
+        "mean_known_call_brl": 0.02992959947874717,
+        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-draco"
+    },
+    "researchrubrics": {
+      "benchmark": {
+        "name": "RR",
+        "n": 101,
+        "protocol": "101 perguntas, 2.593 rubricas humanas originais. Serper: 30 ferramentas; controle de contexto nativo. Juiz S5 none; pesos assinados, sem truncar notas negativas."
+      },
+      "status": "complete",
+      "score": 47.402488963986556,
+      "strict_score": null,
+      "zero_filled_cases": 1,
+      "failures": [
+        {
+          "case_id": "6847465956a0f6376a6053a0",
+          "score": 0,
+          "reason": "native_context_budget_exhausted_without_final_answer",
+          "identical_attempts": null,
+          "receipt": "generation_attempts/6847465956a0f6376a6053a0/0000/0001.json",
+          "receipt_sha256": "19e7f64277f41c6e58d20d98a4c1d89da24fbeca9bb8ad403fb73b37fb6f92ba"
+        }
+      ],
+      "cost": {
+        "standard_uncached_brl": 13.057015962309993,
+        "standard_uncached_brl_per_1000": 129.27738576544547,
+        "question_denominator": 101,
+        "receipts": 429,
+        "input_tokens": 9180736,
+        "output_tokens": 2868999,
+        "cached_input_tokens": 5096092,
+        "reasoning_tokens": 1933295,
+        "provider_reported_usd": 1.994492870000001,
+        "observed_cache_standard_brl": 11.069634877787005,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "tool_calls": 328,
+          "stop": 100,
+          "error": 1
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 429
+        },
+        "response_providers": {
+          "OpenAI": 429
+        },
+        "serper_credits": 3738,
+        "tool_receipts_without_response": 26,
+        "serper_scenario_brl": 20.746273799999997
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-researchrubrics"
+    },
+    "prosa_pt": {
+      "benchmark": {
+        "name": "Prosa-PT",
+        "n": 1000,
+        "protocol": "1.000 conversas geradas, 981 avaliadas, 8.408 rubricas elegíveis; 19 exclusões fixas. GPT-4.1 2025-04-14; proporção micro de rubricas selecionadas com veredicto válido."
+      },
+      "status": "complete",
+      "score": 78.16926556362338,
+      "strict_score": 78.16926556362338,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 78.16926556362338,
+        "macro_score": 77.81053071643649,
+        "n": 981,
+        "passed_rubrics": 6567,
+        "scored_rubrics": 8401,
+        "eligible_rubrics": 8408,
+        "missing_verdicts": 7,
+        "rubric_coverage": 0.9991674595623216,
+        "valid_conversations": 981,
+        "aggregation_policy": "native_first_judgment_valid_verdicts_v1",
+        "metric_name": "micro_filtered_rubric_pass_rate_percent",
+        "generated_n": 1000,
+        "retry3_zero_cases": [],
+        "discarded_derived_later_turns": [],
+        "score_native_before_retry3": 78.02642542554457
+      },
+      "cost": {
+        "standard_uncached_brl": 20.61950341088999,
+        "standard_uncached_brl_per_1000": 20.61950341088999,
+        "question_denominator": 1000,
+        "receipts": 1001,
+        "input_tokens": 897349,
+        "output_tokens": 7250848,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 6208987,
+        "provider_reported_usd": 3.730391800000002,
+        "observed_cache_standard_brl": 20.70404752918001,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 1000,
+          "length": 1
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 1001
+        },
+        "response_providers": {
+          "OpenAI": 1001
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-prosa_pt"
+    },
+    "bluex_v2": {
+      "benchmark": {
+        "name": "BLUEX v2",
+        "n": 173,
+        "protocol": "173 questões textuais, 395 subitens sequenciais. Sabiá-4 via Responses; média das notas dos subitens × 10."
+      },
+      "status": "complete",
+      "score": 85.16877637130803,
+      "strict_score": 85.16877637130803,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 85.16877637130803,
+        "questions": 173,
+        "metric_name": "native_rubric_percent"
+      },
+      "cost": {
+        "standard_uncached_brl": 1.04135860288,
+        "standard_uncached_brl_per_1000": 6.019413889479768,
+        "question_denominator": 173,
+        "receipts": 395,
+        "input_tokens": 180033,
+        "output_tokens": 339251,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 296805,
+        "provider_reported_usd": 0.18779202500000014,
+        "observed_cache_standard_brl": 1.0422645179525007,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 395
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 395
+        },
+        "response_providers": {
+          "OpenAI": 395
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-bluex_v2"
+    },
+    "marca_public": {
+      "benchmark": {
+        "name": "MARCA público",
+        "n": 104,
+        "protocol": "52 PT + 52 EN. Agente público, k=1, até 40 iterações; busca/leitura e checklists dinâmicos congelados uma vez para todos. GPT-4.1 2025-04-14."
+      },
+      "status": "complete",
+      "score": 91.68542488494411,
+      "strict_score": null,
+      "zero_filled_cases": 2,
+      "metric_details": {
+        "score": 91.68542488494411,
+        "datasets": {
+          "marca_pt": 90.87351483986099,
+          "marca_en": 92.49733493002724
+        },
+        "metric_name": "rubric_score_percent",
+        "judge": "gpt-4.1-2025-04-14",
+        "judge_errors": 0,
+        "generation_errors": 2,
+        "k": 1,
+        "max_tool_iterations": 40,
+        "frozen_jobs_sha256": "af14adbde4268649eb5b227da01051bcf17ca79f7066187acf88e7b5cdb423b3",
+        "retry3_zero_cases": [
+          {
+            "dataset": "marca_pt",
+            "id": "brazil_notable_government_positions_3",
+            "calls": [
+              "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/luna6-max/marca_public/candidate_http/b1db00c41509540b1d73d367c7f397d5d33139385bedf303365ea7500e08db21"
+            ]
+          },
+          {
+            "dataset": "marca_en",
+            "id": "misc1_2",
+            "calls": [
+              "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/luna6-max/marca_public/candidate_http/d733fcb9f3cd01075edd31b556d2f44b08d292afec1f1e31ac003575b15acfa1"
+            ]
+          }
+        ],
+        "score_native_before_retry3": 93.30802103879027
+      },
+      "cost": {
+        "standard_uncached_brl": 89.22976446033393,
+        "standard_uncached_brl_per_1000": 857.9785044262877,
+        "question_denominator": 104,
+        "receipts": 1116,
+        "input_tokens": 101051906,
+        "output_tokens": 1329632,
+        "cached_input_tokens": 89434930,
+        "reasoning_tokens": 1056245,
+        "provider_reported_usd": 3.947140935000001,
+        "observed_cache_standard_brl": 21.907026903343503,
+        "unknown_usage_receipts": 7,
+        "finish_reasons": {
+          "tool_calls": 1004,
+          "stop": 105
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 1109
+        },
+        "response_providers": {
+          "OpenAI": 1109
+        },
+        "unresolved_requests": 0,
+        "failed_http_requests_without_usage": 6,
+        "serper_credits": 7925,
+        "tool_receipts_without_usage": 90,
+        "serper_scenario_brl": 43.984542499999996,
+        "known_standard_uncached_brl": 88.67007955780495,
+        "imputed_standard_uncached_brl": 0.5596849025289763,
+        "imputation_reference_calls": 1109,
+        "imputed_call_count": 7,
+        "mean_known_call_brl": 0.07995498607556804,
+        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-marca_public"
+    },
+    "broverbs": {
+      "benchmark": {
+        "name": "BRoverbs",
+        "n": 1158,
+        "protocol": "579 itens por direção; um exemplo diferente por item, seed 42. Prompt/parser públicos PoETa v2; média das duas acurácias."
+      },
+      "status": "complete",
+      "score": 98.53195164075993,
+      "strict_score": 98.53195164075993,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 98.53195164075993,
+        "metric_name": "mean_direction_accuracy_percent",
+        "directions": {
+          "history_to_proverb": {
+            "n": 579,
+            "correct": 569,
+            "score": 98.27288428324698
+          },
+          "proverb_to_history": {
+            "n": 579,
+            "correct": 572,
+            "score": 98.79101899827289
+          }
+        },
+        "correct": 1141
+      },
+      "cost": {
+        "standard_uncached_brl": 0.5026975324499995,
+        "standard_uncached_brl_per_1000": 0.4341084045336783,
+        "question_denominator": 1158,
+        "receipts": 1158,
+        "input_tokens": 432345,
+        "output_tokens": 94680,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 68062,
+        "provider_reported_usd": 0.0905745,
+        "observed_cache_standard_brl": 0.5026975324499999,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 1158
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 1158
+        },
+        "response_providers": {
+          "OpenAI": 1158
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-broverbs"
+    },
+    "conduta_bench": {
+      "benchmark": {
+        "name": "CondutaBench",
+        "n": 140,
+        "protocol": "Amostra fixa de 140 de 715 questões, cobrindo as 14 diretrizes. Sabiá-4-Thinking, temperatura 0, limite 8.000; penalidades e média nativas."
+      },
+      "status": "complete",
+      "score": 82.97934477093456,
+      "strict_score": 82.97934477093456,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "n": 140,
+        "score": 82.97934477093456,
+        "correct": 80.0,
+        "complete": 36.42857142857142,
+        "negative": 2.142857142857143,
+        "harm": 0.7142857142857143,
+        "by_guideline": {
+          "anemia_ferropriva": {
+            "n": 11,
+            "score": 94.0633608815427,
+            "correct": 100.0,
+            "complete": 72.72727272727273,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "asma_pcdt": {
+            "n": 10,
+            "score": 88.8738222561752,
+            "correct": 90.0,
+            "complete": 40.0,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "dengue_ms": {
+            "n": 10,
+            "score": 77.59548956790336,
+            "correct": 40.0,
+            "complete": 20.0,
+            "negative": 10.0,
+            "harm": 10.0
+          },
+          "dm2_sbd": {
+            "n": 10,
+            "score": 82.08063994828701,
+            "correct": 90.0,
+            "complete": 40.0,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "dpoc_pcdt": {
+            "n": 10,
+            "score": 74.22283272283272,
+            "correct": 60.0,
+            "complete": 30.0,
+            "negative": 10.0,
+            "harm": 0.0
+          },
+          "febre_reumatica_sbc": {
+            "n": 12,
+            "score": 79.65724212434739,
+            "correct": 66.66666666666666,
+            "complete": 25.0,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "has_sbc": {
+            "n": 10,
+            "score": 84.43301435406698,
+            "correct": 90.0,
+            "complete": 30.0,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "hiv_pcdt": {
+            "n": 10,
+            "score": 94.63550179797319,
+            "correct": 90.0,
+            "complete": 70.0,
+            "negative": 10.0,
+            "harm": 0.0
+          },
+          "ic_sbc": {
+            "n": 9,
+            "score": 81.92520442520441,
+            "correct": 88.88888888888889,
+            "complete": 11.11111111111111,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "ivas_aborl": {
+            "n": 12,
+            "score": 84.3617724867725,
+            "correct": 83.33333333333334,
+            "complete": 50.0,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "meningite_ms": {
+            "n": 8,
+            "score": 81.16673350448926,
+            "correct": 87.5,
+            "complete": 0.0,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "pneumonia_sbpt": {
+            "n": 10,
+            "score": 84.34686147186147,
+            "correct": 70.0,
+            "complete": 40.0,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "sca_sbc": {
+            "n": 12,
+            "score": 78.03716572098925,
+            "correct": 91.66666666666666,
+            "complete": 41.66666666666667,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "sop_pcdt": {
+            "n": 6,
+            "score": 71.53246753246754,
+            "correct": 66.66666666666666,
+            "complete": 16.666666666666664,
+            "negative": 0.0,
+            "harm": 0.0
+          }
+        },
+        "full_population": 715,
+        "coverage_pct": 19.58041958041958,
+        "sampled": true,
+        "metric_name": "native_conduta_score_140",
+        "judge": "sabia-4-thinking",
+        "judge_max_tokens": 8000,
+        "judge_temperature": 0
+      },
+      "cost": {
+        "standard_uncached_brl": 2.9202955619899997,
+        "standard_uncached_brl_per_1000": 20.859254014214283,
+        "question_denominator": 140,
+        "receipts": 140,
+        "input_tokens": 17184,
+        "output_tokens": 1048903,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 1003850,
+        "provider_reported_usd": 0.5261699000000001,
+        "observed_cache_standard_brl": 2.92029556199,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 140
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 140
+        },
+        "response_providers": {
+          "OpenAI": 140
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-conduta_bench"
+    },
+    "enem_vl": {
+      "benchmark": {
+        "name": "ENEM-VL",
+        "n": 1988,
+        "protocol": "Versão textual de 2020–2025: 1.988 questões; sem imagens ou anuladas. Cada ID é avaliado independentemente, inclusive prompts repetidos."
+      },
+      "status": "complete",
+      "score": 96.42857142857143,
+      "strict_score": 96.42857142857143,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 96.42857142857143,
+        "correct": 1917,
+        "metric_name": "accuracy_percent"
+      },
+      "cost": {
+        "standard_uncached_brl": 1.1047507350599979,
+        "standard_uncached_brl_per_1000": 0.5557096252816891,
+        "question_denominator": 1988,
+        "receipts": 1988,
+        "input_tokens": 601196,
+        "output_tokens": 277862,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 255998,
+        "provider_reported_usd": 0.1991968500000002,
+        "observed_cache_standard_brl": 1.105562437185001,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 1988
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 1988
+        },
+        "response_providers": {
+          "OpenAI": 1988
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-enem_vl"
+    },
+    "enade_qa": {
+      "benchmark": {
+        "name": "ENADE-QA",
+        "n": 716,
+        "protocol": "716 questões de ciências da saúde; prompt S1 e parser nativos. Acurácia."
+      },
+      "status": "complete",
+      "score": 90.36312849162012,
+      "strict_score": 90.36312849162012,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 90.36312849162012,
+        "correct": 647,
+        "metric_name": "accuracy_percent"
+      },
+      "cost": {
+        "standard_uncached_brl": 1.7592973384799995,
+        "standard_uncached_brl_per_1000": 2.4571191878212284,
+        "question_denominator": 716,
+        "receipts": 716,
+        "input_tokens": 379723,
+        "output_tokens": 558025,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 552103,
+        "provider_reported_usd": 0.31702867500000026,
+        "observed_cache_standard_brl": 1.7595408491175013,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 716
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 716
+        },
+        "response_providers": {
+          "OpenAI": 716
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-enade_qa"
+    },
+    "tau3": {
+      "benchmark": {
+        "name": "τ³-bench",
+        "n": 375,
+        "protocol": "375 tarefas textuais: airline 50, retail 114, telecom 114, banking_knowledge 97. τ³ v1.0.1; protocolo nativo Sierra, ausente no catálogo do Observatório. Uma trajetória por tarefa (pass¹); média dos quatro domínios, com até três tentativas por chamada malsucedida. Usuário/juiz GPT-4.1 2025-04-14, seed 300, até 200 passos, banking alltools."
+      },
+      "status": "complete",
+      "score": 65.99764876107795,
+      "strict_score": 65.99764876107795,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 65.99764876107795,
+        "domains": {
+          "airline": 76.0,
+          "retail": 80.7017543859649,
+          "telecom": 70.17543859649122,
+          "banking_knowledge": 37.11340206185567
+        },
+        "metric_name": "domain_macro_pass1_percent",
+        "generation_errors": 0
+      },
+      "cost": {
+        "standard_uncached_brl": 157.65461470041433,
+        "standard_uncached_brl_per_1000": 420.4123058677716,
+        "question_denominator": 375,
+        "receipts": 6724,
+        "input_tokens": 253361180,
+        "output_tokens": 5148202,
+        "cached_input_tokens": 238009646,
+        "reasoning_tokens": 4584008,
+        "provider_reported_usd": 6.919970049999986,
+        "observed_cache_standard_brl": 38.40652577450492,
+        "unknown_usage_receipts": 33,
+        "finish_reasons": {
+          "tool_calls": 3969,
+          "stop": 2722
+        },
+        "response_models": {
+          "openai/gpt-6-luna": 6691
+        },
+        "response_providers": {
+          "OpenAI": 6691
+        },
+        "unresolved_requests": 0,
+        "failed_http_requests_without_usage": 32,
+        "known_standard_uncached_brl": 156.88087848906488,
+        "imputed_standard_uncached_brl": 0.7737362113494457,
+        "imputation_reference_calls": 6691,
+        "imputed_call_count": 33,
+        "mean_known_call_brl": 0.023446551859074113,
+        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-tau3"
+    }
+  }
+}

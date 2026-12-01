@@ -1,0 +1,1067 @@
+{
+  "model_id": "haiku55-max",
+  "name": "Haiku 5.5 max",
+  "campaign": "s5-public-20261201",
+  "source_sha256": "ef1e26a16e3e3e3d0d88a1322eaf26acd02ee7cdd96870af2bbb5ccfb8293fed",
+  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v2",
+  "benchmarks": {
+    "oab_bench_full": {
+      "benchmark": {
+        "name": "OAB",
+        "n": 210,
+        "protocol": "210 questões, 42 provas; todas as rodadas. GPT-5.2 high; média de pontos por prova × 10."
+      },
+      "status": "complete",
+      "score": 92.07142857142857,
+      "strict_score": 92.07142857142857,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 92.07142857142857,
+        "native_score_out_of_10": 9.207142857142857,
+        "exam_scores": {
+          "39_direito_administrativo": 9.2,
+          "39_direito_civil": 9.5,
+          "39_direito_constitucional": 8.8,
+          "39_direito_empresarial": 8.65,
+          "39_direito_penal": 9.55,
+          "39_direito_do_trabalho": 9.299999999999999,
+          "39_direito_tributario": 9.6,
+          "40_direito_administrativo": 8.2,
+          "40_direito_civil": 10.0,
+          "40_direito_constitucional": 9.9,
+          "40_direito_empresarial": 8.0,
+          "40_direito_penal": 10.0,
+          "40_direito_do_trabalho": 9.4,
+          "40_direito_tributario": 9.9,
+          "41_direito_administrativo": 9.9,
+          "41_direito_civil": 8.25,
+          "41_direito_constitucional": 7.8,
+          "41_direito_empresarial": 8.95,
+          "41_direito_penal": 9.9,
+          "41_direito_do_trabalho": 10.0,
+          "41_direito_tributario": 9.3,
+          "42_direito_penal": 8.95,
+          "42_direito_tributario": 9.9,
+          "42_direito_empresarial": 8.6,
+          "42_direito_civil": 9.45,
+          "42_direito_administrativo": 9.9,
+          "42_direito_constitucional": 8.8,
+          "42_direito_do_trabalho": 9.9,
+          "43_direito_administrativo": 9.4,
+          "43_direito_civil": 8.8,
+          "43_direito_do_trabalho": 9.100000000000001,
+          "43_direito_constitucional": 9.0,
+          "43_direito_empresarial": 7.85,
+          "43_direito_penal": 9.0,
+          "43_direito_tributario": 9.100000000000001,
+          "44_direito_administrativo": 8.75,
+          "44_direito_civil": 9.6,
+          "44_direito_do_trabalho": 9.25,
+          "44_direito_constitucional": 10.0,
+          "44_direito_empresarial": 8.85,
+          "44_direito_tributario": 8.7,
+          "44_direito_penal": 9.700000000000001
+        },
+        "approved_exams": 42,
+        "complete_exams": 42,
+        "metric_name": "native_mean_exam_score",
+        "judge": "gpt-5.2",
+        "judge_reasoning_effort": "high",
+        "retry3_zero_cases": [],
+        "revision": {
+          "affected_cases": 41,
+          "reused_cases": 169,
+          "first_revised_turn": {
+            "41_direito_tributario_peca_profissional": 0,
+            "44_direito_penal_peca_profissional": 0,
+            "43_direito_do_trabalho_peca_profissional": 0,
+            "43_direito_administrativo_peca_profissional": 0,
+            "43_direito_empresarial_peca_profissional": 0,
+            "39_direito_constitucional_peca_profissional": 0,
+            "41_direito_penal_peca_profissional": 0,
+            "44_direito_tributario_peca_profissional": 0,
+            "42_direito_empresarial_peca_profissional": 0,
+            "39_direito_penal_peca_profissional": 0,
+            "40_direito_administrativo_peca_profissional": 0,
+            "42_direito_administrativo_peca_profissional": 0,
+            "44_direito_civil_peca_profissional": 0,
+            "40_direito_do_trabalho_peca_profissional": 0,
+            "44_direito_empresarial_peca_profissional": 0,
+            "43_direito_tributario_peca_profissional": 0,
+            "43_direito_civil_peca_profissional": 0,
+            "41_direito_civil_peca_profissional": 0,
+            "40_direito_tributario_peca_profissional": 0,
+            "42_direito_tributario_peca_profissional": 0,
+            "40_direito_constitucional_peca_profissional": 0,
+            "42_direito_do_trabalho_peca_profissional": 0,
+            "44_direito_do_trabalho_peca_profissional": 0,
+            "39_direito_tributario_peca_profissional": 0,
+            "41_direito_empresarial_peca_profissional": 0,
+            "44_direito_constitucional_peca_profissional": 0,
+            "40_direito_empresarial_peca_profissional": 0,
+            "39_direito_do_trabalho_peca_profissional": 0,
+            "39_direito_administrativo_peca_profissional": 0,
+            "42_direito_civil_peca_profissional": 0,
+            "40_direito_civil_peca_profissional": 0,
+            "39_direito_civil_peca_profissional": 0,
+            "44_direito_administrativo_peca_profissional": 0,
+            "40_direito_penal_peca_profissional": 0,
+            "42_direito_constitucional_peca_profissional": 0,
+            "41_direito_constitucional_peca_profissional": 0,
+            "41_direito_administrativo_peca_profissional": 0,
+            "41_direito_do_trabalho_peca_profissional": 0,
+            "43_direito_penal_peca_profissional": 0,
+            "39_direito_empresarial_peca_profissional": 0,
+            "42_direito_penal_peca_profissional": 0
+          },
+          "previous_score": 57.57142857142857
+        }
+      },
+      "cost": {
+        "standard_uncached_brl": 76.09479978776996,
+        "standard_uncached_brl_per_1000": 362.3561894655712,
+        "question_denominator": 210,
+        "receipts": 378,
+        "input_tokens": 824677,
+        "output_tokens": 27256120,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 26166565,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 378
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 378
+        },
+        "response_providers": {
+          "Anthropic": 337,
+          "Anthropic direct Batch": 41
+        },
+        "provider_reported_usd_partial": 10.4112788,
+        "provider_reported_usd": null,
+        "observed_cache_standard_brl_partial": 57.783638467879996,
+        "observed_cache_standard_brl": null,
+        "revision": {
+          "reused_receipts": 337,
+          "new_direct_receipts": 41,
+          "superseded_receipts": 109,
+          "incremental_standard_uncached_brl": 18.311161319889994,
+          "previous_evaluation_standard_uncached_brl": 96.36865022944254,
+          "superseded_known_standard_uncached_brl": 38.368938554770004,
+          "policy": "Revised evaluation = retained original calls plus new direct calls, including all attempts. Superseded original calls and derived later turns are excluded from the revised table; their historical spend is preserved separately. Primary cost uses standard uncached tariff without Batch discount.",
+          "pricing_source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        }
+      },
+      "source": "revised_anthropic_direct_256k",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-oab_bench_full",
+      "revision": {
+        "previous_score": 57.57142857142857,
+        "revised_cases": 41,
+        "reused_cases": 169,
+        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-oab_bench_full-receipts:latest",
+        "verification_sha256": "78fdc83e542c570b20eabd1ee7fdc7bb629da9d2b33c1f683040339da2c52a66"
+      }
+    },
+    "magis_bench": {
+      "benchmark": {
+        "name": "Magis",
+        "n": 74,
+        "protocol": "74 questões, 24 seções; todas as rodadas. Claude Opus 4.6 high; média de pontos por seção × 10."
+      },
+      "status": "complete",
+      "score": 67.54166666666666,
+      "strict_score": 67.54166666666666,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 67.54166666666666,
+        "native_score_out_of_10": 6.754166666666666,
+        "exam_scores": {
+          "trf1_fgv_2023_discursiva": 8.68,
+          "trf1_fgv_2023_sentenca_civel": 6.0,
+          "trf1_fgv_2023_sentenca_criminal": 8.0,
+          "trf2_comissao_2024_discursiva": 6.1,
+          "trf2_comissao_2024_sentenca_civel": 6.8,
+          "trf2_comissao_2024_sentenca_criminal": 7.6,
+          "tjms_fgv_2023_discursiva": 8.8,
+          "tjms_fgv_2023_sentenca_civel": 6.5,
+          "tjms_fgv_2023_sentenca_criminal": 7.0,
+          "tjpe_fgv_2023_discursiva": 7.45,
+          "tjpe_fgv_2023_sentenca_civel": 5.0,
+          "tjpe_fgv_2023_sentenca_criminal": 7.7,
+          "tjam_fgv_2025_discursiva": 6.25,
+          "tjam_fgv_2025_sentenca_civel": 4.25,
+          "tjam_fgv_2025_sentenca_criminal": 6.25,
+          "tjse_fgv_2025_discursiva": 7.4,
+          "tjse_fgv_2025_sentenca_civel": 8.45,
+          "tjse_fgv_2025_sentenca_criminal": 5.75,
+          "tjgo_fgv_2023_discursiva": 5.95,
+          "tjgo_fgv_2023_sentenca_civel": 4.95,
+          "tjgo_fgv_2023_sentenca_criminal": 6.75,
+          "trf3_fgv_2025_discursiva": 6.42,
+          "trf3_fgv_2025_sentenca_civel": 7.5,
+          "trf3_fgv_2025_sentenca_criminal": 6.55
+        },
+        "approved_exams": 19,
+        "complete_exams": 24,
+        "metric_name": "native_mean_exam_section_score",
+        "judge": "anthropic/claude-opus-4.6",
+        "judge_reasoning_effort": "high",
+        "retry3_zero_cases": [],
+        "revision": {
+          "affected_cases": 19,
+          "reused_cases": 55,
+          "first_revised_turn": {
+            "tjse_fgv_2025_sentenca_civel_questao_1": 0,
+            "tjam_fgv_2025_sentenca_civel_questao_1": 0,
+            "tjms_fgv_2023_discursiva_questao_3": 0,
+            "tjam_fgv_2025_sentenca_criminal_questao_1": 0,
+            "tjms_fgv_2023_sentenca_civel_questao_1": 0,
+            "trf2_comissao_2024_sentenca_criminal_questao_1": 0,
+            "tjpe_fgv_2023_sentenca_civel_questao_1": 0,
+            "trf1_fgv_2023_sentenca_civel_questao_1": 0,
+            "tjam_fgv_2025_discursiva_questao_1": 0,
+            "trf2_comissao_2024_sentenca_civel_questao_1": 0,
+            "trf3_fgv_2025_discursiva_questao_4": 0,
+            "tjpe_fgv_2023_sentenca_criminal_questao_1": 0,
+            "trf1_fgv_2023_sentenca_criminal_questao_1": 0,
+            "tjms_fgv_2023_sentenca_criminal_questao_1": 0,
+            "tjse_fgv_2025_sentenca_criminal_questao_1": 0,
+            "trf3_fgv_2025_sentenca_civel_questao_1": 0,
+            "tjgo_fgv_2023_sentenca_civel_questao_1": 0,
+            "trf3_fgv_2025_sentenca_criminal_questao_1": 0,
+            "tjgo_fgv_2023_sentenca_criminal_questao_1": 0
+          },
+          "previous_score": 23.258333333333333
+        }
+      },
+      "cost": {
+        "standard_uncached_brl": 28.322661474029992,
+        "standard_uncached_brl_per_1000": 382.7386685679729,
+        "question_denominator": 74,
+        "receipts": 124,
+        "input_tokens": 292688,
+        "output_tokens": 10147643,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 9878164,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 124
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 124
+        },
+        "response_providers": {
+          "Anthropic": 104,
+          "Anthropic direct Batch": 20
+        },
+        "provider_reported_usd_partial": 3.2885815000000003,
+        "provider_reported_usd": null,
+        "observed_cache_standard_brl_partial": 18.25195618315,
+        "observed_cache_standard_brl": null,
+        "revision": {
+          "reused_receipts": 104,
+          "new_direct_receipts": 20,
+          "superseded_receipts": 56,
+          "incremental_standard_uncached_brl": 10.070705290879998,
+          "previous_evaluation_standard_uncached_brl": 38.06110503331996,
+          "superseded_known_standard_uncached_brl": 19.809148850170015,
+          "policy": "Revised evaluation = retained original calls plus new direct calls, including all attempts. Superseded original calls and derived later turns are excluded from the revised table; their historical spend is preserved separately. Primary cost uses standard uncached tariff without Batch discount.",
+          "pricing_source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        }
+      },
+      "source": "revised_anthropic_direct_256k",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-magis_bench",
+      "revision": {
+        "previous_score": 23.258333333333333,
+        "revised_cases": 19,
+        "reused_cases": 55,
+        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-magis_bench-receipts:v0",
+        "verification_sha256": "799d0566d6f5f629ed8ad7d680ead02f34747f58f6e018f533a373fdb6be32fd"
+      }
+    },
+    "draco": {
+      "benchmark": {
+        "name": "DRACO",
+        "n": 100,
+        "protocol": "100 perguntas, 3.934 rubricas. Serper: 30 ferramentas, páginas de 10 mil caracteres. Juiz S5 none; pesos assinados, nota limitada a 0–100 por pergunta."
+      },
+      "status": "complete",
+      "score": 64.2739129466884,
+      "strict_score": null,
+      "zero_filled_cases": 1,
+      "failures": [
+        {
+          "case_id": "056e9cbe-d8eb-48a8-9618-432222100e79",
+          "score": 0,
+          "reason": "provider_refusal_after_three_identical_attempts",
+          "identical_attempts": 3,
+          "receipt": "generation_attempts/056e9cbe-d8eb-48a8-9618-432222100e79_a3fa969e9aa16e63/0015/0003.json",
+          "receipt_sha256": "4e45790ce5fad8cbf7c432e75e6d61624126229720b84465c3e63c76cec190a9"
+        }
+      ],
+      "cost": {
+        "standard_uncached_brl": 188.52003746123006,
+        "standard_uncached_brl_per_1000": 1885.2003746123005,
+        "question_denominator": 100,
+        "receipts": 1302,
+        "input_tokens": 77077803,
+        "output_tokens": 12195192,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 10797916,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "tool_calls": 1200,
+          "content_filter": 3,
+          "stop": 99
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 1302
+        },
+        "response_providers": {
+          "Anthropic": 1069,
+          "Anthropic direct Batch": 233
+        },
+        "provider_reported_usd_partial": 26.96208870000001,
+        "provider_reported_usd": null,
+        "observed_cache_standard_brl_partial": 149.64228849387004,
+        "observed_cache_standard_brl": null,
+        "revision": {
+          "reused_receipts": 1069,
+          "new_direct_receipts": 233,
+          "superseded_receipts": 273,
+          "incremental_standard_uncached_brl": 38.87774896735996,
+          "previous_evaluation_standard_uncached_brl": 251.2455510152996,
+          "superseded_known_standard_uncached_brl": 101.60326252142998,
+          "policy": "Revised evaluation = retained original calls plus new direct calls, including all attempts. Superseded original calls and derived later turns are excluded from the revised table; their historical spend is preserved separately. Primary cost uses standard uncached tariff without Batch discount.",
+          "pricing_source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        }
+      },
+      "source": "revised_anthropic_direct_256k",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-draco",
+      "revision": {
+        "previous_score": 63.67775100157624,
+        "revised_cases": 18,
+        "reused_cases": 82,
+        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-draco-receipts:v0",
+        "verification_sha256": "aad15f4bb8211af4eb68759a1dacc9563bf33223028dc32fafbea25b2fc63505"
+      }
+    },
+    "researchrubrics": {
+      "benchmark": {
+        "name": "RR",
+        "n": 101,
+        "protocol": "101 perguntas, 2.593 rubricas humanas originais. Serper: 30 ferramentas; controle de contexto nativo. Juiz S5 none; pesos assinados, sem truncar notas negativas."
+      },
+      "status": "complete",
+      "score": 55.45234405945501,
+      "strict_score": 55.45234405945501,
+      "zero_filled_cases": 0,
+      "failures": [],
+      "cost": {
+        "standard_uncached_brl": 158.22416891455998,
+        "standard_uncached_brl_per_1000": 1566.5759298471285,
+        "question_denominator": 101,
+        "receipts": 1166,
+        "input_tokens": 65807587,
+        "output_tokens": 12445625,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 10874206,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "tool_calls": 1065,
+          "stop": 101
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 1166
+        },
+        "response_providers": {
+          "Anthropic": 782,
+          "Anthropic direct Batch": 384
+        },
+        "provider_reported_usd_partial": 16.48365760000002,
+        "provider_reported_usd": null,
+        "observed_cache_standard_brl_partial": 91.4859480457601,
+        "observed_cache_standard_brl": null,
+        "revision": {
+          "reused_receipts": 782,
+          "new_direct_receipts": 384,
+          "superseded_receipts": 397,
+          "incremental_standard_uncached_brl": 66.73822086879996,
+          "previous_evaluation_standard_uncached_brl": 218.39384421331982,
+          "superseded_known_standard_uncached_brl": 126.90789616756003,
+          "policy": "Revised evaluation = retained original calls plus new direct calls, including all attempts. Superseded original calls and derived later turns are excluded from the revised table; their historical spend is preserved separately. Primary cost uses standard uncached tariff without Batch discount.",
+          "pricing_source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        }
+      },
+      "source": "revised_anthropic_direct_256k",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-researchrubrics",
+      "revision": {
+        "previous_score": 48.476685674694345,
+        "revised_cases": 33,
+        "reused_cases": 68,
+        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-researchrubrics-receipts:v0",
+        "verification_sha256": "18e372a1b515319cfa7c6ff2ee17d3fbebd0e64ae81b41a440b1b3b1dffe1d58"
+      }
+    },
+    "prosa_pt": {
+      "benchmark": {
+        "name": "Prosa-PT",
+        "n": 1000,
+        "protocol": "1.000 conversas geradas, 981 avaliadas, 8.408 rubricas elegíveis; 19 exclusões fixas. GPT-4.1 2025-04-14; proporção micro de rubricas selecionadas com veredicto válido."
+      },
+      "status": "complete",
+      "score": 84.01571054510832,
+      "strict_score": null,
+      "zero_filled_cases": 3,
+      "metric_details": {
+        "score": 84.01571054510832,
+        "macro_score": 84.08588787737749,
+        "n": 981,
+        "passed_rubrics": 7059,
+        "scored_rubrics": 8402,
+        "eligible_rubrics": 8408,
+        "missing_verdicts": 6,
+        "rubric_coverage": 0.9992863939105614,
+        "valid_conversations": 981,
+        "aggregation_policy": "native_first_judgment_valid_verdicts_v1",
+        "metric_name": "micro_filtered_rubric_pass_rate_percent",
+        "generated_n": 1000,
+        "retry3_zero_cases": [
+          {
+            "id": "f70f1506931d49b0356f07c96dc1e185",
+            "turn": 0,
+            "failed_call": "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/haiku55-max/prosa_pt/candidate_http/ca60b8882cd5b3bef4f9dfae591d410fdc8719b929d12ec34daeff1a036b2045"
+          },
+          {
+            "id": "81b0a394a35a5ff15f8befe376451628",
+            "turn": 0,
+            "failed_call": "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/haiku256/ordinary/prosa_pt/candidate_http/73ae5f74e4462545ef5973e586fea4885d295daafc1e86b011fdd18d11939e30",
+            "max_tokens": 256000
+          },
+          {
+            "id": "ea8d92045f3ef63fe18b597443097cd6",
+            "turn": 0,
+            "failed_call": "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/haiku256/ordinary/prosa_pt/candidate_http/0067098cc6477691caff178f41ec8fe48741d71893d1a158c24689ae101a6996",
+            "max_tokens": 256000
+          }
+        ],
+        "revision": {
+          "affected_cases": 38,
+          "reused_cases": 962,
+          "first_revised_turn": {
+            "81b0a394a35a5ff15f8befe376451628": 0,
+            "c95164a5dd177e2858b9749024bf3c6a": 0,
+            "d0df0c192824d20cf1b4757a81bf244e": 0,
+            "c7649ce55a1b6a27dd1506f611448a57": 0,
+            "0e2d544c78a22b29d47167be352871c1": 0,
+            "e8b0224601a29aafb57f1f97a2c94a04": 0,
+            "5f3e6143090ad26a7abbc117139ed4df": 0,
+            "eb2de649f061466b1e60be2a74b66962": 0,
+            "1850b05480889aeca1625e108a00822d": 0,
+            "f102ed7a1f88a56f3829b7c4caab4cd1": 0,
+            "d89787f71ff6806751317439aaf7afa0": 0,
+            "2460264ba8f90cca382f2c4538b30a96": 0,
+            "372efe6628874d00807b3b8e082fe936": 0,
+            "3892a29469bdb92aebfc37bd2a6ada75": 0,
+            "352ac5817fbc9f94e3023ad7d5516ae2": 0,
+            "99cd1214fa09d4a6a0b1fb322049b2df": 0,
+            "29a8663cfec7240375f075e81b590ef0": 0,
+            "5c347f6160ed03a1d08e1abf8d74fd72": 0,
+            "f4663a59d5bc3c1df1591a0da93f39c7": 0,
+            "5f5c25f6682d028b8e6969c138ece59f": 0,
+            "aa0c1c8417c734ac36128c538205ea8a": 0,
+            "7986341fca2b3274015e6768d629cb56": 0,
+            "2a73bc18511281202d472c2764b39ff9": 0,
+            "4393ef42507eea6b1f72e0ea0220611f": 0,
+            "84eb8bc4b1f1d0e6e08646ed41482209": 0,
+            "68ae8032b44d26f02251f8fa0705a516": 0,
+            "290118fff4e0fc975f830e3c70dc3e62": 0,
+            "f7250276d36bbd8dfc5ae9d7d12ec5af": 0,
+            "bd5273fd770a4a5436797b8397dedc5a": 0,
+            "72c5ec331e6037deb048e1528deb70a9": 0,
+            "02578fc5641ed768b2a4d764ac40f6d7": 0,
+            "ea8d92045f3ef63fe18b597443097cd6": 0,
+            "18302608a8eeb1242b330454a02c3e6d": 0,
+            "da36cb196e9e72aace0cc1a23ae31461": 0,
+            "ee43a4cf11ccb2ebed231cc46781e845": 0,
+            "8293ae8a9d9c6e9248ecbf90882c9307": 0,
+            "9d8b484ee818884b02ecc5803b40a241": 0,
+            "4eeeac76a7c2f7d4863f328d537b5c63": 0
+          },
+          "previous_score": 79.99285884313258
+        }
+      },
+      "cost": {
+        "standard_uncached_brl": 98.96008178740999,
+        "standard_uncached_brl_per_1000": 98.96008178740999,
+        "question_denominator": 1000,
+        "receipts": 1007,
+        "input_tokens": 1530826,
+        "output_tokens": 35354483,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 32929492,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 997,
+          "content_filter": 3,
+          "length": 7
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 1007
+        },
+        "response_providers": {
+          "Anthropic": 964,
+          "Anthropic direct Batch": 43
+        },
+        "provider_reported_usd_partial": 13.860405200000006,
+        "provider_reported_usd": null,
+        "observed_cache_standard_brl_partial": 76.92663490052003,
+        "observed_cache_standard_brl": null,
+        "revision": {
+          "reused_receipts": 964,
+          "new_direct_receipts": 43,
+          "superseded_receipts": 95,
+          "incremental_standard_uncached_brl": 22.03344688689,
+          "previous_evaluation_standard_uncached_brl": 110.20418591438367,
+          "superseded_known_standard_uncached_brl": 33.06942223971001,
+          "policy": "Revised evaluation = retained original calls plus new direct calls, including all attempts. Superseded original calls and derived later turns are excluded from the revised table; their historical spend is preserved separately. Primary cost uses standard uncached tariff without Batch discount.",
+          "pricing_source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        }
+      },
+      "source": "revised_anthropic_direct_256k",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-prosa_pt",
+      "revision": {
+        "previous_score": 79.99285884313258,
+        "revised_cases": 38,
+        "reused_cases": 962,
+        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-prosa_pt-receipts:v0",
+        "verification_sha256": "23bf67f96ff24e1d758a1f4a6d7be0432025d4a3be38cd5f40f4a8607a4bbe61"
+      }
+    },
+    "bluex_v2": {
+      "benchmark": {
+        "name": "BLUEX v2",
+        "n": 173,
+        "protocol": "173 questões textuais, 395 subitens sequenciais. Sabiá-4 via Responses; média das notas dos subitens × 10."
+      },
+      "status": "complete",
+      "score": 92.0210970464135,
+      "strict_score": 92.0210970464135,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 92.0210970464135,
+        "questions": 173,
+        "metric_name": "native_rubric_percent"
+      },
+      "cost": {
+        "standard_uncached_brl": 20.351113340120005,
+        "standard_uncached_brl_per_1000": 117.63649329549136,
+        "question_denominator": 173,
+        "receipts": 395,
+        "input_tokens": 485437,
+        "output_tokens": 7236515,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 6849694,
+        "provider_reported_usd": 3.6668011999999983,
+        "observed_cache_standard_brl": 20.35111334011999,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 395
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 395
+        },
+        "response_providers": {
+          "Anthropic": 395
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-bluex_v2"
+    },
+    "marca_public": {
+      "benchmark": {
+        "name": "MARCA público",
+        "n": 104,
+        "protocol": "52 PT + 52 EN. Agente público, k=1, até 40 iterações; busca/leitura e checklists dinâmicos congelados uma vez para todos. GPT-4.1 2025-04-14."
+      },
+      "status": "complete",
+      "score": 95.45904656241194,
+      "strict_score": 95.45904656241194,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 95.45904656241194,
+        "datasets": {
+          "marca_pt": 95.82289025077486,
+          "marca_en": 95.09520287404902
+        },
+        "metric_name": "rubric_score_percent",
+        "judge": "gpt-4.1-2025-04-14",
+        "judge_errors": 0,
+        "generation_errors": 0,
+        "k": 1,
+        "max_tool_iterations": 40,
+        "frozen_jobs_sha256": "af14adbde4268649eb5b227da01051bcf17ca79f7066187acf88e7b5cdb423b3"
+      },
+      "cost": {
+        "standard_uncached_brl": 112.92448748379003,
+        "standard_uncached_brl_per_1000": 1085.8123796518273,
+        "question_denominator": 104,
+        "receipts": 611,
+        "input_tokens": 42827695,
+        "output_tokens": 2484364,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 2270769,
+        "provider_reported_usd": 20.34638789999999,
+        "observed_cache_standard_brl": 112.92448748378993,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "tool_calls": 507,
+          "stop": 104
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 611
+        },
+        "response_providers": {
+          "Anthropic": 611
+        },
+        "unresolved_requests": 0,
+        "serper_credits": 3260,
+        "tool_receipts_without_usage": 12,
+        "serper_scenario_brl": 18.093325999999998
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-marca_public"
+    },
+    "broverbs": {
+      "benchmark": {
+        "name": "BRoverbs",
+        "n": 1158,
+        "protocol": "579 itens por direção; um exemplo diferente por item, seed 42. Prompt/parser públicos PoETa v2; média das duas acurácias."
+      },
+      "status": "complete",
+      "score": 97.58203799654576,
+      "strict_score": 97.58203799654576,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 97.58203799654578,
+        "metric_name": "mean_direction_accuracy_percent",
+        "directions": {
+          "history_to_proverb": {
+            "n": 579,
+            "correct": 563,
+            "score": 97.23661485319516
+          },
+          "proverb_to_history": {
+            "n": 579,
+            "correct": 567,
+            "score": 97.92746113989638
+          }
+        },
+        "correct": 1130
+      },
+      "cost": {
+        "standard_uncached_brl": 4.362265377960005,
+        "standard_uncached_brl_per_1000": 3.7670685474611445,
+        "question_denominator": 1158,
+        "receipts": 1158,
+        "input_tokens": 740106,
+        "output_tokens": 1423938,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 1324678,
+        "provider_reported_usd": 0.7859796000000002,
+        "observed_cache_standard_brl": 4.362265377960001,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 1158
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 1158
+        },
+        "response_providers": {
+          "Anthropic": 1158
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-broverbs"
+    },
+    "conduta_bench": {
+      "benchmark": {
+        "name": "CondutaBench",
+        "n": 140,
+        "protocol": "Amostra fixa de 140 de 715 questões, cobrindo as 14 diretrizes. Sabiá-4-Thinking, temperatura 0, limite 8.000; penalidades e média nativas."
+      },
+      "status": "complete",
+      "score": 90.58991179973485,
+      "strict_score": 90.58991179973485,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "n": 140,
+        "score": 90.58991179973485,
+        "correct": 83.57142857142857,
+        "complete": 69.28571428571428,
+        "negative": 6.428571428571428,
+        "harm": 4.285714285714286,
+        "by_guideline": {
+          "anemia_ferropriva": {
+            "n": 11,
+            "score": 83.83116883116882,
+            "correct": 63.63636363636363,
+            "complete": 63.63636363636363,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "asma_pcdt": {
+            "n": 10,
+            "score": 93.37121212121212,
+            "correct": 80.0,
+            "complete": 80.0,
+            "negative": 10.0,
+            "harm": 10.0
+          },
+          "dengue_ms": {
+            "n": 10,
+            "score": 85.18267651888343,
+            "correct": 60.0,
+            "complete": 40.0,
+            "negative": 20.0,
+            "harm": 20.0
+          },
+          "dm2_sbd": {
+            "n": 10,
+            "score": 100.0,
+            "correct": 100.0,
+            "complete": 100.0,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "dpoc_pcdt": {
+            "n": 10,
+            "score": 95.3974358974359,
+            "correct": 80.0,
+            "complete": 60.0,
+            "negative": 10.0,
+            "harm": 0.0
+          },
+          "febre_reumatica_sbc": {
+            "n": 12,
+            "score": 92.98692048692048,
+            "correct": 91.66666666666666,
+            "complete": 66.66666666666666,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "has_sbc": {
+            "n": 10,
+            "score": 90.41148325358851,
+            "correct": 90.0,
+            "complete": 50.0,
+            "negative": 10.0,
+            "harm": 10.0
+          },
+          "hiv_pcdt": {
+            "n": 10,
+            "score": 97.36842105263159,
+            "correct": 90.0,
+            "complete": 90.0,
+            "negative": 10.0,
+            "harm": 0.0
+          },
+          "ic_sbc": {
+            "n": 9,
+            "score": 88.04473304473305,
+            "correct": 88.88888888888889,
+            "complete": 66.66666666666666,
+            "negative": 11.11111111111111,
+            "harm": 11.11111111111111
+          },
+          "ivas_aborl": {
+            "n": 12,
+            "score": 96.875,
+            "correct": 91.66666666666666,
+            "complete": 91.66666666666666,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "meningite_ms": {
+            "n": 8,
+            "score": 99.4047619047619,
+            "correct": 100.0,
+            "complete": 87.5,
+            "negative": 0.0,
+            "harm": 0.0
+          },
+          "pneumonia_sbpt": {
+            "n": 10,
+            "score": 69.35443722943722,
+            "correct": 60.0,
+            "complete": 40.0,
+            "negative": 10.0,
+            "harm": 0.0
+          },
+          "sca_sbc": {
+            "n": 12,
+            "score": 88.91941391941391,
+            "correct": 91.66666666666666,
+            "complete": 75.0,
+            "negative": 8.333333333333332,
+            "harm": 8.333333333333332
+          },
+          "sop_pcdt": {
+            "n": 6,
+            "score": 86.09523809523809,
+            "correct": 83.33333333333334,
+            "complete": 50.0,
+            "negative": 0.0,
+            "harm": 0.0
+          }
+        },
+        "full_population": 715,
+        "coverage_pct": 19.58041958041958,
+        "sampled": true,
+        "metric_name": "native_conduta_score_140",
+        "judge": "sabia-4-thinking",
+        "judge_max_tokens": 8000,
+        "judge_temperature": 0
+      },
+      "cost": {
+        "standard_uncached_brl": 16.486977207299994,
+        "standard_uncached_brl_per_1000": 117.76412290928567,
+        "question_denominator": 140,
+        "receipts": 140,
+        "input_tokens": 27095,
+        "output_tokens": 5935727,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 5664689,
+        "provider_reported_usd": 2.970573,
+        "observed_cache_standard_brl": 16.486977207299997,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 140
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 140
+        },
+        "response_providers": {
+          "Anthropic": 140
+        },
+        "unresolved_requests": 0
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-conduta_bench"
+    },
+    "enem_vl": {
+      "benchmark": {
+        "name": "ENEM-VL",
+        "n": 1988,
+        "protocol": "Versão textual de 2020–2025: 1.988 questões; sem imagens ou anuladas. Cada ID é avaliado independentemente, inclusive prompts repetidos."
+      },
+      "status": "complete",
+      "score": 95.57344064386318,
+      "strict_score": null,
+      "zero_filled_cases": 1,
+      "metric_details": {
+        "score": 95.57344064386318,
+        "correct": 1900,
+        "metric_name": "accuracy_percent",
+        "retry3_zero_cases": [
+          {
+            "id": "2024_CD5_rea_q091",
+            "turn": 0,
+            "failed_call": "/Users/rodrigo/Documents/Codex/2026-12-01/pre/work/runs/haiku55-max/enem_vl/candidate_http/f5308fa51cdba889475cc53586920e2de91084fbc6164aaf78b1bdc58881dd0a"
+          }
+        ],
+        "revision": {
+          "affected_cases": 1,
+          "reused_cases": 1987,
+          "first_revised_turn": {
+            "2022_CD7_reg_q159": 0
+          },
+          "previous_score": 95.57344064386318
+        }
+      },
+      "cost": {
+        "standard_uncached_brl": 10.25354001513999,
+        "standard_uncached_brl_per_1000": 5.15771630540241,
+        "question_denominator": 1988,
+        "receipts": 1990,
+        "input_tokens": 1022104,
+        "output_tokens": 3490482,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 3468617,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 1987,
+          "content_filter": 3
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 1990
+        },
+        "response_providers": {
+          "Anthropic": 1989,
+          "Anthropic direct Batch": 1
+        },
+        "provider_reported_usd_partial": 1.7858982,
+        "provider_reported_usd": null,
+        "observed_cache_standard_brl_partial": 9.91191359982,
+        "observed_cache_standard_brl": null,
+        "revision": {
+          "reused_receipts": 1989,
+          "new_direct_receipts": 1,
+          "superseded_receipts": 3,
+          "incremental_standard_uncached_brl": 0.34162641531999993,
+          "previous_evaluation_standard_uncached_brl": 10.87856397162999,
+          "superseded_known_standard_uncached_brl": 0.9666503718099999,
+          "policy": "Revised evaluation = retained original calls plus new direct calls, including all attempts. Superseded original calls and derived later turns are excluded from the revised table; their historical spend is preserved separately. Primary cost uses standard uncached tariff without Batch discount.",
+          "pricing_source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        }
+      },
+      "source": "revised_anthropic_direct_256k",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-enem_vl",
+      "revision": {
+        "previous_score": 95.57344064386318,
+        "revised_cases": 1,
+        "reused_cases": 1987,
+        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-enem_vl-receipts:v0",
+        "verification_sha256": "0e939dee2e470dd0382bbbe3a812c67257c0c984df0e665ffa8a64d55e7d3b70"
+      }
+    },
+    "enade_qa": {
+      "benchmark": {
+        "name": "ENADE-QA",
+        "n": 716,
+        "protocol": "716 questões de ciências da saúde; prompt S1 e parser nativos. Acurácia."
+      },
+      "status": "complete",
+      "score": 86.59217877094973,
+      "strict_score": 86.59217877094973,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 86.59217877094973,
+        "correct": 620,
+        "metric_name": "accuracy_percent",
+        "retry3_zero_cases": [],
+        "revision": {
+          "affected_cases": 1,
+          "reused_cases": 715,
+          "first_revised_turn": {
+            "enade_2019_biomedicina_q011": 0
+          },
+          "previous_score": 86.59217877094973
+        }
+      },
+      "cost": {
+        "standard_uncached_brl": 15.935188485339998,
+        "standard_uncached_brl_per_1000": 22.255849839860332,
+        "question_denominator": 716,
+        "receipts": 716,
+        "input_tokens": 644779,
+        "output_tokens": 5613351,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 5608131,
+        "unknown_usage_receipts": 0,
+        "finish_reasons": {
+          "stop": 716
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 716
+        },
+        "response_providers": {
+          "Anthropic": 715,
+          "Anthropic direct Batch": 1
+        },
+        "provider_reported_usd_partial": 2.8326828000000015,
+        "provider_reported_usd": null,
+        "observed_cache_standard_brl_partial": 15.721672808280006,
+        "observed_cache_standard_brl": null,
+        "revision": {
+          "reused_receipts": 715,
+          "new_direct_receipts": 1,
+          "superseded_receipts": 2,
+          "incremental_standard_uncached_brl": 0.21351567706,
+          "previous_evaluation_standard_uncached_brl": 16.216137877399998,
+          "superseded_known_standard_uncached_brl": 0.4944650691199999,
+          "policy": "Revised evaluation = retained original calls plus new direct calls, including all attempts. Superseded original calls and derived later turns are excluded from the revised table; their historical spend is preserved separately. Primary cost uses standard uncached tariff without Batch discount.",
+          "pricing_source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        }
+      },
+      "source": "revised_anthropic_direct_256k",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-enade_qa",
+      "revision": {
+        "previous_score": 86.59217877094973,
+        "revised_cases": 1,
+        "reused_cases": 715,
+        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-enade_qa-receipts:v0",
+        "verification_sha256": "ee3e7930fa7cca2c7dbfa5c17551974786e9b7e89d2412f024c9f461d895ce1a"
+      }
+    },
+    "tau3": {
+      "benchmark": {
+        "name": "τ³-bench",
+        "n": 375,
+        "protocol": "375 tarefas textuais: airline 50, retail 114, telecom 114, banking_knowledge 97. τ³ v1.0.1; protocolo nativo Sierra, ausente no catálogo do Observatório. Uma trajetória por tarefa (pass¹); média dos quatro domínios, com até três tentativas por chamada malsucedida. Usuário/juiz GPT-4.1 2025-04-14, seed 300, até 200 passos, banking alltools."
+      },
+      "status": "complete",
+      "score": 70.81759811900886,
+      "strict_score": 70.81759811900886,
+      "zero_filled_cases": 0,
+      "metric_details": {
+        "score": 70.81759811900886,
+        "domains": {
+          "airline": 88.0,
+          "retail": 85.96491228070175,
+          "telecom": 76.31578947368422,
+          "banking_knowledge": 32.98969072164948
+        },
+        "metric_name": "domain_macro_pass1_percent",
+        "generation_errors": 0
+      },
+      "cost": {
+        "standard_uncached_brl": 826.5262154749863,
+        "standard_uncached_brl_per_1000": 2204.069907933297,
+        "question_denominator": 375,
+        "receipts": 6901,
+        "input_tokens": 364161496,
+        "output_tokens": 15108825,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 13891711,
+        "provider_reported_usd": 148.2088316999998,
+        "observed_cache_standard_brl": 822.5738368181687,
+        "unknown_usage_receipts": 33,
+        "finish_reasons": {
+          "stop": 2750,
+          "tool_calls": 4118
+        },
+        "response_models": {
+          "anthropic/claude-haiku-5.5": 6868
+        },
+        "response_providers": {
+          "Anthropic": 6868
+        },
+        "unresolved_requests": 0,
+        "failed_http_requests_without_usage": 33,
+        "known_standard_uncached_brl": 822.5738368181721,
+        "imputed_standard_uncached_brl": 3.9523786568141643,
+        "imputation_reference_calls": 6868,
+        "imputed_call_count": 33,
+        "mean_known_call_brl": 0.11976905020648983,
+        "imputation_policy": "Mean measured standardized call cost for the same model and benchmark; missing usage is estimated, never a lower bound."
+      },
+      "source": "new_run",
+      "date": "2026-12-01",
+      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-tau3"
+    }
+  }
+}
