@@ -2,7 +2,7 @@
   "model_id": "s5-xhigh",
   "name": "S5 xhigh",
   "campaign": "s5-public-20261201",
-  "source_sha256": "951f3003e6749e3b56c7ed5593379fcdc8dd05c700ead52b73448165578e8ee2",
+  "source_sha256": "9a76c1890b9cc7672454c8378765a41d170d9974e141a6f0432b1b262d90ecd4",
   "reproduction_url": "https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5",
   "benchmarks": {
     "oab_bench_full": {
@@ -302,13 +302,14 @@
         "protocol": "173 questões textuais, 395 subitens sequenciais. Sabiá-4 via Responses; média das notas dos subitens × 10."
       },
       "status": "complete",
-      "score": 91.0,
-      "strict_score": 91.0,
+      "score": 93.19409282700421,
+      "strict_score": 93.19409282700421,
       "zero_filled_cases": 0,
       "metric_details": {
-        "score": 91.0,
+        "score": 93.19409282700421,
         "questions": 173,
-        "metric_name": "native_rubric_percent"
+        "metric_name": "native_rubric_percent",
+        "scorer_revision": "criterion-ids-v2"
       },
       "cost": {
         "standard_uncached_brl": 2.4448264999999987,
@@ -333,8 +334,15 @@
         },
         "unresolved_requests": 0
       },
-      "source": "new_run",
-      "date": "2026-12-01"
+      "source": "criterion_alignment_revision",
+      "date": "2026-12-01",
+      "bluex_revision": {
+        "previous_score": 91.0,
+        "changed_subitems": 14,
+        "restored_positive_decisions": 17,
+        "rejudged_subitems": 1,
+        "snapshot_sha256": "bc751894d22c2a2d42fee372393d6213cbd15967ba41fdd96f677e74f7cfc456"
+      }
     },
     "marca_public": {
       "benchmark": {
