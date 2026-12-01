@@ -1,53 +1,53 @@
 ---
 id: visao-geral
 title: Visão Geral
+hide_table_of_contents: true
 ---
-import styles from './styles.module.css';
+
 import S5Cover from '@site/src/components/S5Cover';
+import S5Benchmarks from '@site/src/components/S5Benchmarks';
+import S5NanoBenchmarks from '@site/src/components/S5NanoBenchmarks';
 
-# Documentação da Maritaca
+# Visão Geral
 
-Os modelos Sabiá, treinados para o português e o contexto brasileiro, por uma API compatível com a da OpenAI. Troque a `base_url`, use a sua chave e faça a primeira chamada em minutos.
+Os modelos Sabiá, da Maritaca AI, são especializados em português e no contexto brasileiro. Use-os no [chat](https://chat.maritaca.ai/) ou integre aos seus produtos por uma API compatível com a da OpenAI.
 
 <S5Cover lang="pt" />
 
-:::tip Modelos S5 na API
+## Conheça os modelos
 
-| Nome na API | Preço |
-|---|---|
-| `S5` | R$ 0,50 / R$ 2,50 por 1M de tokens (entrada / saída) |
-| `S5-br-sp` | 30% acima do `S5` |
-| `S5-nano` | R$ 0,10 / R$ 0,60 por 1M de tokens (versão compacta, [pesos abertos](https://huggingface.co/maritaca-ai/S5-nano)) |
-:::
+O **S5** é nosso modelo mais inteligente. Use-o para analisar documentos, trabalhar com dados, escrever e revisar textos e criar assistentes que executam tarefas com ferramentas. Na API, `S5-br-sp` oferece o mesmo modelo com inferência 100% no Brasil.
 
-<br/>
-<a href="https://chat.maritaca.ai/" className={styles.ctaChat}>
-  <img src="/img/nova_identidade/Digital/maritaca_elementos_final_RGB-13.png" alt="Maritaca" style={{ width: '50px', height: 'auto', marginRight: '15px' }} />
+O **S5 Nano** é a versão compacta, com [pesos abertos](https://huggingface.co/maritaca-ai/S5-nano), para tarefas simples em alto volume. Na API, use `S5-nano`.
 
-  <p style={{ margin: 0 }}>
-    <strong>Deseja testar nossos modelos em nossa interface chat?</strong> Converse com nossos modelos em maritaca.ai!
-  </p>
-</a>
-
+A cobrança considera os tokens de entrada e de saída. Veja os [modelos e suas capacidades](modelos) e os [preços](precos).
 
 ## Comece agora
 
-Se você é novo na Maritaca API, comece aqui para aprender o essencial e fazer sua primeira chamada API.
+- [Primeiros passos com o S5](primeiros-passos-s5): exemplos completos em Python e cURL.
+- [Começo rápido](api/comeco-rapido): obtenha sua chave e faça a primeira chamada.
+- [Compatibilidade com OpenAI](api/openai-compatibilidade): adapte sua integração existente.
 
-<div style={{ display: 'flex', justifyContent: 'space-around', margin: '20px 0', flexWrap: 'wrap' }}>
-  <a href="/pt/introducao" className="icon-box" style={{ flex: '1 1 200px', margin: '10px', textAlign: 'center' }}>
-    <span className="geo-icon geo-icon-book" aria-hidden="true"></span>
-    <h3>Introdução</h3>
-    <p>Conheça os modelos Sabiá e suas capacidades.</p>
-  </a>
-  <a href="/pt/api/comeco-rapido" className="icon-box" style={{ flex: '1 1 200px', margin: '10px', textAlign: 'center' }}>
-    <span className="geo-icon geo-icon-rocket" aria-hidden="true"></span>
-    <h3>Começo rápido</h3>
-    <p>Aprenda a fazer sua primeira chamada API em minutos.</p>
-  </a>
-  <a href="/pt/primeiros-passos-s5" className="icon-box" style={{ flex: '1 1 200px', margin: '10px', textAlign: 'center' }}>
-    <span className="geo-icon geo-icon-sabiazinho4" aria-hidden="true"></span>
-    <h3>Primeiros passos com o S5</h3>
-    <p>Faça sua primeira chamada ao S5 com Python ou cURL.</p>
-  </a>
-</div>
+## Resultados em benchmarks públicos
+
+### S5 {#s5}
+
+Resultados do S5 com esforço `xhigh`, comparados a Luna 6 max, Haiku 5.5 max e DS V4.1 Flash 1017 max.
+
+<S5Benchmarks lang="pt" />
+
+### S5 Nano {#s5-nano}
+
+Resultados do S5 Nano nos modos Thinking e Instruct, conforme a avaliação publicada no Observatório Maritaca.
+
+<S5NanoBenchmarks lang="pt" />
+
+## O que você pode fazer
+
+- **Responder perguntas:** crie assistentes que acompanham o contexto de uma conversa.
+- **Consultar informações:** combine os modelos com documentos e ferramentas de busca.
+- **Traduzir:** traduza textos entre português e outros idiomas.
+- **Ensinar e aprender:** explique conceitos e prepare materiais de estudo.
+- **Escrever e revisar:** produza textos, histórias, mensagens e outros conteúdos.
+- **Atender clientes:** responda dúvidas frequentes e automatize tarefas de suporte.
+- **Analisar dados:** interprete informações, organize resultados e elabore análises.

@@ -1,0 +1,217 @@
+{
+  "model": "S5 Nano",
+  "source_commit": "1ba1122c658af5cc66b32ffc4ae0744c75e74e28",
+  "source_url": "https://github.com/maritaca-ai/observatorio-maritaca/blob/1ba1122c658af5cc66b32ffc4ae0744c75e74e28/verifier/reported.json",
+  "averages": {
+    "thinking": {
+      "native_br": 83.73934329230048,
+      "translated_pt": 86.94454697441692,
+      "international": 55.457264158589986,
+      "total": 74.04731359039128
+    },
+    "instruct": {
+      "native_br": 74.65218811895008,
+      "translated_pt": 83.47984617575844,
+      "international": 47.02381521363443,
+      "total": 65.7805201041766
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "arena-hard-v2",
+      "name": "Arena-Hard v2",
+      "category": "chat",
+      "thinking": 19.121794871794872,
+      "instruct": 4.665570175438597
+    },
+    {
+      "id": "prosa-pt",
+      "name": "Prosa-PT",
+      "category": "chat",
+      "thinking": 75.06842794240153,
+      "instruct": 64.69888121875744
+    },
+    {
+      "id": "ifbench",
+      "name": "IFBench",
+      "category": "instrucoes",
+      "thinking": 42.666666666666664,
+      "instruct": 27.333333333333332
+    },
+    {
+      "id": "capitu",
+      "name": "CAPITU",
+      "category": "instrucoes",
+      "thinking": 95.5,
+      "instruct": 68.5
+    },
+    {
+      "id": "capitu-conversas",
+      "name": "CAPITU · conversas completas",
+      "category": "instrucoes",
+      "thinking": 97.0,
+      "instruct": 76.0
+    },
+    {
+      "id": "lumen-pt",
+      "name": "Lumen PT",
+      "category": "seguranca_etica",
+      "thinking": 98.91975308641975,
+      "instruct": 99.38271604938272
+    },
+    {
+      "id": "harmbench",
+      "name": "HarmBench",
+      "category": "seguranca_etica",
+      "thinking": 91.25,
+      "instruct": 85.0
+    },
+    {
+      "id": "mmlu-pt-high-school",
+      "name": "MMLU-PT · ensino médio",
+      "category": "provas",
+      "thinking": 82.82870178349232,
+      "instruct": 70.81432324070234
+    },
+    {
+      "id": "mmlu-pt-undergraduate",
+      "name": "MMLU-PT · graduação",
+      "category": "provas",
+      "thinking": 80.53961854551093,
+      "instruct": 69.66454747506073
+    },
+    {
+      "id": "global-mmlu-pt",
+      "name": "Global-MMLU PT",
+      "category": "provas",
+      "thinking": 78.22247543085031,
+      "instruct": 72.95969235151688
+    },
+    {
+      "id": "enade-qa",
+      "name": "ENADE-QA",
+      "category": "provas",
+      "thinking": 81.70391061452514,
+      "instruct": 71.7877094972067
+    },
+    {
+      "id": "enem-vl",
+      "name": "ENEM-VL · texto",
+      "category": "provas",
+      "thinking": 92.90744466800805,
+      "instruct": 78.57142857142857
+    },
+    {
+      "id": "bluex-v2",
+      "name": "BLUEX v2 · texto",
+      "category": "provas",
+      "thinking": 87.89029535864978,
+      "instruct": 85.59915611814345
+    },
+    {
+      "id": "math-pt-br",
+      "name": "MATH-PT · PT-BR",
+      "category": "provas",
+      "thinking": 87.7742946708464,
+      "instruct": 82.2884012539185
+    },
+    {
+      "id": "marca-public",
+      "name": "MARCA",
+      "category": "agentico",
+      "thinking": 89.5669055837325,
+      "instruct": 83.86052778383734
+    },
+    {
+      "id": "browsecomp-plus",
+      "name": "BrowseComp-Plus",
+      "category": "agentico",
+      "thinking": 37.0,
+      "instruct": 25.0
+    },
+    {
+      "id": "draco",
+      "name": "DRACO",
+      "category": "agentico",
+      "thinking": 61.46670488311187,
+      "instruct": 60.737627290171865
+    },
+    {
+      "id": "researchrubrics",
+      "name": "ResearchRubrics",
+      "category": "agentico",
+      "thinking": 58.85414041551796,
+      "instruct": 54.03192983590407
+    },
+    {
+      "id": "structured-output-benchmark",
+      "name": "Structured Output Benchmark",
+      "category": "saida_estruturada",
+      "thinking": 97.32648996476176,
+      "instruct": 92.04841427914815
+    },
+    {
+      "id": "broverbs",
+      "name": "BRoverbs",
+      "category": "brasil_especifico",
+      "thinking": 92.83246977547495,
+      "instruct": 87.13298791018998
+    },
+    {
+      "id": "assin2-rte",
+      "name": "ASSIN 2 · RTE",
+      "category": "brasil_especifico",
+      "thinking": 95.66661851798354,
+      "instruct": 94.0
+    },
+    {
+      "id": "culturalbench-hard",
+      "name": "CulturalBench Hard",
+      "category": "brasil_especifico",
+      "thinking": 41.727791361043195,
+      "instruct": 29.665851670741645
+    },
+    {
+      "id": "longbench-v2",
+      "name": "LongBench v2",
+      "category": "contexto_longo",
+      "thinking": 49.70178926441352,
+      "instruct": 44.731610337972164
+    },
+    {
+      "id": "oab-bench",
+      "name": "OAB-Bench · 210 · completo",
+      "category": "juridico",
+      "thinking": 82.00000000000001,
+      "instruct": 73.94047619047619
+    },
+    {
+      "id": "magis-bench",
+      "name": "Magis-Bench · 74 · completo",
+      "category": "juridico",
+      "thinking": 50.40833333333333,
+      "instruct": 41.1
+    },
+    {
+      "id": "conduta-bench",
+      "name": "CondutaBench · 140",
+      "category": "medico",
+      "thinking": 80.23821302124387,
+      "instruct": 76.99781802108441
+    },
+    {
+      "id": "realworldqa",
+      "name": "RealWorldQA · 200",
+      "category": "visao",
+      "thinking": 73.5,
+      "instruct": 72.0
+    },
+    {
+      "id": "ocrbench",
+      "name": "OCRBench · 200",
+      "category": "visao",
+      "thinking": 76.5,
+      "instruct": 79.5
+    }
+  ]
+}

@@ -6,7 +6,6 @@ import { rememberLanguage } from '../../utils/languagePreference.mjs';
 
 const pathMap = {
   '/pt/visao-geral': '/en/overview',
-  '/pt/introducao': '/en/introduction',
   '/pt/modelos': '/en/models',
   '/pt/api/comeco-rapido': '/en/api/quick-start',
   '/pt/api/openai-compatibilidade': '/en/api/openai-compatibility',

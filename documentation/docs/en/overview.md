@@ -1,53 +1,53 @@
 ---
 id: overview
 title: Overview
+hide_table_of_contents: true
 ---
-import styles from './styles.module.css';
+
 import S5Cover from '@site/src/components/S5Cover';
+import S5Benchmarks from '@site/src/components/S5Benchmarks';
+import S5NanoBenchmarks from '@site/src/components/S5NanoBenchmarks';
 
-# Maritaca documentation
+# Overview
 
-The Sabiá models, trained for Portuguese and the Brazilian context, through an OpenAI-compatible API. Change the `base_url`, use your key, and make your first call in minutes.
+Maritaca AI’s Sabiá models specialize in Portuguese and Brazilian contexts. Use them in [chat](https://chat.maritaca.ai/) or integrate them into your products through an OpenAI-compatible API.
 
 <S5Cover lang="en" />
 
-:::tip S5 models in the API
+## Meet the models
 
-| API name | Price |
-|---|---|
-| `S5` | R$ 0.50 / R$ 2.50 per 1M tokens (input / output) |
-| `S5-br-sp` | 30% above `S5` |
-| `S5-nano` | R$ 0.10 / R$ 0.60 per 1M tokens (compact version, open weights) |
-:::
+**S5** is our most intelligent model. Use it to analyze documents, work with data, write and edit text, and build assistants that perform tasks with tools. In the API, `S5-br-sp` offers the same model with inference entirely in Brazil.
 
-<br/>
-<a href="https://chat.maritaca.ai/" className={styles.ctaChat}>
-  <img src="/img/maritaca.png" alt="Maritaca" style={{ width: '50px', height: 'auto', marginRight: '15px' }} />
+**S5 Nano** is the compact, [open-weights](https://huggingface.co/maritaca-ai/S5-nano) version for simple, high-volume tasks. In the API, use `S5-nano`.
 
-  <p style={{ margin: 0 }}>
-    <strong>Want to test our models on our chat interface?</strong> Chat with our models on maritaca.ai!
-  </p>
-</a>
+Billing accounts for input and output tokens. See [models and capabilities](models) and [pricing](precos).
 
+## Get started
 
-## Get Started Now
+- [Getting started with S5](s5-quick-start): complete Python and cURL examples.
+- [Quick start](api/quick-start): get your key and make your first call.
+- [OpenAI compatibility](api/openai-compatibility): adapt your existing integration.
 
-If you're new to Maritaca API, start here to learn the essentials and make your first API call.
+## Public benchmark results
 
-<div style={{ display: 'flex', justifyContent: 'space-around', margin: '20px 0', flexWrap: 'wrap' }}>
-  <a href="/en/introduction" className="icon-box" style={{ flex: '1 1 200px', margin: '10px', textAlign: 'center' }}>
-    <span className="geo-icon geo-icon-book" aria-hidden="true"></span>
-    <h3>Introduction</h3>
-    <p>Get to know the Sabiá models and their capabilities.</p>
-  </a>
-  <a href="/en/api/quick-start" className="icon-box" style={{ flex: '1 1 200px', margin: '10px', textAlign: 'center' }}>
-    <span className="geo-icon geo-icon-rocket" aria-hidden="true"></span>
-    <h3>Quick Start</h3>
-    <p>Learn how to make your first API call in minutes.</p>
-  </a>
-  <a href="/en/s5-quick-start" className="icon-box" style={{ flex: '1 1 200px', margin: '10px', textAlign: 'center' }}>
-    <span className="geo-icon geo-icon-sabiazinho4" aria-hidden="true"></span>
-    <h3>Getting started with S5</h3>
-    <p>Make your first S5 API call with Python or curl.</p>
-  </a>
-</div>
+### S5 {#s5}
+
+S5 results with `xhigh` reasoning effort, compared with Luna 6 max, Haiku 5.5 max, and DS V4.1 Flash 1017 max.
+
+<S5Benchmarks lang="en" />
+
+### S5 Nano {#s5-nano}
+
+S5 Nano results in Thinking and Instruct modes, from the evaluation published in the Maritaca Observatory.
+
+<S5NanoBenchmarks lang="en" />
+
+## What you can do
+
+- **Answer questions:** build assistants that follow the context of a conversation.
+- **Find information:** combine models with documents and search tools.
+- **Translate:** translate text between Portuguese and other languages.
+- **Teach and learn:** explain concepts and prepare study materials.
+- **Write and edit:** create text, stories, messages, and other content.
+- **Support customers:** answer common questions and automate support tasks.
+- **Analyze data:** interpret information, organize results, and prepare analyses.

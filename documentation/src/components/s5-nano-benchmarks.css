@@ -1,0 +1,12 @@
+.s5-nano-benchmarks { margin:1.5rem 0; padding:clamp(1rem,3vw,2rem); border-radius:1rem; background:#1a3c34; color:#f8fbf4; }
+.s5-nano-scroll { overflow-x:auto; border:1px solid #bddfc530; border-radius:.75rem; }
+.theme-doc-markdown .s5-nano-benchmarks table { display:table; width:100%; min-width:420px; margin:0; border:0; border-radius:0; border-collapse:collapse; table-layout:fixed; font-variant-numeric:tabular-nums; }
+.s5-nano-benchmarks caption { padding:1rem; color:#c2d3c8; text-align:left; font-size:.9rem; }
+.theme-doc-markdown .s5-nano-benchmarks table th,.theme-doc-markdown .s5-nano-benchmarks table td { padding:.75rem; background:#1d4037; color:#f8fbf4; border:0; border-bottom:1px solid #bddfc51f; text-align:right; font-size:.95rem; font-weight:400; }
+.theme-doc-markdown .s5-nano-benchmarks table th:first-child { width:55%; text-align:left; }
+.theme-doc-markdown .s5-nano-benchmarks table thead th { background:#22483e; font-weight:500; }
+.theme-doc-markdown .s5-nano-benchmarks table .s5-nano-average th,.theme-doc-markdown .s5-nano-benchmarks table .s5-nano-average td { background:#16362e; }
+.theme-doc-markdown .s5-nano-benchmarks table tbody tr:hover { transform:none; }
+.s5-nano-benchmarks a { color:#bddfc5; text-decoration:underline; text-underline-offset:3px; }
+.s5-nano-note,.s5-nano-links { color:#c2d3c8; font-size:.875rem; margin:1rem 0 0; }
+.s5-nano-benchmarks :focus-visible { outline:2px solid #a4ec8c; outline-offset:3px; }
