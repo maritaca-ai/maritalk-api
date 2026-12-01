@@ -1,6 +1,6 @@
 {
   "status": "complete",
-  "updated_at": "2026-12-01T17:13:15.193492+00:00",
+  "updated_at": "2026-12-01T22:14:43.723642+00:00",
   "completed_cells": 48,
   "total_cells": 48,
   "models": {
@@ -1432,13 +1432,14 @@
     "bluex_v2": {
       "s5-xhigh": {
         "status": "complete",
-        "score": 91.0,
-        "strict_score": 91.0,
+        "score": 93.19409282700421,
+        "strict_score": 93.19409282700421,
         "zero_filled_cases": 0,
         "metric_details": {
-          "score": 91.0,
+          "score": 93.19409282700421,
           "questions": 173,
-          "metric_name": "native_rubric_percent"
+          "metric_name": "native_rubric_percent",
+          "scorer_revision": "criterion-ids-v2"
         },
         "cost": {
           "standard_uncached_brl": 2.4448264999999987,
@@ -1463,18 +1464,26 @@
           },
           "unresolved_requests": 0
         },
-        "source": "new_run",
-        "date": "2026-12-01"
+        "source": "criterion_alignment_revision",
+        "date": "2026-12-01",
+        "bluex_revision": {
+          "previous_score": 91.0,
+          "changed_subitems": 14,
+          "restored_positive_decisions": 17,
+          "rejudged_subitems": 1,
+          "snapshot_sha256": "bc751894d22c2a2d42fee372393d6213cbd15967ba41fdd96f677e74f7cfc456"
+        }
       },
       "luna6-max": {
         "status": "complete",
-        "score": 85.16877637130803,
-        "strict_score": 85.16877637130803,
+        "score": 88.9535864978903,
+        "strict_score": 88.9535864978903,
         "zero_filled_cases": 0,
         "metric_details": {
-          "score": 85.16877637130803,
+          "score": 88.9535864978903,
           "questions": 173,
-          "metric_name": "native_rubric_percent"
+          "metric_name": "native_rubric_percent",
+          "scorer_revision": "criterion-ids-v2"
         },
         "cost": {
           "standard_uncached_brl": 1.04135860288,
@@ -1499,18 +1508,26 @@
           },
           "unresolved_requests": 0
         },
-        "source": "new_run",
-        "date": "2026-12-01"
+        "source": "criterion_alignment_revision",
+        "date": "2026-12-01",
+        "bluex_revision": {
+          "previous_score": 85.16877637130803,
+          "changed_subitems": 22,
+          "restored_positive_decisions": 34,
+          "rejudged_subitems": 1,
+          "snapshot_sha256": "58bd0dedb2ebf3615ff374eccd49bf9fd42afeff7eddb6a3663f63677d6bc2ee"
+        }
       },
       "haiku55-max": {
         "status": "complete",
-        "score": 92.0210970464135,
-        "strict_score": 92.0210970464135,
+        "score": 95.14345991561183,
+        "strict_score": 95.14345991561183,
         "zero_filled_cases": 0,
         "metric_details": {
-          "score": 92.0210970464135,
+          "score": 95.14345991561183,
           "questions": 173,
-          "metric_name": "native_rubric_percent"
+          "metric_name": "native_rubric_percent",
+          "scorer_revision": "criterion-ids-v2"
         },
         "cost": {
           "standard_uncached_brl": 20.351113340120005,
@@ -1535,18 +1552,26 @@
           },
           "unresolved_requests": 0
         },
-        "source": "new_run",
-        "date": "2026-12-01"
+        "source": "criterion_alignment_revision",
+        "date": "2026-12-01",
+        "bluex_revision": {
+          "previous_score": 92.0210970464135,
+          "changed_subitems": 18,
+          "restored_positive_decisions": 26,
+          "rejudged_subitems": 1,
+          "snapshot_sha256": "bbafff2b824b0ed8d9348a7337e3aa788610023c924390b1e0e9b0ce30772a73"
+        }
       },
       "ds41-max": {
         "status": "complete",
-        "score": 91.94092827004219,
-        "strict_score": 91.94092827004219,
+        "score": 94.54430379746836,
+        "strict_score": 94.54430379746836,
         "zero_filled_cases": 0,
         "metric_details": {
-          "score": 91.94092827004219,
+          "score": 94.54430379746836,
           "questions": 173,
-          "metric_name": "native_rubric_percent"
+          "metric_name": "native_rubric_percent",
+          "scorer_revision": "criterion-ids-v2"
         },
         "cost": {
           "standard_uncached_brl": 8.477826590880005,
@@ -1572,8 +1597,15 @@
           },
           "unresolved_requests": 0
         },
-        "source": "new_run",
-        "date": "2026-12-01"
+        "source": "criterion_alignment_revision",
+        "date": "2026-12-01",
+        "bluex_revision": {
+          "previous_score": 91.94092827004219,
+          "changed_subitems": 17,
+          "restored_positive_decisions": 23,
+          "rejudged_subitems": 1,
+          "snapshot_sha256": "60e9becef05963260372583dff6b94586113287552f34233d1e83d3d1eccc54b"
+        }
       }
     },
     "marca_public": {
@@ -3366,5 +3398,61 @@
     "haiku_provider": "Anthropic direct Batch; effort max; max_tokens 256000",
     "cost_policy": "Replace all old calls of each affected case with new full-trajectory receipts, including up to three identical attempts per incomplete call. Preserve historical spend separately. Any new response without token usage retains the same mean-imputation rule for every model."
   },
-  "reproduction_url": "https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5"
+  "reproduction_url": "https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5",
+  "bluex_revision": {
+    "complete": true,
+    "scorer_revision": "criterion-ids-v2",
+    "models": {
+      "s5-xhigh": {
+        "previous_score": 91.0,
+        "score": 93.19409282700421,
+        "subitems": 395,
+        "reused_judgments": 394,
+        "rejudged_subitems": 1,
+        "restored_positive_decisions": 17,
+        "changed_subitems": 14,
+        "snapshot_sha256": "bc751894d22c2a2d42fee372393d6213cbd15967ba41fdd96f677e74f7cfc456",
+        "source_rows_sha256": "2ba3dd2d9fd563ef120da66526961fa9c5245083deacd269c264b98a4f0842cc"
+      },
+      "luna6-max": {
+        "previous_score": 85.16877637130803,
+        "score": 88.9535864978903,
+        "subitems": 395,
+        "reused_judgments": 394,
+        "rejudged_subitems": 1,
+        "restored_positive_decisions": 34,
+        "changed_subitems": 22,
+        "snapshot_sha256": "58bd0dedb2ebf3615ff374eccd49bf9fd42afeff7eddb6a3663f63677d6bc2ee",
+        "source_rows_sha256": "51d65cb257467a6955593fa4029da0af2babf9a0c40d2433d04572ea72a2d888"
+      },
+      "haiku55-max": {
+        "previous_score": 92.0210970464135,
+        "score": 95.14345991561183,
+        "subitems": 395,
+        "reused_judgments": 394,
+        "rejudged_subitems": 1,
+        "restored_positive_decisions": 26,
+        "changed_subitems": 18,
+        "snapshot_sha256": "bbafff2b824b0ed8d9348a7337e3aa788610023c924390b1e0e9b0ce30772a73",
+        "source_rows_sha256": "adf6c85a1628c47131c05d77cf81575d84aeafaab7a20aab7a29f47f3e743d9c"
+      },
+      "ds41-max": {
+        "previous_score": 91.94092827004219,
+        "score": 94.54430379746836,
+        "subitems": 395,
+        "reused_judgments": 394,
+        "rejudged_subitems": 1,
+        "restored_positive_decisions": 23,
+        "changed_subitems": 17,
+        "snapshot_sha256": "60e9becef05963260372583dff6b94586113287552f34233d1e83d3d1eccc54b",
+        "source_rows_sha256": "3afae837a43bf4ae7a59df0da066961921135d69cac88c14f80418b513f59645"
+      }
+    },
+    "dataset_sha256": "3bdd4f2d5ff8d016ec55d3aa8bc909dc0c00a8a78a0cbc165dc3b2df955b98a9",
+    "reproduction_url": "https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5/bluex-v2",
+    "candidate_answers_unchanged": true,
+    "costs_unchanged": true,
+    "reused_judgments_per_model": 394,
+    "rejudged_subitems_per_model": 1
+  }
 }
