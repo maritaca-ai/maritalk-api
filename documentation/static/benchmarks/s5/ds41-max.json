@@ -2,8 +2,8 @@
   "model_id": "ds41-max",
   "name": "DS V4.1 Flash 1017 max",
   "campaign": "s5-public-20261201",
-  "source_sha256": "6fdcb5b029b2672b63cce9028b9f4e86dcc5239adbdf82a9d5d7e4488940fa53",
-  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v3",
+  "source_sha256": "951f3003e6749e3b56c7ed5593379fcdc8dd05c700ead52b73448165578e8ee2",
+  "reproduction_url": "https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5",
   "benchmarks": {
     "oab_bench_full": {
       "benchmark": {
@@ -92,8 +92,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-oab_bench_full"
+      "date": "2026-12-01"
     },
     "magis_bench": {
       "benchmark": {
@@ -164,8 +163,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-magis_bench"
+      "date": "2026-12-01"
     },
     "draco": {
       "benchmark": {
@@ -205,8 +203,7 @@
         "serper_scenario_brl": 24.1207346
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-draco"
+      "date": "2026-12-01"
     },
     "researchrubrics": {
       "benchmark": {
@@ -254,14 +251,12 @@
       },
       "source": "missing_usage_cases_rerun",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-ds41-max-researchrubrics",
       "strict_score": 67.24241218944884,
       "zero_filled_cases": 0,
       "usage_revision": {
         "previous_score": 67.24241218944886,
         "revised_cases": 1,
         "reused_cases": 100,
-        "artifact": "zanez/evaluations/public-20261201-usage-rerun-ds41-max-researchrubrics-receipts:v0",
         "verification_sha256": "7a997cc5f93c5fd7a8470d7a547e99c38c4dfbaf52bc722e0c2a04d9cc1598a5"
       },
       "failures": []
@@ -316,8 +311,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-prosa_pt"
+      "date": "2026-12-01"
     },
     "bluex_v2": {
       "benchmark": {
@@ -359,8 +353,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-bluex_v2"
+      "date": "2026-12-01"
     },
     "marca_public": {
       "benchmark": {
@@ -448,12 +441,10 @@
       },
       "source": "missing_usage_cases_rerun",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-ds41-max-marca_public",
       "usage_revision": {
         "previous_score": 93.5258611580727,
         "revised_cases": 2,
         "reused_cases": 102,
-        "artifact": "zanez/evaluations/public-20261201-usage-rerun-ds41-max-marca_public-receipts:v0",
         "verification_sha256": "8dd13f0e84f1160425b363083fda1e659b8f22fe972dbb1085d46ca4936490ae"
       }
     },
@@ -508,8 +499,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-broverbs"
+      "date": "2026-12-01"
     },
     "conduta_bench": {
       "benchmark": {
@@ -675,8 +665,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-conduta_bench"
+      "date": "2026-12-01"
     },
     "enem_vl": {
       "benchmark": {
@@ -717,8 +706,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-enem_vl"
+      "date": "2026-12-01"
     },
     "enade_qa": {
       "benchmark": {
@@ -759,8 +747,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-enade_qa"
+      "date": "2026-12-01"
     },
     "tau3": {
       "benchmark": {
@@ -808,8 +795,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-tau3"
+      "date": "2026-12-01"
     }
   }
 }

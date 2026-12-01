@@ -155,8 +155,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-oab_bench_full"
+        "date": "2026-12-01"
       },
       "luna6-max": {
         "status": "complete",
@@ -240,8 +239,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-oab_bench_full"
+        "date": "2026-12-01"
       },
       "haiku55-max": {
         "status": "complete",
@@ -387,12 +385,10 @@
         },
         "source": "revised_anthropic_direct_256k",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-oab_bench_full",
         "revision": {
           "previous_score": 57.57142857142857,
           "revised_cases": 41,
           "reused_cases": 169,
-          "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-oab_bench_full-receipts:latest",
           "verification_sha256": "78fdc83e542c570b20eabd1ee7fdc7bb629da9d2b33c1f683040339da2c52a66"
         }
       },
@@ -478,8 +474,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-oab_bench_full"
+        "date": "2026-12-01"
       }
     },
     "magis_bench": {
@@ -547,8 +542,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-magis_bench"
+        "date": "2026-12-01"
       },
       "luna6-max": {
         "status": "complete",
@@ -616,8 +610,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-magis_bench"
+        "date": "2026-12-01"
       },
       "haiku55-max": {
         "status": "complete",
@@ -723,12 +716,10 @@
         },
         "source": "revised_anthropic_direct_256k",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-magis_bench",
         "revision": {
           "previous_score": 23.258333333333333,
           "revised_cases": 19,
           "reused_cases": 55,
-          "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-magis_bench-receipts:v0",
           "verification_sha256": "799d0566d6f5f629ed8ad7d680ead02f34747f58f6e018f533a373fdb6be32fd"
         }
       },
@@ -796,8 +787,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-magis_bench"
+        "date": "2026-12-01"
       }
     },
     "draco": {
@@ -843,8 +833,7 @@
           "serper_scenario_brl": 21.9117948
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-draco"
+        "date": "2026-12-01"
       },
       "luna6-max": {
         "status": "complete",
@@ -889,12 +878,10 @@
         },
         "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-luna6-max-draco",
         "usage_revision": {
           "previous_score": 58.02353220521686,
           "revised_cases": 1,
           "reused_cases": 99,
-          "artifact": "zanez/evaluations/public-20261201-usage-rerun-luna6-max-draco-receipts:v0",
           "verification_sha256": "269008054c51be5fdeb8d5ce96f7360a9b5b38766176eaac92f4e5e525fc0b41"
         }
       },
@@ -952,12 +939,10 @@
         },
         "source": "revised_anthropic_direct_256k",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-draco",
         "revision": {
           "previous_score": 63.67775100157624,
           "revised_cases": 18,
           "reused_cases": 82,
-          "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-draco-receipts:v0",
           "verification_sha256": "aad15f4bb8211af4eb68759a1dacc9563bf33223028dc32fafbea25b2fc63505"
         }
       },
@@ -994,8 +979,7 @@
           "serper_scenario_brl": 24.1207346
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-draco"
+        "date": "2026-12-01"
       }
     },
     "researchrubrics": {
@@ -1018,9 +1002,8 @@
           "historical_maritaca_estimate_brl": 13.2370537,
           "note": "Archived per-request token receipts; missing usage is estimated from mean known call cost. Historical cache/night estimates are secondary and not used in primary standardized costs."
         },
-        "source": "reused_wandb",
-        "date": "2026-11-08",
-        "url": "https://wandb.ai/zanez/evaluations/runs/rr101-s5none-s5-xhigh-20261108_researchrubrics"
+        "source": "reused_prior_evaluation",
+        "date": "2026-11-08"
       },
       "luna6-max": {
         "status": "complete",
@@ -1065,8 +1048,7 @@
           "serper_scenario_brl": 20.746273799999997
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-researchrubrics"
+        "date": "2026-12-01"
       },
       "haiku55-max": {
         "status": "complete",
@@ -1112,12 +1094,10 @@
         },
         "source": "revised_anthropic_direct_256k",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-researchrubrics",
         "revision": {
           "previous_score": 48.476685674694345,
           "revised_cases": 33,
           "reused_cases": 68,
-          "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-researchrubrics-receipts:v0",
           "verification_sha256": "18e372a1b515319cfa7c6ff2ee17d3fbebd0e64ae81b41a440b1b3b1dffe1d58"
         }
       },
@@ -1162,14 +1142,12 @@
         },
         "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-ds41-max-researchrubrics",
         "strict_score": 67.24241218944884,
         "zero_filled_cases": 0,
         "usage_revision": {
           "previous_score": 67.24241218944886,
           "revised_cases": 1,
           "reused_cases": 100,
-          "artifact": "zanez/evaluations/public-20261201-usage-rerun-ds41-max-researchrubrics-receipts:v0",
           "verification_sha256": "7a997cc5f93c5fd7a8470d7a547e99c38c4dfbaf52bc722e0c2a04d9cc1598a5"
         },
         "failures": []
@@ -1223,8 +1201,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-prosa_pt"
+        "date": "2026-12-01"
       },
       "luna6-max": {
         "status": "complete",
@@ -1273,8 +1250,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-prosa_pt"
+        "date": "2026-12-01"
       },
       "haiku55-max": {
         "status": "complete",
@@ -1398,12 +1374,10 @@
         },
         "source": "revised_anthropic_direct_256k",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-prosa_pt",
         "revision": {
           "previous_score": 79.99285884313258,
           "revised_cases": 38,
           "reused_cases": 962,
-          "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-prosa_pt-receipts:v0",
           "verification_sha256": "23bf67f96ff24e1d758a1f4a6d7be0432025d4a3be38cd5f40f4a8607a4bbe61"
         }
       },
@@ -1452,8 +1426,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-prosa_pt"
+        "date": "2026-12-01"
       }
     },
     "bluex_v2": {
@@ -1491,8 +1464,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-bluex_v2"
+        "date": "2026-12-01"
       },
       "luna6-max": {
         "status": "complete",
@@ -1528,8 +1500,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-bluex_v2"
+        "date": "2026-12-01"
       },
       "haiku55-max": {
         "status": "complete",
@@ -1565,8 +1536,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-bluex_v2"
+        "date": "2026-12-01"
       },
       "ds41-max": {
         "status": "complete",
@@ -1603,8 +1573,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-bluex_v2"
+        "date": "2026-12-01"
       }
     },
     "marca_public": {
@@ -1655,8 +1624,7 @@
           "serper_scenario_brl": 16.8112529
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-marca_public"
+        "date": "2026-12-01"
       },
       "luna6-max": {
         "status": "complete",
@@ -1718,12 +1686,10 @@
         },
         "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-luna6-max-marca_public",
         "usage_revision": {
           "previous_score": 91.68542488494411,
           "revised_cases": 3,
           "reused_cases": 101,
-          "artifact": "zanez/evaluations/public-20261201-usage-rerun-luna6-max-marca_public-receipts:v0",
           "verification_sha256": "c666c55855505f668016f459d2d0326118ba94aa7dad76850fb795171e4be9b8"
         }
       },
@@ -1774,8 +1740,7 @@
           "serper_scenario_brl": 18.093325999999998
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-marca_public"
+        "date": "2026-12-01"
       },
       "ds41-max": {
         "status": "complete",
@@ -1858,12 +1823,10 @@
         },
         "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-ds41-max-marca_public",
         "usage_revision": {
           "previous_score": 93.5258611580727,
           "revised_cases": 2,
           "reused_cases": 102,
-          "artifact": "zanez/evaluations/public-20261201-usage-rerun-ds41-max-marca_public-receipts:v0",
           "verification_sha256": "8dd13f0e84f1160425b363083fda1e659b8f22fe972dbb1085d46ca4936490ae"
         }
       }
@@ -1915,8 +1878,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-broverbs"
+        "date": "2026-12-01"
       },
       "luna6-max": {
         "status": "complete",
@@ -1964,8 +1926,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-broverbs"
+        "date": "2026-12-01"
       },
       "haiku55-max": {
         "status": "complete",
@@ -2013,8 +1974,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-broverbs"
+        "date": "2026-12-01"
       },
       "ds41-max": {
         "status": "complete",
@@ -2062,8 +2022,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-broverbs"
+        "date": "2026-12-01"
       }
     },
     "conduta_bench": {
@@ -2225,8 +2184,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-conduta_bench"
+        "date": "2026-12-01"
       },
       "luna6-max": {
         "status": "complete",
@@ -2386,8 +2344,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-conduta_bench"
+        "date": "2026-12-01"
       },
       "haiku55-max": {
         "status": "complete",
@@ -2547,8 +2504,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-conduta_bench"
+        "date": "2026-12-01"
       },
       "ds41-max": {
         "status": "complete",
@@ -2709,8 +2665,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-conduta_bench"
+        "date": "2026-12-01"
       }
     },
     "enem_vl": {
@@ -2748,8 +2703,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-enem_vl"
+        "date": "2026-12-01"
       },
       "luna6-max": {
         "status": "complete",
@@ -2785,8 +2739,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-enem_vl"
+        "date": "2026-12-01"
       },
       "haiku55-max": {
         "status": "complete",
@@ -2851,12 +2804,10 @@
         },
         "source": "revised_anthropic_direct_256k",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-enem_vl",
         "revision": {
           "previous_score": 95.57344064386318,
           "revised_cases": 1,
           "reused_cases": 1987,
-          "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-enem_vl-receipts:v0",
           "verification_sha256": "0e939dee2e470dd0382bbbe3a812c67257c0c984df0e665ffa8a64d55e7d3b70"
         }
       },
@@ -2894,8 +2845,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-enem_vl"
+        "date": "2026-12-01"
       }
     },
     "enade_qa": {
@@ -2933,8 +2883,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-s5-xhigh-enade_qa"
+        "date": "2026-12-01"
       },
       "luna6-max": {
         "status": "complete",
@@ -2970,8 +2919,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-luna6-max-enade_qa"
+        "date": "2026-12-01"
       },
       "haiku55-max": {
         "status": "complete",
@@ -3029,12 +2977,10 @@
         },
         "source": "revised_anthropic_direct_256k",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-enade_qa",
         "revision": {
           "previous_score": 86.59217877094973,
           "revised_cases": 1,
           "reused_cases": 715,
-          "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-enade_qa-receipts:v0",
           "verification_sha256": "ee3e7930fa7cca2c7dbfa5c17551974786e9b7e89d2412f024c9f461d895ce1a"
         }
       },
@@ -3072,8 +3018,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-enade_qa"
+        "date": "2026-12-01"
       }
     },
     "tau3": {
@@ -3129,12 +3074,10 @@
         },
         "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-s5-xhigh-tau3",
         "usage_revision": {
           "previous_score": 62.34680774100199,
           "revised_cases": 32,
           "reused_cases": 343,
-          "artifact": "zanez/evaluations/public-20261201-usage-rerun-s5-xhigh-tau3-receipts:v0",
           "verification_sha256": "b58a507eedef5fa3e38aa860ecc1012d5b59fa26790a2f1fe9b153083408c341"
         }
       },
@@ -3190,12 +3133,10 @@
         },
         "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-luna6-max-tau3",
         "usage_revision": {
           "previous_score": 65.99764876107795,
           "revised_cases": 33,
           "reused_cases": 342,
-          "artifact": "zanez/evaluations/public-20261201-usage-rerun-luna6-max-tau3-receipts:v0",
           "verification_sha256": "3c1fe799043e7212d485d200ca76185f70d7c7c4d181a42abb4d9c7cc95c3711"
         }
       },
@@ -3254,12 +3195,10 @@
         },
         "source": "missing_usage_cases_rerun",
         "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-haiku55-max-tau3",
         "usage_revision": {
           "previous_score": 70.81759811900886,
           "revised_cases": 33,
           "reused_cases": 342,
-          "artifact": "zanez/evaluations/public-20261201-usage-rerun-haiku55-max-tau3-receipts:v0",
           "verification_sha256": "a6dbf36af0cf91557257b7d339320e396e32e2877f7e537f9cf2e9a27ba267c9"
         }
       },
@@ -3304,8 +3243,7 @@
           "unresolved_requests": 0
         },
         "source": "new_run",
-        "date": "2026-12-01",
-        "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-ds41-max-tau3"
+        "date": "2026-12-01"
       }
     }
   },
@@ -3391,7 +3329,6 @@
     "complete": true,
     "affected_cases": 105,
     "previous_missing_usage_receipts": 116,
-    "baseline_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v2",
     "baseline_sha256": "ef1e26a16e3e3e3d0d88a1322eaf26acd02ee7cdd96870af2bbb5ccfb8293fed",
     "revised_cells": [
       {
@@ -3428,5 +3365,6 @@
     "disk_reserve_gib": 3,
     "haiku_provider": "Anthropic direct Batch; effort max; max_tokens 256000",
     "cost_policy": "Replace all old calls of each affected case with new full-trajectory receipts, including up to three identical attempts per incomplete call. Preserve historical spend separately. Any new response without token usage retains the same mean-imputation rule for every model."
-  }
+  },
+  "reproduction_url": "https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5"
 }

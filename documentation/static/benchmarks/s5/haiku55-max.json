@@ -2,8 +2,8 @@
   "model_id": "haiku55-max",
   "name": "Haiku 5.5 max",
   "campaign": "s5-public-20261201",
-  "source_sha256": "6fdcb5b029b2672b63cce9028b9f4e86dcc5239adbdf82a9d5d7e4488940fa53",
-  "wandb_artifact": "zanez/evaluations/public-competitors-cost-score-20261201:v3",
+  "source_sha256": "951f3003e6749e3b56c7ed5593379fcdc8dd05c700ead52b73448165578e8ee2",
+  "reproduction_url": "https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5",
   "benchmarks": {
     "oab_bench_full": {
       "benchmark": {
@@ -154,12 +154,10 @@
       },
       "source": "revised_anthropic_direct_256k",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-oab_bench_full",
       "revision": {
         "previous_score": 57.57142857142857,
         "revised_cases": 41,
         "reused_cases": 169,
-        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-oab_bench_full-receipts:latest",
         "verification_sha256": "78fdc83e542c570b20eabd1ee7fdc7bb629da9d2b33c1f683040339da2c52a66"
       }
     },
@@ -272,12 +270,10 @@
       },
       "source": "revised_anthropic_direct_256k",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-magis_bench",
       "revision": {
         "previous_score": 23.258333333333333,
         "revised_cases": 19,
         "reused_cases": 55,
-        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-magis_bench-receipts:v0",
         "verification_sha256": "799d0566d6f5f629ed8ad7d680ead02f34747f58f6e018f533a373fdb6be32fd"
       }
     },
@@ -340,12 +336,10 @@
       },
       "source": "revised_anthropic_direct_256k",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-draco",
       "revision": {
         "previous_score": 63.67775100157624,
         "revised_cases": 18,
         "reused_cases": 82,
-        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-draco-receipts:v0",
         "verification_sha256": "aad15f4bb8211af4eb68759a1dacc9563bf33223028dc32fafbea25b2fc63505"
       }
     },
@@ -398,12 +392,10 @@
       },
       "source": "revised_anthropic_direct_256k",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-researchrubrics",
       "revision": {
         "previous_score": 48.476685674694345,
         "revised_cases": 33,
         "reused_cases": 68,
-        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-researchrubrics-receipts:v0",
         "verification_sha256": "18e372a1b515319cfa7c6ff2ee17d3fbebd0e64ae81b41a440b1b3b1dffe1d58"
       }
     },
@@ -534,12 +526,10 @@
       },
       "source": "revised_anthropic_direct_256k",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-prosa_pt",
       "revision": {
         "previous_score": 79.99285884313258,
         "revised_cases": 38,
         "reused_cases": 962,
-        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-prosa_pt-receipts:v0",
         "verification_sha256": "23bf67f96ff24e1d758a1f4a6d7be0432025d4a3be38cd5f40f4a8607a4bbe61"
       }
     },
@@ -582,8 +572,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-bluex_v2"
+      "date": "2026-12-01"
     },
     "marca_public": {
       "benchmark": {
@@ -637,8 +626,7 @@
         "serper_scenario_brl": 18.093325999999998
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-marca_public"
+      "date": "2026-12-01"
     },
     "broverbs": {
       "benchmark": {
@@ -691,8 +679,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-broverbs"
+      "date": "2026-12-01"
     },
     "conduta_bench": {
       "benchmark": {
@@ -857,8 +844,7 @@
         "unresolved_requests": 0
       },
       "source": "new_run",
-      "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max-conduta_bench"
+      "date": "2026-12-01"
     },
     "enem_vl": {
       "benchmark": {
@@ -928,12 +914,10 @@
       },
       "source": "revised_anthropic_direct_256k",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-enem_vl",
       "revision": {
         "previous_score": 95.57344064386318,
         "revised_cases": 1,
         "reused_cases": 1987,
-        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-enem_vl-receipts:v0",
         "verification_sha256": "0e939dee2e470dd0382bbbe3a812c67257c0c984df0e665ffa8a64d55e7d3b70"
       }
     },
@@ -998,12 +982,10 @@
       },
       "source": "revised_anthropic_direct_256k",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-haiku55-max256k-enade_qa",
       "revision": {
         "previous_score": 86.59217877094973,
         "revised_cases": 1,
         "reused_cases": 715,
-        "artifact": "zanez/evaluations/public-20261201-haiku55-max256k-enade_qa-receipts:v0",
         "verification_sha256": "ee3e7930fa7cca2c7dbfa5c17551974786e9b7e89d2412f024c9f461d895ce1a"
       }
     },
@@ -1067,12 +1049,10 @@
       },
       "source": "missing_usage_cases_rerun",
       "date": "2026-12-01",
-      "url": "https://wandb.ai/zanez/evaluations/runs/public-20261201-usage-rerun-haiku55-max-tau3",
       "usage_revision": {
         "previous_score": 70.81759811900886,
         "revised_cases": 33,
         "reused_cases": 342,
-        "artifact": "zanez/evaluations/public-20261201-usage-rerun-haiku55-max-tau3-receipts:v0",
         "verification_sha256": "a6dbf36af0cf91557257b7d339320e396e32e2877f7e537f9cf2e9a27ba267c9"
       }
     }
