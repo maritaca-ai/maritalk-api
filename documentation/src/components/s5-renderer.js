@@ -19,7 +19,7 @@
     const rows = groups.map(([name, ids]) => `<tbody><tr class="s5-group"><th scope="rowgroup" colspan="5">${name}</th></tr>${ids.map(id => {
       const cells = data.cells[id];
       const min = Math.min(...models.map(model => cells[model].cost.standard_uncached_brl_per_1000));
-      const benchmark = id === 'researchrubrics' ? 'RR' : id === 'tau3' ? 'τ³' : data.benchmarks[id].name;
+      const benchmark = id === 'researchrubrics' ? 'RR' : id === 'tau3' ? 'τ³' : id === 'marca_public' ? 'MARCA' : data.benchmarks[id].name;
       return `<tr data-benchmark="${id}"><th scope="row">${escape(benchmark)}</th>${models.map(model => {
         const c = cells[model], cost = c.cost.standard_uncached_brl_per_1000;
         return `<td data-model="${model}"><div class="s5-result"><span class="s5-score" data-score>${format(c.score)}</span><span class="s5-cost${cost === min ? ' s5-lowest-cost' : ''}" data-cost>${currency} ${format(costValue(cost))}</span></div></td>`;
