@@ -24,6 +24,7 @@ client = OpenAI(
 
 response = client.responses.create(
     model="S5",
+    temperature=1,
     reasoning={"effort": "medium"},
     input="Um trem sai de Campinas às 8h a 80 km/h. Outro sai de São Paulo, a 90 km de distância, "
           "às 8h30 a 100 km/h, no sentido oposto. A que horas eles se cruzam?",
@@ -50,6 +51,10 @@ O parâmetro `reasoning.effort` controla quanto o modelo pensa antes de responde
 Sem `reasoning.effort`, o padrão é `xhigh`. Use `none` ou `low` para conversas e extrações simples e deixe o padrão para problemas com várias etapas.
 
 O mesmo controle existe na Chat Completions API, pelo parâmetro `reasoning_effort` (veja [Primeiros passos com o S5](primeiros-passos-s5)).
+
+## Temperatura
+
+**Modelos S5 (`S5`, `S5-br-sp` e `S5-nano`): use `temperature=1`.** Este é o único valor numérico aceito, tanto no modo instruct (raciocínio desligado) quanto com raciocínio ligado. Outros valores retornam erro `400` com código `unsupported_value`. Use `reasoning.effort` (Responses) ou `reasoning_effort` (Chat Completions) para ajustar o raciocínio, inclusive `none` para desligá-lo.
 
 ## Como o raciocínio funciona
 
@@ -116,6 +121,7 @@ tools = [{
 
 response = client.responses.create(
     model="S5",
+    temperature=1,
     input="Vou a Campinas hoje. Preciso de guarda-chuva?",
     tools=tools,
 )
@@ -125,6 +131,7 @@ resultado = {"temperatura": 24, "chuva": "forte"}  # sua função de verdade aqu
 
 final = client.responses.create(
     model="S5",
+    temperature=1,
     previous_response_id=response.id,
     input=[{
         "type": "function_call_output",
@@ -147,6 +154,7 @@ context = [{"role": "user", "content": "Vou a Campinas hoje. Preciso de guarda-c
 
 response = client.responses.create(
     model="S5",
+    temperature=1,
     input=context,
     tools=tools,
     store=False,
@@ -162,7 +170,7 @@ context.append({
     "output": json.dumps({"temperatura": 24, "chuva": "forte"}),
 })
 
-final = client.responses.create(model="S5", input=context, tools=tools, store=False)
+final = client.responses.create(model="S5", temperature=1, input=context, tools=tools, store=False)
 print(final.output_text)
 ```
 
@@ -182,6 +190,7 @@ Por padrão (`reasoning.context: "all_turns"`), o modelo vê o raciocínio de to
 ```python
 response = client.responses.create(
     model="S5",
+    temperature=1,
     previous_response_id=anterior.id,
     input="E amanhã?",
     reasoning={"context": "current_turn"},
@@ -201,6 +210,7 @@ O raciocínio em si não é exposto, mas você pode pedir um **resumo** legível
 ```python
 response = client.responses.create(
     model="S5",
+    temperature=1,
     input="Quanto é 17 × 23? Explique.",
     reasoning={"effort": "low", "summary": "auto"},
 )
@@ -220,6 +230,7 @@ No streaming, o item `reasoning` é o primeiro item de saída (`output_index` 0)
 ```python
 stream = client.responses.create(
     model="S5",
+    temperature=1,
     input="Explique em duas frases como funciona o Pix.",
     reasoning={"effort": "low"},
     stream=True,
@@ -250,6 +261,7 @@ Na Responses API, o texto vem em `content` do item `reasoning`, como partes do t
 ```python
 response = client.responses.create(
     model="S5-nano",
+    temperature=1,
     reasoning={"effort": "low"},
     input="Quanto é 17 × 23?",
 )
@@ -267,6 +279,7 @@ Na Chat Completions API, o raciocínio vem no campo `reasoning_content` da mensa
 ```python
 completion = client.chat.completions.create(
     model="S5-nano",
+    temperature=1,
     reasoning_effort="low",
     messages=[{"role": "user", "content": "Quanto é 17 × 23?"}],
 )

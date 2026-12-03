@@ -100,7 +100,9 @@ System instructions that define the model's behavior (e.g., "Always respond in P
 
 ---
 ### temperature `float or null` <sup class="sup-opcional">Optional</sup>
-Default is `0.7`. Controls response randomness (0.0 to 2.0).
+**S5 models (`S5`, `S5-br-sp`, and `S5-nano`): use `temperature=1`.** This is the only accepted numeric value, both in instruct mode (reasoning off) and with reasoning on. Other values return a `400` error with code `unsupported_value`. This also applies to `reasoning={"effort": "none"}`.
+
+**Other models:** the default is `0.7`. Controls response randomness (0.0 to 2.0).
 
 ---
 ### top_p `float or null` <sup class="sup-opcional">Optional</sup>

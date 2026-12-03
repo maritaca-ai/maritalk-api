@@ -108,7 +108,9 @@ Options to control streaming behavior, used only if stream=True. Available optio
 
 ---
 ### temperature `float or null` <sup class="sup-opcional">Optional</sup>
-Default is `0.7`. Sampling temperature for generation, with higher values producing more random responses.
+**S5 models (`S5`, `S5-br-sp`, and `S5-nano`): use `temperature=1`.** This is the only accepted numeric value, both in instruct mode (reasoning off) and with reasoning on. Other values return a `400` error with code `unsupported_value`. This also applies to `reasoning_effort="none"`.
+
+**Other models:** the default is `0.7`. Sampling temperature for generation; higher values produce more random responses.
 
 ---
 ### top_p `float or null` <sup class="sup-opcional">Optional</sup>

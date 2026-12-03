@@ -231,9 +231,12 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
 
 On S5 models, `output` starts with a `reasoning` item, with the model's reasoning encrypted in `encrypted_content`, and the message comes after it. On `S5-nano` (open weights), the reasoning comes as plain text in `content`, unencrypted. Read the answer with `response.output_text`. To let the model resume its reasoning across calls (for example, after a function call), use `previous_response_id` or pass the `output` items back as input. Effort is set with `reasoning.effort` (`reasoning_effort` in Chat Completions). For S5, `minimal` is equivalent to `low` and `high` is equivalent to `xhigh`. If omitted, it defaults to **`xhigh`**; `none` disables reasoning.
 
+**S5 models (`S5`, `S5-br-sp`, and `S5-nano`): use `temperature=1`.** This is the only accepted numeric value, both in instruct mode (reasoning off) and with reasoning on. Other values return a `400` error with code `unsupported_value`.
+
 ```python
 response = client.responses.create(
     model="S5",
+    temperature=1,
     reasoning={"effort": "low"},
     input="What is the greatest common divisor of 84 and 120?",
 )
