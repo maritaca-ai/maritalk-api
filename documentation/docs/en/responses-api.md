@@ -231,7 +231,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
 
 On S5 models, `output` starts with a `reasoning` item, with the model's reasoning encrypted in `encrypted_content`, and the message comes after it. On `S5-nano` (open weights), the reasoning comes as plain text in `content`, unencrypted. Read the answer with `response.output_text`. To let the model resume its reasoning across calls (for example, after a function call), use `previous_response_id` or pass the `output` items back as input. Effort is set with `reasoning.effort` (`reasoning_effort` in Chat Completions). For S5, `minimal` is equivalent to `low` and `high` is equivalent to `xhigh`. If omitted, it defaults to **`xhigh`**; `none` disables reasoning.
 
-`S5`, `S5-br-sp`, and `S5-nano` accept any `temperature` from `0` to `2`, inclusive. If you send `temperature`, the `response.temperature` field echoes your request value, including on Flex and when streaming.
+Like Sabiá 4, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled. If you send `temperature`, the `response.temperature` field echoes your request value, including on Flex and when streaming.
 
 ```python
 response = client.responses.create(

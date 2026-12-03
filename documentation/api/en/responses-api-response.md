@@ -171,7 +171,7 @@ System instructions sent in the request.
 
 ### temperature `float or null`
 
-When the request includes `temperature`, this field echoes the supplied value. For example, a request with `temperature: 0.25` returns `0.25` here, including for S5 models and on the Flex tier.
+When the request includes `temperature`, this field echoes the supplied value, including on the Flex tier. For example, if you send `0.25` to S5, this field returns `0.25`. S5 generates the response at `1` with reasoning enabled and `0.7` with reasoning disabled.
 
 ---
 

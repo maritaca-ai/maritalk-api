@@ -29,7 +29,7 @@ A compact version of S5, with **open weights** ([maritaca-ai/S5-nano on Hugging 
 
 **Use cases:** High-volume classification and information extraction, customer support and chat with fast responses, routing and triage in agentic flows, and simple tasks where cost and latency matter more than peak quality.
 
-`S5`, `S5-br-sp`, and `S5-nano` accept any `temperature` from `0` to `2`, inclusive.
+Like Sabiá 4, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
 
 ## Previous-generation models {#previous-generation-models}
 

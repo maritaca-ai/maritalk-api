@@ -32,7 +32,7 @@ export MARITACA_API_KEY='your_key'
 
 The API is OpenAI-compatible. Point the `base_url` to Maritaca.
 
-You can omit `temperature`. If your code already sends a value from `0` to `2`, inclusive, you can keep it.
+The optional `temperature` parameter accepts the same range as Sabiá 4, from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
 
 ```bash
 pip install openai
