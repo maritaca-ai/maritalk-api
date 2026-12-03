@@ -100,11 +100,11 @@ System instructions that define the model's behavior (e.g., "Always respond in P
 
 ---
 ### temperature `float or null` <sup class="sup-opcional">Optional</sup>
-`S5`, `S5-br-sp`, and `S5-nano` accept any `temperature` from `0` to `2`, inclusive.
+Like Sabiá 4, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled (`reasoning={"effort": "none"}`).
 
 Other models, such as Sabiá 4, use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
 
-If you send `temperature`, the `response.temperature` field echoes your request value, including on Flex and when streaming.
+The `response.temperature` field reports the temperature used for generation, including on Flex and in streaming events.
 
 ---
 ### top_p `float or null` <sup class="sup-opcional">Optional</sup>

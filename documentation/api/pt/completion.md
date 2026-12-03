@@ -107,7 +107,7 @@ Opções para controlar o comportamento do streaming. Usada apenas se stream=Tru
 
 ---
 ### temperature `float ou null` <sup class="sup-opcional">Opcional</sup>
-`S5`, `S5-br-sp` e `S5-nano` aceitam qualquer valor de `temperature` entre `0` e `2`, inclusive.
+`S5`, `S5-br-sp` e `S5-nano` aceitam a mesma faixa de `temperature` do Sabiá 4, de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado (`reasoning_effort="none"`).
 
 Em outros modelos, como o Sabiá 4, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
 

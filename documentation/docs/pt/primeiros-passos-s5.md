@@ -32,7 +32,7 @@ export MARITACA_API_KEY='sua_chave'
 
 A API é compatível com a da OpenAI. Basta apontar a `base_url` para a Maritaca.
 
-Você pode omitir `temperature`. Se o seu código já envia um valor entre `0` e `2`, inclusive, pode mantê-lo.
+O parâmetro `temperature` é opcional e aceita a mesma faixa do Sabiá 4, de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado.
 
 ```bash
 pip install openai

@@ -53,7 +53,7 @@ The same control exists in the Chat Completions API through the `reasoning_effor
 
 ## Temperature
 
-`S5`, `S5-br-sp`, and `S5-nano` accept any `temperature` from `0` to `2`, inclusive.
+Like Sabiá 4, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
 
 ## How reasoning works
 
