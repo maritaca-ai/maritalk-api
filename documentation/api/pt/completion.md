@@ -107,9 +107,11 @@ Opções para controlar o comportamento do streaming. Usada apenas se stream=Tru
 
 ---
 ### temperature `float ou null` <sup class="sup-opcional">Opcional</sup>
-**Modelos S5 (`S5`, `S5-br-sp` e `S5-nano`): use `temperature=1`.** Este é o único valor numérico aceito, tanto no modo instruct (raciocínio desligado) quanto com raciocínio ligado. Outros valores retornam erro `400` com código `unsupported_value`. Isso também se aplica a `reasoning_effort="none"`.
+`S5`, `S5-br-sp` e `S5-nano` aceitam qualquer valor de `temperature` entre `0` e `2`, inclusive.
 
-**Demais modelos:** o padrão é `0.7`. Temperatura de amostragem para geração, com valores mais altos produzindo respostas mais aleatórias.
+Em outros modelos, como o Sabiá 4, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
+
+Chat Completions omite `temperature` da resposta, dos eventos de streaming e do arquivo de saída do Batch. A mesma regra vale para requisições Flex.
 
 ---
 ### top_p `float ou null` <sup class="sup-opcional">Opcional</sup>

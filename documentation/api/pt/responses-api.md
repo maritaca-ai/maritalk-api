@@ -100,9 +100,11 @@ Instruções de sistema que definem o comportamento do modelo (ex: "Responda sem
 
 ---
 ### temperature `float ou null` <sup class="sup-opcional">Opcional</sup>
-**Modelos S5 (`S5`, `S5-br-sp` e `S5-nano`): use `temperature=1`.** Este é o único valor numérico aceito, tanto no modo instruct (raciocínio desligado) quanto com raciocínio ligado. Outros valores retornam erro `400` com código `unsupported_value`. Isso também se aplica a `reasoning={"effort": "none"}`.
+`S5`, `S5-br-sp` e `S5-nano` aceitam qualquer valor de `temperature` entre `0` e `2`, inclusive.
 
-**Demais modelos:** o padrão é `0.7`. Controla a aleatoriedade das respostas (0.0 a 2.0).
+Em outros modelos, como o Sabiá 4, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
+
+Se você enviar `temperature`, o campo `response.temperature` devolve o valor do pedido, inclusive em Flex e no streaming.
 
 ---
 ### top_p `float ou null` <sup class="sup-opcional">Opcional</sup>

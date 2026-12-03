@@ -31,6 +31,8 @@ print(response.choices[0].message.content)
 print(f"Service tier: {response.service_tier}")  # "flex"
 ```
 
+Com `service_tier="flex"`, a Responses API devolve em `response.temperature` o valor enviado no pedido. Em Chat Completions, o campo é omitido tanto na resposta quanto nos eventos de streaming.
+
 ## Preços
 
 Requisições Flex têm o mesmo desconto de 50% da Batch API, mas são processadas em tempo real. Consulte a tabela completa na página de [Preços](precos).

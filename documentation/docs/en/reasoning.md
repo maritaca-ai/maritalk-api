@@ -24,7 +24,6 @@ client = OpenAI(
 
 response = client.responses.create(
     model="S5",
-    temperature=1,
     reasoning={"effort": "medium"},
     input="A train leaves Campinas at 8:00 at 80 km/h. Another leaves São Paulo, 90 km away, "
           "at 8:30 at 100 km/h, heading the opposite way. When do they meet?",
@@ -54,7 +53,7 @@ The same control exists in the Chat Completions API through the `reasoning_effor
 
 ## Temperature
 
-**S5 models (`S5`, `S5-br-sp`, and `S5-nano`): use `temperature=1`.** This is the only accepted numeric value, both in instruct mode (reasoning off) and with reasoning on. Other values return a `400` error with code `unsupported_value`. Use `reasoning.effort` (Responses) or `reasoning_effort` (Chat Completions) to adjust reasoning, including `none` to turn it off.
+`S5`, `S5-br-sp`, and `S5-nano` accept any `temperature` from `0` to `2`, inclusive.
 
 ## How reasoning works
 
@@ -121,7 +120,6 @@ tools = [{
 
 response = client.responses.create(
     model="S5",
-    temperature=1,
     input="I'm going to Campinas today. Do I need an umbrella?",
     tools=tools,
 )
@@ -131,7 +129,6 @@ result = {"temperature": 24, "rain": "heavy"}  # your real function here
 
 final = client.responses.create(
     model="S5",
-    temperature=1,
     previous_response_id=response.id,
     input=[{
         "type": "function_call_output",
@@ -154,7 +151,6 @@ context = [{"role": "user", "content": "I'm going to Campinas today. Do I need a
 
 response = client.responses.create(
     model="S5",
-    temperature=1,
     input=context,
     tools=tools,
     store=False,
@@ -170,7 +166,7 @@ context.append({
     "output": json.dumps({"temperature": 24, "rain": "heavy"}),
 })
 
-final = client.responses.create(model="S5", temperature=1, input=context, tools=tools, store=False)
+final = client.responses.create(model="S5", input=context, tools=tools, store=False)
 print(final.output_text)
 ```
 
@@ -190,7 +186,6 @@ By default (`reasoning.context: "all_turns"`), the model sees the reasoning of e
 ```python
 response = client.responses.create(
     model="S5",
-    temperature=1,
     previous_response_id=previous.id,
     input="And tomorrow?",
     reasoning={"context": "current_turn"},
@@ -210,7 +205,6 @@ The reasoning itself is not exposed, but you can ask for a readable **summary** 
 ```python
 response = client.responses.create(
     model="S5",
-    temperature=1,
     input="What is 17 × 23? Explain.",
     reasoning={"effort": "low", "summary": "auto"},
 )
@@ -230,7 +224,6 @@ When streaming, the `reasoning` item is the first output item (`output_index` 0)
 ```python
 stream = client.responses.create(
     model="S5",
-    temperature=1,
     input="Explain in two sentences how Pix works.",
     reasoning={"effort": "low"},
     stream=True,
@@ -261,7 +254,6 @@ In the Responses API, the text comes in the `reasoning` item's `content`, as par
 ```python
 response = client.responses.create(
     model="S5-nano",
-    temperature=1,
     reasoning={"effort": "low"},
     input="What is 17 × 23?",
 )
@@ -279,7 +271,6 @@ In the Chat Completions API, the reasoning comes in the message's `reasoning_con
 ```python
 completion = client.chat.completions.create(
     model="S5-nano",
-    temperature=1,
     reasoning_effort="low",
     messages=[{"role": "user", "content": "What is 17 × 23?"}],
 )

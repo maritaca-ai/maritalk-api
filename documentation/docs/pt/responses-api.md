@@ -231,15 +231,16 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
 
 Nos modelos S5, o `output` começa com um item `reasoning`, com o raciocínio do modelo cifrado em `encrypted_content`, e a mensagem vem depois. No `S5-nano` (pesos abertos), o raciocínio vem em texto, em `content`, sem cifra. Leia a resposta com `response.output_text`. Para o modelo retomar o raciocínio entre chamadas (por exemplo, depois de uma chamada de função), use `previous_response_id` ou devolva os itens do `output` na entrada. O esforço é ajustado com `reasoning.effort` (em Chat Completions, `reasoning_effort`). No S5, `minimal` equivale a `low` e `high` equivale a `xhigh`. Se omitido, usa **`xhigh`**; `none` desliga o raciocínio.
 
-**Modelos S5 (`S5`, `S5-br-sp` e `S5-nano`): use `temperature=1`.** Este é o único valor numérico aceito, tanto no modo instruct (raciocínio desligado) quanto com raciocínio ligado. Outros valores retornam erro `400` com código `unsupported_value`.
+`S5`, `S5-br-sp` e `S5-nano` aceitam qualquer valor de `temperature` entre `0` e `2`, inclusive. Se você enviar `temperature`, o campo `response.temperature` devolve o valor do pedido, inclusive em Flex e no streaming.
 
 ```python
 response = client.responses.create(
     model="S5",
-    temperature=1,
+    temperature=0.25,
     reasoning={"effort": "low"},
     input="Qual é o maior divisor comum de 84 e 120?",
 )
+print(response.temperature)  # 0.25
 print(response.output_text)
 ```
 

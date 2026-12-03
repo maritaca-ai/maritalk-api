@@ -21,7 +21,6 @@ curl https://chat.maritaca.ai/api/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "S5",
-    "temperature": 1,
     "stream": false,
     "image_generation": true,
     "messages": [
@@ -38,7 +37,6 @@ client = OpenAI(api_key=MARITACA_API_KEY, base_url="https://chat.maritaca.ai/api
 
 response = client.chat.completions.create(
     model="S5",
-    temperature=1,
     stream=False,
     messages=[{"role": "user", "content": "Generate a photo-style image of a lighthouse on the coast of Santa Catarina at sunrise."}],
     extra_body={"image_generation": True},
@@ -79,7 +77,6 @@ client = OpenAI(api_key=MARITACA_API_KEY, base_url="https://chat.maritaca.ai/api
 
 response = client.responses.create(
     model="S5",
-    temperature=1,
     input="Draw a minimalist icon of a green parakeet on a white background.",
     tools=[{"type": "image_generation"}],
 )
@@ -122,7 +119,6 @@ with open("photo.jpg", "rb") as f:
 
 response = client.chat.completions.create(
     model="S5",
-    temperature=1,
     stream=False,
     messages=[{
         "role": "user",
@@ -140,7 +136,6 @@ In the Responses API:
 ```python
 response = client.responses.create(
     model="S5",
-    temperature=1,
     tools=[{"type": "image_generation"}],
     input=[{
         "role": "user",

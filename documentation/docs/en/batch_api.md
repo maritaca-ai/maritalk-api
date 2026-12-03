@@ -164,7 +164,7 @@ print(file_response.text)
 
 #### Handling the JSONL Output
 
-The JSONL output file will contain a single response line for each successful request in your input file. Any requests that fail will have their error details stored in a separate error file, whose ID can be found in the Batch object’s error_file_id field.
+The JSONL output file will contain a single response line for each successful request in your input file. Any requests that fail will have their error details stored in a separate error file, whose ID can be found in the Batch object’s error_file_id field. The `response.body` object uses the Chat Completions format and omits `temperature`, even when the input file includes it.
 
 Keep in mind that the order of the output lines may not match the input lines. To reliably match each output to its corresponding input, use the custom_id field, which is included in every line of the output file.
 
