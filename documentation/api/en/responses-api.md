@@ -104,7 +104,7 @@ Like Sabiá 4, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from 
 
 Other models, such as Sabiá 4, use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
 
-If you send `temperature`, the `response.temperature` field echoes your request value, including on Flex and when streaming.
+The `response.temperature` field reports the temperature used for generation, including on Flex and in streaming events.
 
 ---
 ### top_p `float or null` <sup class="sup-opcional">Optional</sup>

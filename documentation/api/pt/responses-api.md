@@ -104,7 +104,7 @@ Instruções de sistema que definem o comportamento do modelo (ex: "Responda sem
 
 Em outros modelos, como o Sabiá 4, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
 
-Se você enviar `temperature`, o campo `response.temperature` devolve o valor do pedido, inclusive em Flex e no streaming.
+O campo `response.temperature` informa a temperatura usada na geração, inclusive em Flex e nos eventos de streaming.
 
 ---
 ### top_p `float ou null` <sup class="sup-opcional">Opcional</sup>

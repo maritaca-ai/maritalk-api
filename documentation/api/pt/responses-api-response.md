@@ -171,7 +171,7 @@ Instruções de sistema enviadas na requisição.
 
 ### temperature `float ou null`
 
-Quando o pedido inclui `temperature`, este campo devolve o valor enviado, inclusive no tier Flex. Por exemplo, se você enviar `0.25` ao S5, este campo retorna `0.25`. O S5 usa `1` na geração com raciocínio ativado e `0.7` com raciocínio desativado.
+Temperatura usada na geração, inclusive no tier Flex. Por exemplo, se você enviar `temperature=0.5` ao S5, este campo retorna `1` com raciocínio ativado e `0.7` com raciocínio desativado.
 
 ---
 

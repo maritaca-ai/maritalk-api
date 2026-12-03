@@ -31,7 +31,7 @@ print(response.choices[0].message.content)
 print(f"Service tier: {response.service_tier}")  # "flex"
 ```
 
-Com `service_tier="flex"`, a Responses API devolve em `response.temperature` o valor enviado no pedido. Em Chat Completions, o campo é omitido tanto na resposta quanto nos eventos de streaming.
+Com `service_tier="flex"`, `response.temperature` informa a temperatura usada na geração. Em Chat Completions, o campo é omitido tanto na resposta quanto nos eventos de streaming.
 
 ## Preços
 
