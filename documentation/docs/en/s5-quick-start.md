@@ -32,7 +32,7 @@ export MARITACA_API_KEY='your_key'
 
 The API is OpenAI-compatible. Point the `base_url` to Maritaca.
 
-**S5 models (`S5`, `S5-br-sp`, and `S5-nano`): use `temperature=1`.** This is the only accepted numeric value, both in instruct mode (reasoning off) and with reasoning on. Other values return a `400` error with code `unsupported_value`.
+You can omit `temperature`. If your code already sends a value from `0` to `2`, inclusive, you can keep it.
 
 ```bash
 pip install openai
@@ -49,7 +49,6 @@ client = OpenAI(
 
 response = client.chat.completions.create(
     model="S5",
-    temperature=1,
     messages=[
         {"role": "user", "content": "Explique em três frases como funciona o Pix."},
     ],
@@ -65,7 +64,6 @@ curl https://chat.maritaca.ai/api/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "S5",
-    "temperature": 1,
     "messages": [
       {"role": "user", "content": "Explique em três frases como funciona o Pix."}
     ]
@@ -79,7 +77,6 @@ S5 thinks before answering. The `reasoning_effort` parameter controls how much: 
 ```python
 response = client.chat.completions.create(
     model="S5",
-    temperature=1,
     reasoning_effort="low",  # none, low, medium or xhigh
     messages=[{"role": "user", "content": "Qual é o maior divisor comum de 84 e 120?"}],
 )
@@ -93,7 +90,6 @@ Use `none` or `low` for conversation and simple extraction, and keep the default
 ```python
 stream = client.chat.completions.create(
     model="S5",
-    temperature=1,
     messages=[{"role": "user", "content": "Escreva um haicai sobre o sabiá."}],
     stream=True,
 )

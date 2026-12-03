@@ -35,7 +35,7 @@ title: Glossário
     <ul className="glossary-points">
       <li>Alta: mais criativo e variado</li>
       <li>Baixa: mais seguro e consistente</li>
-      <li>Prefira baixo para respostas determinísticas</li>
+      <li>A API aceita valores entre 0 e 2, inclusive</li>
     </ul>
   </div>
 

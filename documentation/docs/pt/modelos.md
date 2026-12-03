@@ -29,7 +29,7 @@ Versão compacta do S5, com **pesos abertos** ([maritaca-ai/S5-nano no Hugging F
 
 **Exemplos de uso:** Classificação e extração de informações em alto volume, atendimento e conversas com respostas rápidas, roteamento e triagem em fluxos agênticos, e tarefas simples em que custo e latência importam mais que o máximo de qualidade.
 
-**Modelos S5 (`S5`, `S5-br-sp` e `S5-nano`): use `temperature=1`.** Este é o único valor numérico aceito, tanto no modo instruct (raciocínio desligado) quanto com raciocínio ligado. Outros valores retornam erro `400` com código `unsupported_value`.
+`S5`, `S5-br-sp` e `S5-nano` aceitam qualquer valor de `temperature` entre `0` e `2`, inclusive.
 
 ## Modelos da geração anterior {#previous-generation-models}
 

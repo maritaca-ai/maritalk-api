@@ -171,7 +171,7 @@ System instructions sent in the request.
 
 ### temperature `float or null`
 
-Sampling temperature used.
+When the request includes `temperature`, this field echoes the supplied value. For example, a request with `temperature: 0.25` returns `0.25` here, including for S5 models and on the Flex tier.
 
 ---
 

@@ -34,7 +34,7 @@ title: Glossary
     <ul className="glossary-points">
       <li>High: more creative, less predictable</li>
       <li>Low: safer and consistent</li>
-      <li>Prefer low for deterministic answers</li>
+      <li>The API accepts values from 0 to 2, inclusive</li>
     </ul>
   </div>
 
