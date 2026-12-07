@@ -229,6 +229,16 @@ text={"format": {"type": "json_object"}}
 
 ## Schemas suportados
 
-O Structured Outputs é compatível com um subconjunto do JSON Schema, permitindo que você utilize os seguintes tipos: String, Number, Boolean, Integer, Object, Array, Enum, anyOf e oneOf. Para manter a estabilidade e o bom funcionamento do recurso, algumas funcionalidades de JSON Schema não são suportadas — por exemplo, minLength, maxLength, pattern, format, minimum, maximum, multipleOf, minItems, maxItems, uniqueItems, minProperties, maxProperties, allOf, patternProperties, unevaluatedProperties, propertyNames, unevaluatedItems e contains.
+O Structured Outputs é compatível com um subconjunto do JSON Schema, permitindo que você utilize os seguintes tipos: String, Number, Boolean, Integer, Object, Array, Enum, anyOf e oneOf. As demais funcionalidades do JSON Schema se dividem em três grupos:
 
-Ao trabalhar com objetos, você pode utilizar até 100 propriedades, com um máximo de 5 níveis de aninhamento. Para otimizar a estrutura do seu esquema, a soma dos comprimentos de todos os nomes de propriedade, definições (definitions), valores de enum e valores de const deve permanecer abaixo de 15.000 caracteres. Nos campos de tipo enum, é possível incluir até 500 valores no total. Caso um único enum ultrapasse 250 valores (todos do tipo string), a soma dos comprimentos desses valores deve ficar abaixo de 7.500 caracteres. Se qualquer limite for excedido ou se for encontrada alguma funcionalidade não suportada, ocorre um erro.
+| Funcionalidade | Comportamento |
+|---|---|
+| Tipos, `enum`, `const`, `required`, `anyOf`, `oneOf`, `minItems`, `maxItems` | Garantidas: a resposta sempre respeita o schema. |
+| `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `multipleOf`, `uniqueItems`, `minProperties`, `maxProperties`, `allOf` | Aceitas no schema, mas sem garantia: o modelo as leva em conta e a resposta é conferida antes de ser devolvida. |
+| `patternProperties`, `unevaluatedProperties`, `propertyNames`, `unevaluatedItems`, `contains` | Não suportadas: a requisição é recusada com erro. |
+
+`minItems` e `maxItems` são garantidos em arrays que definem o schema dos itens em `items`. Mantenha o prompt coerente com esses limites: pedir no prompt uma quantidade de itens diferente da permitida pelo schema pode fazer a geração se estender até o limite de tokens. O `format` é aceito, mas tratado apenas como anotação.
+
+Quando a resposta não respeita uma funcionalidade do segundo grupo, a requisição retorna erro `400` com o código `model_output_schema_mismatch` e uma mensagem indicando o que não foi atendido. Inclua na sua aplicação um tratamento para esse erro (por exemplo, repetindo a chamada) e, sempre que possível, prefira as funcionalidades garantidas.
+
+Ao trabalhar com objetos, você pode utilizar até 100 propriedades, com um máximo de 5 níveis de aninhamento. Para otimizar a estrutura do seu esquema, a soma dos comprimentos de todos os nomes de propriedade, definições (definitions), valores de enum e valores de const deve permanecer abaixo de 15.000 caracteres. Nos campos de tipo enum, é possível incluir até 500 valores no total. Caso um único enum ultrapasse 250 valores (todos do tipo string), a soma dos comprimentos desses valores deve ficar abaixo de 7.500 caracteres. Se qualquer limite for excedido, a requisição é recusada com erro.

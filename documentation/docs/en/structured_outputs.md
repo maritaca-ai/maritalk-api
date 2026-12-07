@@ -232,6 +232,16 @@ text={"format": {"type": "json_object"}}
 <br/>
 
 ## Supported Schemas
-Structured Outputs is compatible with a subset of JSON Schema, allowing you to use the following types: String, Number, Boolean, Integer, Object, Array, Enum, anyOf, and oneOf. To maintain stability and proper functionality, some JSON Schema features are not supported — for example: minLength, maxLength, pattern, format, minimum, maximum, multipleOf, minItems, maxItems, uniqueItems, minProperties, maxProperties, allOf, patternProperties, unevaluatedProperties, propertyNames, unevaluatedItems, and contains.
+Structured Outputs is compatible with a subset of JSON Schema, allowing you to use the following types: String, Number, Boolean, Integer, Object, Array, Enum, anyOf, and oneOf. The remaining JSON Schema features fall into three groups:
 
-When working with objects, you can use up to 100 properties, with a maximum of 5 levels of nesting. To optimize your schema's structure, the total length of all property names, definitions, enum values, and const values must remain below 15,000 characters. For enum fields, you can include up to 500 values in total. However, if a single enum exceeds 250 values (all of type string), the total length of those values must stay below 7,500 characters. If any limit is exceeded or if any unsupported feature is encountered, an error will be generated.
+| Feature | Behavior |
+|---|---|
+| Types, `enum`, `const`, `required`, `anyOf`, `oneOf`, `minItems`, `maxItems` | Guaranteed: the response always follows the schema. |
+| `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `multipleOf`, `uniqueItems`, `minProperties`, `maxProperties`, `allOf` | Accepted in the schema, but not guaranteed: the model takes them into account and the response is checked before it is returned. |
+| `patternProperties`, `unevaluatedProperties`, `propertyNames`, `unevaluatedItems`, `contains` | Not supported: the request is rejected with an error. |
+
+`minItems` and `maxItems` are guaranteed for arrays that define their item schema in `items`. Keep the prompt consistent with these limits: asking in the prompt for a number of items the schema does not allow can make the generation run until the token limit. `format` is accepted, but treated only as an annotation.
+
+When the response does not satisfy a feature from the second group, the request returns a `400` error with the code `model_output_schema_mismatch` and a message stating what was not met. Handle this error in your application (for example, by retrying the call) and, whenever possible, prefer the guaranteed features.
+
+When working with objects, you can use up to 100 properties, with a maximum of 5 levels of nesting. To optimize your schema's structure, the total length of all property names, definitions, enum values, and const values must remain below 15,000 characters. For enum fields, you can include up to 500 values in total. However, if a single enum exceeds 250 values (all of type string), the total length of those values must stay below 7,500 characters. If any limit is exceeded, the request is rejected with an error.
