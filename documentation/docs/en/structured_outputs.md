@@ -240,7 +240,7 @@ Structured Outputs is compatible with a subset of JSON Schema, allowing you to u
 | `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `multipleOf`, `uniqueItems`, `minProperties`, `maxProperties`, `allOf` | Accepted in the schema, but not guaranteed: the model takes them into account and the response is checked before it is returned. |
 | `patternProperties`, `unevaluatedProperties`, `propertyNames`, `unevaluatedItems`, `contains` | Not supported: the request is rejected with an error. |
 
-`minItems` and `maxItems` are guaranteed for arrays that define their item schema in `items`. `format` is accepted, but treated only as an annotation.
+`minItems` and `maxItems` are guaranteed for arrays that define their item schema in `items`. Keep the prompt consistent with these limits: asking in the prompt for a number of items the schema does not allow can make the generation run until the token limit. `format` is accepted, but treated only as an annotation.
 
 When the response does not satisfy a feature from the second group, the request returns a `400` error with the code `model_output_schema_mismatch` and a message stating what was not met. Handle this error in your application (for example, by retrying the call) and, whenever possible, prefer the guaranteed features.
 
