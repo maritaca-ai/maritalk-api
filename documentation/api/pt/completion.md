@@ -82,7 +82,7 @@ Padrão é `0`. Intervalo entre -2.0 e 2.0. Valores positivos penalizam tokens c
 
 ---
 ### max_tokens `int ou null` <sup class="sup-opcional">Opcional</sup>
-Define um limite superior para o número de tokens gerados na resposta. Controla o custo para o texto gerado via API.
+Define o máximo de tokens de saída por resposta. Você também pode usar `max_completion_tokens`. No S5.1, o limite é **131.072** tokens, incluindo o raciocínio e a resposta final. A soma da entrada e do limite solicitado deve caber na janela de 1.000.000 de tokens. No S5, o limite de saída continua em 65.536 tokens.
 
 ---
 ### n `int ou null` <sup class="sup-opcional">Opcional</sup> 

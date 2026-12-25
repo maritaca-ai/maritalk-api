@@ -83,7 +83,7 @@ Default is `0`. Range is from -2.0 to 2.0. Positive values penalize tokens based
 
 ---
 ### max_tokens `int or null` <sup class="sup-opcional">Optional</sup>
-Sets an upper limit on the number of tokens generated in the response, controlling the cost for the text generated via the API.
+Sets the maximum number of output tokens per response. You can also use `max_completion_tokens`. S5.1 allows up to **131,072** tokens, including reasoning and the final answer. The input and the requested output limit must fit within the 1,000,000-token context window. S5 still allows up to 65,536 output tokens.
 
 ---
 ### n `int or null` <sup class="sup-opcional">Optional</sup>
