@@ -9,6 +9,12 @@ Maritaca AI offers a range of models in the Sabiá family, designed to meet vari
 
 ## Available models
 
+### <span className="inline-title"><span className="geo-icon geo-icon-sabiazinho4 geo-icon-small" aria-hidden="true"></span><span>S5.1</span></span>
+
+A version of S5 for tasks that require long responses or multiple tool calls.
+
+Use `S5.1`, `s5.1`, or `sabia-5.1` in the API. The model supports up to **131,072 output tokens** within a **1,000,000-token context window**. Reasoning and the final answer share the output budget. S5.1 is available for real-time requests.
+
 ### <span className="inline-title"><span className="geo-icon geo-icon-sabiazinho4 geo-icon-small" aria-hidden="true"></span><span>S5</span></span>
 
 Our most intelligent model, recommended for analyzing documents, working with data, and solving complex problems. Use it to build assistants that look up information and perform tasks with tools.
@@ -29,7 +35,7 @@ A compact version of S5, with **open weights** ([maritaca-ai/S5-nano on Hugging 
 
 **Use cases:** High-volume classification and information extraction, customer support and chat with fast responses, routing and triage in agentic flows, and simple tasks where cost and latency matter more than peak quality.
 
-Like Sabiá 4, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
+Like Sabiá 4, `S5.1`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
 
 ## Previous-generation models {#previous-generation-models}
 
@@ -65,11 +71,11 @@ The same Sabiazinho 4 model, with **inference and processing performed entirely 
 
 ## Specifications
 
-| | **S5** | **S5 BR-SP** | **S5 Nano** |
-|---|---|---|---|
-| **Max context** | 1M | 1M | 256K |
-| **Max output tokens** | 64K | 64K | 32K |
-| **Model names/aliases** | S5<br />s5 | S5-br-sp<br />s5-br-sp | S5-nano<br />s5-nano |
+| | **S5.1** | **S5** | **S5 BR-SP** | **S5 Nano** |
+|---|---|---|---|---|
+| **Max context** | 1M | 1M | 1M | 256K |
+| **Max output tokens** | 131,072 | 64K | 64K | 32K |
+| **Model names/aliases** | S5.1<br />s5.1<br />sabia-5.1 | S5<br />s5 | S5-br-sp<br />s5-br-sp | S5-nano<br />s5-nano |
 
 ### Previous-generation models {#previous-generation-specs}
 
