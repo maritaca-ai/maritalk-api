@@ -31,6 +31,8 @@ The Batch API consists of a set of endpoints that allow you to:
 1. Create a new batch (`POST /batches`): Start batch processing by sending a set of requests at once.
 2. Check the batch status (`GET /batches/{id}/status`): Returns the processing progress, indicating whether it is still running or has finished.
 3. Retrieve results (`GET /batches/{id}/results`): Provides the answers to each request in the batch as soon as the processing is completed.
+For Batch, choose `S5`. `S5.1` only supports standard real-time requests.
+
 # How to use
 You can work with the Batch API in two ways: through the visual interface or programmatically (code).
 

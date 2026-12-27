@@ -5,7 +5,7 @@ title: Prompt Caching
 
 # Prompt Caching
 
-Prompt caching automatically reduces the cost of input tokens that are reused across requests. Cached tokens are charged at a **75% discount** — paying only **1/4 of the standard input price**. On S5 models (`S5`, `S5-br-sp`, `S5-nano`) the discount is **90%** (1/10 of the input price).
+Prompt caching automatically reduces the cost of input tokens that are reused across requests. Cached tokens are charged at a **75% discount** — paying only **1/4 of the standard input price**. On S5 models (`S5.1`, `S5`, `S5-br-sp`, `S5-nano`) the discount is **90%** (1/10 of the input price).
 
 ## How it works
 
@@ -51,18 +51,20 @@ Cached tokens pay 25% of the standard input price. See the full pricing table on
 
 ## How discounts interact
 
-The cache discount (75%) applies only to cached input tokens. Other discounts (Batch API, Flex, off-peak) apply only to non-cached input tokens and output tokens. Discounts do not multiply with each other.
+The cache discount (90% for the S5 family and 75% for other models) applies only to cached input tokens. Other discounts (Batch API, Flex, off-peak) apply only to non-cached input tokens and output tokens. Discounts do not multiply with each other.
 
 Batch API, Flex, and off-peak are mutually exclusive — only one of them is applied per request.
 
+S5.1 supports standard and off-peak rates. Batch and Flex are available on S5.
+
 | Scenario | Non-cached input and output | Cached tokens |
 |---|---|---|
-| Batch + cache | 50% discount | 75% discount |
-| Flex + cache | 50% discount | 75% discount |
-| Off-peak + cache | 30% discount | 75% discount |
+| Batch + cache | 50% discount | 90% for the S5 family and 75% for other models |
+| Flex + cache | 50% discount | 90% for the S5 family and 75% for other models |
+| Off-peak + cache | 30% discount | 90% for the S5 family and 75% for other models |
 | Off-peak + Flex | Flex only (50%) | — |
 | Off-peak + Batch | Batch only (50%) | — |
-| Cache only | no discount | 75% discount |
+| Cache only | no discount | 90% for the S5 family and 75% for other models |
 
 <style>
   {`

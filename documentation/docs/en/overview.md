@@ -16,7 +16,9 @@ Maritaca AI’s Sabiá models specialize in Portuguese and Brazilian contexts. U
 
 ## Meet the models
 
-**S5** is our most intelligent model. Use it to analyze documents, work with data, write and edit text, and build assistants that perform tasks with tools. In the API, `S5-br-sp` offers the same model with inference entirely in Brazil.
+Use **S5.1** to analyze documents, write code, and work with data. It supports up to 131,072 output tokens and has the same prices and per-minute limits as **S5** for real-time requests.
+
+For Batch or Flex, use `S5`. To run S5 with inference in Brazil, use `S5-br-sp`.
 
 **S5 Nano** is the compact, [open-weights](https://huggingface.co/maritaca-ai/S5-nano) version for simple, high-volume tasks. In the API, use `S5-nano`.
 
@@ -24,7 +26,7 @@ Billing accounts for input and output tokens. See [models and capabilities](mode
 
 ## Get started
 
-- [Getting started with S5](s5-quick-start): complete Python and cURL examples.
+- [Getting started with S5.1](s5-quick-start): complete Python and cURL examples.
 - [Quick start](api/quick-start): get your key and make your first call.
 - [OpenAI compatibility](api/openai-compatibility): adapt your existing integration.
 

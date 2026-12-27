@@ -11,13 +11,15 @@ A Maritaca AI oferece uma gama de modelos na família Sabiá, projetados para at
 
 ### <span className="inline-title"><span className="geo-icon geo-icon-sabiazinho4 geo-icon-small" aria-hidden="true"></span><span>S5.1</span></span>
 
-Versão do S5 para tarefas que exigem respostas longas ou várias chamadas de ferramentas.
+Use o S5.1 para analisar documentos, programar e combinar várias chamadas de ferramentas na mesma tarefa.
 
-Use `S5.1`, `s5.1` ou `sabia-5.1` na API. O modelo aceita até **131.072 tokens de saída** em uma janela de **1.000.000 de tokens**. O raciocínio e a resposta final compartilham o limite de saída. O S5.1 está disponível para chamadas em tempo real.
+Use `S5.1`, `s5.1` ou `sabia-5.1` na API. O modelo aceita até **131.072 tokens de saída** em uma janela de **1.000.000 de tokens**. O raciocínio e a resposta final compartilham o limite de saída.
+
+O S5.1 tem os mesmos [preços](precos) e [limites por minuto](rate-limits) do S5 nas chamadas em tempo real. Cada modelo tem sua própria cota. Para Batch ou Flex, use o `S5`.
 
 ### <span className="inline-title"><span className="geo-icon geo-icon-sabiazinho4 geo-icon-small" aria-hidden="true"></span><span>S5</span></span>
 
-Nosso modelo mais inteligente, indicado para analisar documentos, trabalhar com dados e resolver problemas complexos. Use-o para criar assistentes que consultam informações e executam tarefas com ferramentas.
+Modelo para analisar documentos, trabalhar com dados e resolver problemas complexos. Use-o para criar assistentes que consultam informações e executam tarefas com ferramentas.
 
 **Exemplos de uso:** Análise e síntese de documentos, extração de informações, automação de tarefas com ferramentas e geração de conteúdo estruturado.
 

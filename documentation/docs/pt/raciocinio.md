@@ -5,7 +5,7 @@ title: Raciocínio
 
 # Raciocínio
 
-Os modelos S5 (`S5`, `S5-br-sp` e `S5-nano`) pensam antes de responder. Eles geram uma cadeia interna de raciocínio, analisam o pedido, planejam e só então escrevem a resposta ou chamam uma ferramenta. Isso os torna bons em problemas com várias etapas, em fluxos agênticos e em chamadas de função encadeadas.
+Os modelos S5 (`S5.1`, `S5`, `S5-br-sp` e `S5-nano`) pensam antes de responder. Eles geram uma cadeia interna de raciocínio, analisam o pedido, planejam e só então escrevem a resposta ou chamam uma ferramenta. Isso os torna bons em problemas com várias etapas, em fluxos agênticos e em chamadas de função encadeadas.
 
 Na Responses API, o raciocínio aparece no `output` como um item do tipo `reasoning`. O texto do raciocínio é **confidencial**: ele vem sempre **cifrado**, no campo `encrypted_content`, e só a Maritaca consegue lê-lo. Para o modelo continuar de onde parou, devolva esse item na próxima chamada, como no fluxo dos modelos de raciocínio da OpenAI.
 
@@ -53,7 +53,7 @@ O mesmo controle existe na Chat Completions API, pelo parâmetro `reasoning_effo
 
 ## Temperatura
 
-`S5`, `S5-br-sp` e `S5-nano` aceitam a mesma faixa de `temperature` do Sabiá 4, de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado.
+`S5.1`, `S5`, `S5-br-sp` e `S5-nano` aceitam a mesma faixa de `temperature` do Sabiá 4, de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado.
 
 ## Como o raciocínio funciona
 

@@ -9,17 +9,19 @@ Todos os preços são por milhão de tokens processados. A cobrança considera t
 
 ## Modelos
 
-| | **S5** | **S5 Nano** |
-|---|---|---|
-| **Input** | R$ 0,50 | R$ 0,10 |
-| **Output** | R$ 2,50 | R$ 0,60 |
-| **Input em cache ¹** | R$ 0,05 | R$ 0,01 |
-| **Input noturno ²** | R$ 0,35 | R$ 0,07 |
-| **Output noturno ²** | R$ 1,75 | R$ 0,42 |
-| **Input Flex ³** | R$ 0,25 | R$ 0,05 |
-| **Output Flex ³** | R$ 1,25 | R$ 0,30 |
-| **Input Batch API** | R$ 0,25 | R$ 0,05 |
-| **Output Batch API** | R$ 1,25 | R$ 0,30 |
+| | **S5.1** | **S5** | **S5 Nano** |
+|---|---|---|---|
+| **Input** | R$ 0,50 | R$ 0,50 | R$ 0,10 |
+| **Output** | R$ 2,50 | R$ 2,50 | R$ 0,60 |
+| **Input em cache ¹** | R$ 0,05 | R$ 0,05 | R$ 0,01 |
+| **Input noturno ²** | R$ 0,35 | R$ 0,35 | R$ 0,07 |
+| **Output noturno ²** | R$ 1,75 | R$ 1,75 | R$ 0,42 |
+| **Input Flex ³** | — | R$ 0,25 | R$ 0,05 |
+| **Output Flex ³** | — | R$ 1,25 | R$ 0,30 |
+| **Input Batch API** | — | R$ 0,25 | R$ 0,05 |
+| **Output Batch API** | — | R$ 1,25 | R$ 0,30 |
+
+O S5.1 aceita chamadas em tempo real, com as mesmas tarifas padrão, de cache e noturnas do S5. O traço indica que a modalidade não está disponível.
 
 ### Modelos da geração anterior {#previous-generation-pricing}
 
@@ -42,7 +44,7 @@ Todos os preços são por milhão de tokens processados. A cobrança considera t
 <small>³ Requisições Flex oferecem 50% de desconto, sujeitas a disponibilidade de capacidade. Saiba mais em [Flex Tier](flex-tier).</small>
 
 :::info Como os descontos interagem
-O desconto de cache (75%) se aplica apenas aos tokens de input em cache. Os descontos de Batch API, Flex e horário noturno se aplicam apenas aos tokens de input não cacheados e de output — eles não se multiplicam com o desconto de cache. Além disso, Batch API, Flex e horário noturno são mutuamente exclusivos. Veja mais detalhes em [Cache de Prompt](cache-de-prompt#como-os-descontos-interagem).
+O desconto de cache (90% na família S5 e 75% nos demais modelos) se aplica apenas aos tokens de input em cache. Os descontos de Batch API, Flex e horário noturno se aplicam apenas aos tokens de input não cacheados e de output — eles não se multiplicam com o desconto de cache. Além disso, Batch API, Flex e horário noturno são mutuamente exclusivos. Veja mais detalhes em [Cache de Prompt](cache-de-prompt#como-os-descontos-interagem).
 :::
 
 ## Modelos BR-SP

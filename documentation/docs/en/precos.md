@@ -9,17 +9,19 @@ All prices are per million tokens processed. Billing considers both input and ou
 
 ## Models
 
-| | **S5** | **S5 Nano** |
-|---|---|---|
-| **Input** | R$ 0.50 | R$ 0.10 |
-| **Output** | R$ 2.50 | R$ 0.60 |
-| **Cached input ¹** | R$ 0.05 | R$ 0.01 |
-| **Off-peak input ²** | R$ 0.35 | R$ 0.07 |
-| **Off-peak output ²** | R$ 1.75 | R$ 0.42 |
-| **Flex input ³** | R$ 0.25 | R$ 0.05 |
-| **Flex output ³** | R$ 1.25 | R$ 0.30 |
-| **Batch API input** | R$ 0.25 | R$ 0.05 |
-| **Batch API output** | R$ 1.25 | R$ 0.30 |
+| | **S5.1** | **S5** | **S5 Nano** |
+|---|---|---|---|
+| **Input** | R$ 0.50 | R$ 0.50 | R$ 0.10 |
+| **Output** | R$ 2.50 | R$ 2.50 | R$ 0.60 |
+| **Cached input ¹** | R$ 0.05 | R$ 0.05 | R$ 0.01 |
+| **Off-peak input ²** | R$ 0.35 | R$ 0.35 | R$ 0.07 |
+| **Off-peak output ²** | R$ 1.75 | R$ 1.75 | R$ 0.42 |
+| **Flex input ³** | — | R$ 0.25 | R$ 0.05 |
+| **Flex output ³** | — | R$ 1.25 | R$ 0.30 |
+| **Batch API input** | — | R$ 0.25 | R$ 0.05 |
+| **Batch API output** | — | R$ 1.25 | R$ 0.30 |
+
+S5.1 supports real-time requests at the same standard, cached input and off-peak rates as S5. A dash indicates that a service tier is unavailable.
 
 ### Previous-generation models {#previous-generation-pricing}
 
@@ -42,7 +44,7 @@ All prices are per million tokens processed. Billing considers both input and ou
 <small>³ Flex requests offer a 50% discount, subject to capacity availability. Learn more at [Flex Tier](flex-tier).</small>
 
 :::info How discounts interact
-The cache discount (75%) applies only to cached input tokens. Batch API, Flex, and off-peak discounts apply only to non-cached input tokens and output tokens — they do not multiply with the cache discount. Additionally, Batch API, Flex, and off-peak are mutually exclusive. See more details at [Prompt Caching](prompt-caching#how-discounts-interact).
+The cache discount (90% for the S5 family and 75% for other models) applies only to cached input tokens. Batch API, Flex, and off-peak discounts apply only to non-cached input tokens and output tokens — they do not multiply with the cache discount. Additionally, Batch API, Flex, and off-peak are mutually exclusive. See more details at [Prompt Caching](prompt-caching#how-discounts-interact).
 :::
 
 ## BR-SP models

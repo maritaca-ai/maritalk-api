@@ -1,24 +1,25 @@
 ---
 id: s5-quick-start
-title: Getting started with S5
+title: Getting started with S5.1
 ---
 
 <style>{`.markdown table td:first-child code { white-space: nowrap; }`}</style>
 
-# Getting started with S5
+# Getting started with S5.1
 
-S5 is our most intelligent model. Use it to analyze documents, work with data, and solve complex tasks. This page shows how to make your first call in a few minutes.
+Make your first request to S5.1 with Python or cURL.
 
 ## Pick the model name
 
-S5 is available in the API under two names. The model is the same; what changes is where it runs and how it is billed.
+S5.1 and S5 have the same real-time prices and per-minute limits. Their quotas are independent.
 
 | API name | Use it for | Price |
 |---|---|---|
-| `S5` | Ongoing and production use, with every feature. | R$ 0.50 (input) and R$ 2.50 (output) per 1M tokens |
+| `S5.1` | Real-time requests with up to 131,072 output tokens. | R$ 0.50 (input) and R$ 2.50 (output) per 1M tokens |
+| `S5` | Up to 65,536 output tokens. Also supports Batch and Flex. | R$ 0.50 (input) and R$ 2.50 (output) per 1M tokens at standard rates |
 | `S5-br-sp` | The same S5, with inference 100% in Brazil. | 30% above `S5` |
 
-Lowercase names are also accepted (`s5`, `s5-br-sp`). Details in [Models](models), [Pricing](precos) and [Rate Limits](rate-limits).
+Lowercase names are also accepted (`s5.1`, `s5`, `s5-br-sp`). Details in [Models](models), [Pricing](precos) and [Rate Limits](rate-limits).
 
 ## 1. Create an API key
 
@@ -48,7 +49,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="S5",
+    model="S5.1",
     messages=[
         {"role": "user", "content": "Explique em três frases como funciona o Pix."},
     ],
@@ -63,7 +64,7 @@ curl https://chat.maritaca.ai/api/chat/completions \
   -H "Authorization: Bearer $MARITACA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "S5",
+    "model": "S5.1",
     "messages": [
       {"role": "user", "content": "Explique em três frases como funciona o Pix."}
     ]
@@ -72,11 +73,11 @@ curl https://chat.maritaca.ai/api/chat/completions \
 
 ## 3. Tune the reasoning
 
-S5 thinks before answering. The `reasoning_effort` parameter controls how much: `none` (turns reasoning off, faster answers), `low` (or `minimal`), `medium` or `xhigh` (the default, also accepted as `high`). Only the final answer is returned; the reasoning stays internal.
+S5.1 thinks before answering. The `reasoning_effort` parameter controls how much: `none` (turns reasoning off, faster answers), `low` (or `minimal`), `medium` or `xhigh` (the default, also accepted as `high`). Only the final answer is returned; the reasoning stays internal.
 
 ```python
 response = client.chat.completions.create(
-    model="S5",
+    model="S5.1",
     reasoning_effort="low",  # none, low, medium or xhigh
     messages=[{"role": "user", "content": "Qual é o maior divisor comum de 84 e 120?"}],
 )
@@ -89,7 +90,7 @@ Use `none` or `low` for conversation and simple extraction, and keep the default
 
 ```python
 stream = client.chat.completions.create(
-    model="S5",
+    model="S5.1",
     messages=[{"role": "user", "content": "Escreva um haicai sobre o sabiá."}],
     stream=True,
 )
@@ -100,7 +101,7 @@ for chunk in stream:
 
 ## Next steps
 
-- With `S5`, turn on [web search](tools) for answers with up-to-date information and sources.
+- With `S5.1`, turn on [web search](tools) for answers with up-to-date information and sources.
 - Connect the model to your code with [function calling](function-call) and [structured outputs](structured-outputs).
 - Cut the cost of repeated prompts with [prompt caching](prompt-caching): on S5 models, reused tokens cost 1/10 of the price.
 - For simple, high-volume tasks, switch to `S5-nano`, the compact version of S5 (R$ 0.10 / R$ 0.60 per 1M tokens). The code stays the same.

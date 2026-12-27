@@ -5,7 +5,7 @@ title: Cache de Prompt
 
 # Cache de Prompt
 
-O cache de prompt reduz automaticamente o custo de tokens de input que são reutilizados entre requisições. Tokens cacheados são cobrados com **75% de desconto** — ou seja, pagam apenas **1/4 do preço** de input. Nos modelos S5 (`S5`, `S5-br-sp`, `S5-nano`) o desconto é de **90%** (1/10 do preço de input).
+O cache de prompt reduz automaticamente o custo de tokens de input que são reutilizados entre requisições. Tokens cacheados são cobrados com **75% de desconto** — ou seja, pagam apenas **1/4 do preço** de input. Nos modelos S5 (`S5.1`, `S5`, `S5-br-sp`, `S5-nano`) o desconto é de **90%** (1/10 do preço de input).
 
 ## Como funciona
 
@@ -51,18 +51,20 @@ Tokens cacheados pagam 25% do preço de input padrão. Consulte a tabela complet
 
 ## Como os descontos interagem
 
-O desconto de cache (75%) se aplica apenas aos tokens de input em cache. Os demais descontos (Batch API, Flex, horário noturno) se aplicam apenas aos tokens de input não cacheados e aos tokens de output. Os descontos não se multiplicam entre si.
+O desconto de cache (90% na família S5 e 75% nos demais modelos) se aplica apenas aos tokens de input em cache. Os demais descontos (Batch API, Flex, horário noturno) se aplicam apenas aos tokens de input não cacheados e aos tokens de output. Os descontos não se multiplicam entre si.
 
 Batch API, Flex e horário noturno são mutuamente exclusivos — apenas um deles é aplicado por requisição.
 
+O S5.1 aceita as tarifas padrão e noturna. Batch e Flex estão disponíveis no S5.
+
 | Cenário | Input não cacheado e output | Tokens em cache |
 |---|---|---|
-| Batch + cache | 50% de desconto | 75% de desconto |
-| Flex + cache | 50% de desconto | 75% de desconto |
-| Horário noturno + cache | 30% de desconto | 75% de desconto |
+| Batch + cache | 50% de desconto | 90% na família S5 e 75% nos demais |
+| Flex + cache | 50% de desconto | 90% na família S5 e 75% nos demais |
+| Horário noturno + cache | 30% de desconto | 90% na família S5 e 75% nos demais |
 | Horário noturno + Flex | só Flex (50%) | — |
 | Horário noturno + Batch | só Batch (50%) | — |
-| Somente cache | sem desconto | 75% de desconto |
+| Somente cache | sem desconto | 90% na família S5 e 75% nos demais |
 
 <style>
   {`

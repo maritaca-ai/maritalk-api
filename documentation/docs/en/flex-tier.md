@@ -7,6 +7,8 @@ title: Flex Tier
 
 The Flex Tier offers a **50% discount** on synchronous (real-time) requests, subject to capacity availability. When capacity is not immediately available, the request is queued and waits for **up to 5 minutes** before the API returns HTTP status code `429`. If the queue is already full when the request arrives, the API returns `429` immediately.
 
+For Flex, choose `S5`. `S5.1` only supports standard real-time requests.
+
 ## How to use
 
 To enable the Flex Tier, include the `service_tier: "flex"` parameter in your request:

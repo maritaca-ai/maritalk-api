@@ -26,3 +26,44 @@ test('English and Portuguese model and chat pages document the S5.1 output budge
     }
   }
 });
+
+function tableRows(table) {
+  return [...table.matchAll(/<tr\b[^>]*>(.*?)<\/tr>/gs)].map(row =>
+    [...row[1].matchAll(/<t[dh]\b[^>]*>(.*?)<\/t[dh]>/gs)].map(cell =>
+      cell[1].replace(/<[^>]+>/g, '').trim()));
+}
+
+for (const lang of ['pt', 'en']) {
+  const read = slug => readFileSync(output(lang + '/' + slug + '.html'), 'utf8');
+  const pt = lang === 'pt';
+  test(lang + ' shows S5.1 pricing and only supported service tiers', () => {
+    const [head, ...rows] = tableRows(read('precos').match(/<table>.*?<\/table>/s)[0]);
+    assert.deepEqual(head.slice(1, 3), ['S5.1', 'S5']);
+    assert.equal(rows.length, 9);
+    assert.deepEqual(rows.slice(0, 5).map(r => r[1]), ['0.50', '2.50', '0.05', '0.35', '1.75']
+      .map(price => 'R$ ' + (pt ? price.replace('.', ',') : price)));
+    for (const [label, s51, s5] of rows) {
+      assert.equal(s51, /Flex|Batch/.test(label) ? '—' : s5, label);
+    }
+  });
+
+  test(lang + ' matches S5.1 and S5 quotas in all six tiers', () => {
+    const tables = read('rate-limits').match(/<table class="tier-table">.*?<\/table>/gs);
+    assert.equal(tables.length, 6);
+    const rpm = [180, 3000, 4500, 6000, 15000, 30000];
+    tables.forEach((table, i) => {
+      const [, s51, s5] = tableRows(table);
+      assert.equal(s51[0], 'S5.1');
+      assert.equal(s5[0], 'S5');
+      assert.deepEqual(s51.slice(1), s5.slice(1));
+      assert.equal(s51[1], rpm[i].toLocaleString(pt ? 'pt-BR' : 'en-US'));
+    });
+  });
+
+  test(lang + ' introduces S5.1 without relabeling S5 benchmarks', () => {
+    const overview = read(pt ? 'visao-geral' : 'overview');
+    assert.match(overview, /class="s5c-name"[^>]*aria-label="S5\.1"/);
+    assert.match(overview, /id="s5">S5</);
+    assert.match(read(pt ? 'primeiros-passos-s5' : 's5-quick-start'), /S5\.1/);
+  });
+}

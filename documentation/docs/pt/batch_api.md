@@ -32,6 +32,8 @@ A Batch API é composta por um conjunto de endpoints que permitem:
 2. Consultar status do lote (GET /batches/\{id\}/status): Retorna o andamento do processamento, informando se ainda está em execução ou se já foi finalizado.
 3. Recuperar resultados (GET /batches/\{id\}/results): Fornece as respostas de cada solicitação do lote assim que o processamento é concluído.
 
+Para usar Batch, escolha `S5`. O `S5.1` aceita somente chamadas em tempo real na modalidade padrão.
+
 # Como usar
 Você pode trabalhar com a Batch API de duas maneiras: pela interface visual ou programaticamente, via código.
 

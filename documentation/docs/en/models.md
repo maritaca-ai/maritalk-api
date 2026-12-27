@@ -11,13 +11,15 @@ Maritaca AI offers a range of models in the Sabiá family, designed to meet vari
 
 ### <span className="inline-title"><span className="geo-icon geo-icon-sabiazinho4 geo-icon-small" aria-hidden="true"></span><span>S5.1</span></span>
 
-A version of S5 for tasks that require long responses or multiple tool calls.
+Use S5.1 to analyze documents, write code, and combine multiple tool calls in one task.
 
-Use `S5.1`, `s5.1`, or `sabia-5.1` in the API. The model supports up to **131,072 output tokens** within a **1,000,000-token context window**. Reasoning and the final answer share the output budget. S5.1 is available for real-time requests.
+Use `S5.1`, `s5.1`, or `sabia-5.1` in the API. The model supports up to **131,072 output tokens** within a **1,000,000-token context window**. Reasoning and the final answer share the output budget.
+
+S5.1 has the same [prices](precos) and [per-minute limits](rate-limits) as S5 for real-time requests. Each model has its own quota. For Batch or Flex, use `S5`.
 
 ### <span className="inline-title"><span className="geo-icon geo-icon-sabiazinho4 geo-icon-small" aria-hidden="true"></span><span>S5</span></span>
 
-Our most intelligent model, recommended for analyzing documents, working with data, and solving complex problems. Use it to build assistants that look up information and perform tasks with tools.
+A model for analyzing documents, working with data, and solving complex problems. Use it to build assistants that look up information and perform tasks with tools.
 
 **Example use cases:** Document analysis and summarization, information extraction, task automation with tools, and structured content generation.
 

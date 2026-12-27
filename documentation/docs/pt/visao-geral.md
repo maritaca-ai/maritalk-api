@@ -16,7 +16,9 @@ Os modelos Sabiá, da Maritaca AI, são especializados em português e no contex
 
 ## Conheça os modelos
 
-O **S5** é nosso modelo mais inteligente. Use-o para analisar documentos, trabalhar com dados, escrever e revisar textos e criar assistentes que executam tarefas com ferramentas. Na API, `S5-br-sp` oferece o mesmo modelo com inferência 100% no Brasil.
+Use o **S5.1** para analisar documentos, escrever código e trabalhar com dados. Ele aceita até 131.072 tokens de saída e tem os mesmos preços e limites por minuto do **S5** nas chamadas em tempo real.
+
+Para Batch ou Flex, use o `S5`. Para executar o S5 com inferência no Brasil, use `S5-br-sp`.
 
 O **S5 Nano** é a versão compacta, com [pesos abertos](https://huggingface.co/maritaca-ai/S5-nano), para tarefas simples em alto volume. Na API, use `S5-nano`.
 
@@ -24,7 +26,7 @@ A cobrança considera os tokens de entrada e de saída. Veja os [modelos e suas 
 
 ## Comece agora
 
-- [Primeiros passos com o S5](primeiros-passos-s5): exemplos completos em Python e cURL.
+- [Primeiros passos com o S5.1](primeiros-passos-s5): exemplos completos em Python e cURL.
 - [Começo rápido](api/comeco-rapido): obtenha sua chave e faça a primeira chamada.
 - [Compatibilidade com OpenAI](api/openai-compatibilidade): adapte sua integração existente.
 

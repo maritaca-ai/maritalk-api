@@ -209,7 +209,7 @@ client = openai.OpenAI(
 )
 
 response = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   input="What is 25 + 27?",
 )
 answer = response.output[0].content[0].text
