@@ -3,9 +3,11 @@ id: embeddings-rag
 title: Embeddings and RAG with S5.1
 ---
 
-With **retrieval-augmented generation** (RAG), S5.1 can answer questions using your documents. Your application sends the model a question alongside the most relevant passages it found. S5.1 uses that information to answer and cite its sources.
+In this section, you'll learn how to use S5.1 with **retrieval-augmented generation** (RAG) to answer questions about a collection of documents.
 
-In this example, the E5 model converts each passage in the PDF into a numerical vector called an **embedding**. The application stores these vectors in a FAISS index. When you ask a question, E5 generates a vector for it and FAISS finds the five nearest vectors in the index. The corresponding passages provide context for S5.1.
+Imagine a university that keeps ten years of admissions notices on file. Enrollment requirements can change from year to year. If an applicant asks which documents to submit, the answer needs to reflect the requirements in the notice for the year they applied.
+
+With RAG, the application searches the collection before asking the model to answer. In this example, we'll use **embeddings** to retrieve relevant passages from an admissions notice and send them to S5.1 along with the question. We'll ask the model to rely only on those passages, cite the page number, and say when it can't find the information.
 
 ## Set up your environment
 
@@ -44,7 +46,7 @@ chunks = splitter.split_documents(pages)
 
 ## 2. Run the embedding model locally
 
-[Multilingual E5 Large](https://huggingface.co/intfloat/multilingual-e5-large) uses the prefix `passage: ` for passages and `query: ` for questions, even in other languages. This option keeps retrieval on your computer.
+[Multilingual E5 Large](https://huggingface.co/intfloat/multilingual-e5-large), available on Hugging Face, converts each passage in the PDF and each question into a numerical vector called an *embedding*. The model uses the prefix `passage: ` for passages and `query: ` for questions, even in other languages. This option keeps retrieval on your computer.
 
 ```python
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -60,7 +62,9 @@ To get just the vector for a question, use `embeddings.embed_query("How does sea
 
 ## 3. Retrieve the five most relevant passages
 
-Build the FAISS index once and reuse `retriever` for subsequent questions. The question is in Portuguese to match the source document. The loader counts pages from zero, so we add 1 to display the PDF page number.
+Build a FAISS index from the passage vectors. For each question, FAISS finds the five vectors closest to the question vector, and the retriever returns the corresponding passages. Reuse `retriever` for subsequent questions.
+
+The question is in Portuguese to match the source document. The loader counts pages from zero, so we add 1 to display the PDF page number.
 
 ```python
 from langchain_community.vectorstores import FAISS

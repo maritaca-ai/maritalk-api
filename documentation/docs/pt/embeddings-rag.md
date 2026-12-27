@@ -3,9 +3,11 @@ id: embeddings-rag
 title: Embeddings e RAG com o S5.1
 ---
 
-Com **RAG** (*Retrieval-Augmented Generation*), o S5.1 responde a perguntas com base nos seus documentos. A aplicação envia ao modelo a pergunta e os trechos mais relevantes que encontrou. O S5.1 usa essas informações para responder e citar as fontes.
+Nesta seção, você vai aprender a usar o S5.1 com **RAG** (*Retrieval-Augmented Generation*) para responder a perguntas sobre uma base de documentos.
 
-Neste exemplo, o modelo E5 converte cada trecho do PDF em um vetor numérico chamado **embedding**. A aplicação armazena esses vetores em um índice do FAISS. A cada consulta, o E5 gera o vetor da pergunta e o FAISS localiza os cinco vetores mais próximos. Os trechos correspondentes servem de contexto para o S5.1.
+Imagine que uma universidade mantenha em sua base os editais dos últimos dez anos. As regras de matrícula podem mudar de um ano para outro. Se um candidato perguntar quais documentos precisa apresentar, a resposta deve ser fiel ao edital da edição em que ele se inscreveu.
+
+Com RAG, a aplicação consulta a base antes de pedir uma resposta ao modelo. Neste exemplo, vamos usar a busca por **embeddings** para recuperar os trechos relevantes do edital e enviá-los ao S5.1 junto com a pergunta. Vamos pedir ao modelo que use apenas esses trechos, cite a página de origem e avise se não encontrar a informação.
 
 ## Prepare o ambiente
 
@@ -44,7 +46,7 @@ chunks = splitter.split_documents(pages)
 
 ## 2. Gere os embeddings localmente
 
-O [Multilingual E5 Large](https://huggingface.co/intfloat/multilingual-e5-large) usa o prefixo `passage: ` para trechos e `query: ` para perguntas, inclusive em português. Com esta opção, a busca acontece no seu computador.
+O [Multilingual E5 Large](https://huggingface.co/intfloat/multilingual-e5-large), disponível no Hugging Face, converte cada trecho do PDF e cada pergunta em um vetor numérico chamado *embedding*. O modelo usa o prefixo `passage: ` para trechos e `query: ` para perguntas, inclusive em português. Com esta opção, a busca acontece no seu computador.
 
 ```python
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -60,7 +62,9 @@ Para obter apenas o vetor de uma pergunta, use `embeddings.embed_query("Como fun
 
 ## 3. Busque os cinco trechos mais relevantes
 
-O FAISS cria o índice uma única vez. Para fazer outra pergunta, reutilize `retriever`. A numeração das páginas começa em zero no carregador, por isso somamos 1 ao exibir a fonte.
+Crie um índice do FAISS com os vetores dos trechos do PDF. A cada consulta, o FAISS localiza os cinco vetores mais próximos do vetor da pergunta e o buscador devolve os trechos correspondentes. Para fazer outra pergunta, reutilize `retriever`.
+
+O carregador numera as páginas a partir de zero, por isso somamos 1 ao exibir a fonte.
 
 ```python
 from langchain_community.vectorstores import FAISS
