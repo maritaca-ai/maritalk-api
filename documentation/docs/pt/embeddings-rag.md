@@ -5,9 +5,9 @@ title: Embeddings e RAG com o S5.1
 
 Nesta seção, você vai aprender a usar o S5.1 com **RAG** (*Retrieval-Augmented Generation*) para responder a perguntas sobre uma base de documentos.
 
-Imagine que uma universidade mantenha em sua base os editais dos últimos dez anos. As regras de matrícula podem mudar de um ano para outro. Se um candidato perguntar quais documentos precisa apresentar, a resposta deve ser fiel ao edital da edição em que ele se inscreveu.
+O RAG é útil quando a resposta precisa ser fiel ao conteúdo dos documentos. Ao receber uma pergunta, a aplicação busca na base os trechos mais relevantes e os envia ao S5.1 junto com a pergunta. Assim, o modelo pode fundamentar a resposta nesses trechos e citar as fontes.
 
-Com RAG, a aplicação consulta a base antes de pedir uma resposta ao modelo. Neste exemplo, vamos usar a busca por **embeddings** para recuperar os trechos relevantes do edital e enviá-los ao S5.1 junto com a pergunta. Vamos pedir ao modelo que use apenas esses trechos, cite a página de origem e avise se não encontrar a informação.
+Para fazer essa busca, vamos usar **embeddings**. Um embedding é um vetor numérico que um modelo gera a partir de um texto. O buscador compara o vetor da pergunta com os vetores dos trechos da base e seleciona os mais próximos. Isso permite encontrar passagens relevantes mesmo quando a pergunta e o documento usam palavras diferentes.
 
 ## Prepare o ambiente
 
@@ -46,7 +46,7 @@ chunks = splitter.split_documents(pages)
 
 ## 2. Gere os embeddings localmente
 
-O [Multilingual E5 Large](https://huggingface.co/intfloat/multilingual-e5-large), disponível no Hugging Face, converte cada trecho do PDF e cada pergunta em um vetor numérico chamado *embedding*. O modelo usa o prefixo `passage: ` para trechos e `query: ` para perguntas, inclusive em português. Com esta opção, a busca acontece no seu computador.
+Vamos gerar os embeddings dos trechos do PDF e das perguntas com o [Multilingual E5 Large](https://huggingface.co/intfloat/multilingual-e5-large), disponível no Hugging Face. O modelo usa o prefixo `passage: ` para trechos e `query: ` para perguntas, inclusive em português. Com esta opção, a busca acontece no seu computador.
 
 ```python
 from langchain_huggingface import HuggingFaceEmbeddings

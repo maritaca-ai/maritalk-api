@@ -5,9 +5,9 @@ title: Embeddings and RAG with S5.1
 
 In this section, you'll learn how to use S5.1 with **retrieval-augmented generation** (RAG) to answer questions about a collection of documents.
 
-Imagine a university that keeps ten years of admissions notices on file. Enrollment requirements can change from year to year. If an applicant asks which documents to submit, the answer needs to reflect the requirements in the notice for the year they applied.
+RAG is useful when answers need to reflect what the documents say. When someone asks a question, the application retrieves the most relevant passages from the collection and sends them to S5.1 along with the question. The model can then base its answer on those passages and cite its sources.
 
-With RAG, the application searches the collection before asking the model to answer. In this example, we'll use **embeddings** to retrieve relevant passages from an admissions notice and send them to S5.1 along with the question. We'll ask the model to rely only on those passages, cite the page number, and say when it can't find the information.
+We'll use **embeddings** to retrieve these passages. An embedding is a numerical vector that a model generates from text. The search engine compares the question's vector with the passage vectors and selects the closest matches. This helps it find relevant passages even when the question and the document use different words.
 
 ## Set up your environment
 
@@ -46,7 +46,7 @@ chunks = splitter.split_documents(pages)
 
 ## 2. Run the embedding model locally
 
-[Multilingual E5 Large](https://huggingface.co/intfloat/multilingual-e5-large), available on Hugging Face, converts each passage in the PDF and each question into a numerical vector called an *embedding*. The model uses the prefix `passage: ` for passages and `query: ` for questions, even in other languages. This option keeps retrieval on your computer.
+We'll use [Multilingual E5 Large](https://huggingface.co/intfloat/multilingual-e5-large), available on Hugging Face, to generate embeddings for the PDF passages and questions. The model uses the prefix `passage: ` for passages and `query: ` for questions, even in other languages. This option keeps retrieval on your computer.
 
 ```python
 from langchain_huggingface import HuggingFaceEmbeddings
