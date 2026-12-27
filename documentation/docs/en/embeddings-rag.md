@@ -5,7 +5,7 @@ title: Embeddings and RAG with S5.1
 
 With **retrieval-augmented generation** (RAG), S5.1 can answer questions using your documents. Your application sends the model a question alongside the most relevant passages it found. S5.1 uses that information to answer and cite its sources.
 
-This guide uses **embeddings**, vectors that represent the meaning of text. FAISS compares the question’s vector with those of passages from a PDF. This lets you find relevant passages even when the document and the question use different words.
+In this example, the E5 model converts each passage in the PDF into a numerical vector called an **embedding**. The application stores these vectors in a FAISS index. When you ask a question, E5 generates a vector for it and FAISS finds the five nearest vectors in the index. The corresponding passages provide context for S5.1.
 
 ## Set up your environment
 
