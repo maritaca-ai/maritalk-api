@@ -33,7 +33,7 @@ export MARITACA_API_KEY='your_key'
 
 The API is OpenAI-compatible. Point the `base_url` to Maritaca.
 
-The optional `temperature` parameter accepts the same range as Sabiá 4, from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
+The optional `temperature` parameter accepts values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
 
 ```bash
 pip install openai
@@ -91,7 +91,7 @@ Use `none` or `low` for conversation and simple extraction, and keep the default
 ```python
 stream = client.chat.completions.create(
     model="S5.1",
-    messages=[{"role": "user", "content": "Escreva um haicai sobre o sabiá."}],
+    messages=[{"role": "user", "content": "Write a haiku about rain."}],
     stream=True,
 )
 for chunk in stream:

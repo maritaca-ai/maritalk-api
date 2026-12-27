@@ -5,18 +5,18 @@ title: Ferramentas integradas
 
 # Ferramentas integradas
 
-As ferramentas integradas permitem que os modelos Sabiá **busquem na web, executem código, consultem bases de dados oficiais brasileiras e gerem imagens no lado do servidor**, sem que você precise implementar ou hospedar nada. Diferentemente da [chamada de funções](chamada-funcao.md) — em que o modelo delega de volta para o *seu* código — as ferramentas integradas rodam dentro da infraestrutura da Maritaca como um fluxo agêntico: o modelo decide quais ferramentas chamar, as chama em múltiplos passos e retorna apenas a resposta final. O raciocínio e as chamadas de ferramenta intermediários ficam internos.
+As ferramentas integradas permitem que os modelos **busquem na web, executem código, consultem bases de dados oficiais brasileiras e gerem imagens no lado do servidor**, sem que você precise implementar ou hospedar nada. Diferentemente da [chamada de funções](chamada-funcao.md) — em que o modelo delega de volta para o *seu* código — as ferramentas integradas rodam dentro da infraestrutura da Maritaca como um fluxo agêntico: o modelo decide quais ferramentas chamar, as chama em múltiplos passos e retorna apenas a resposta final. O raciocínio e as chamadas de ferramenta intermediários ficam internos.
 
-O S5.1 oferece busca na web, execução de código, Data Ocean e geração de imagens. A tabela mostra quais modelos aceitam cada ferramenta.
+O S5.1 oferece busca na web, execução de código, Data Ocean e geração de imagens. A tabela compara os modelos da geração atual.
 
 ## Ferramentas disponíveis
 
 | Ferramenta | Flag | Modelos | O que faz |
 |---|---|---|---|
-| **Busca na web** | `web_search` | Todos os modelos Sabiá | Pesquisa na web e lê páginas para responder com informações atualizadas e fontes. |
-| **Execução de código** | `code_execution` | `S5.1`, `S5`, `S5-br-sp`, `S5-nano`, `sabia-4` e `sabia-4-thinking` | Executa Python/Bash em um sandbox para calcular, analisar dados e gerar arquivos (gráficos, documentos). |
-| **Data Ocean** | `data_ocean` | `S5.1`, `S5`, `S5-br-sp`, `S5-nano`, `sabia-4` e `sabia-4-thinking` | Consulta dezenas de bases de dados oficiais brasileiras — população, empresas, saúde, clima, segurança, economia, eleições e mais — para responder com números e fontes reais. |
-| **[Geração de imagens](geracao-de-imagens.md)** | `image_generation` | `S5.1`, `S5`, `S5-br-sp`, `S5-nano`, `sabia-4` e `sabia-4-thinking` | Cria imagens a partir de texto e edita ou combina imagens enviadas na requisição. |
+| **Busca na web** | `web_search` | Todos os modelos | Pesquisa na web e lê páginas para responder com informações atualizadas e fontes. |
+| **Execução de código** | `code_execution` | `S5.1`, `S5`, `S5-br-sp` e `S5-nano` | Executa Python/Bash em um sandbox para calcular, analisar dados e gerar arquivos (gráficos, documentos). |
+| **Data Ocean** | `data_ocean` | `S5.1`, `S5`, `S5-br-sp` e `S5-nano` | Consulta dezenas de bases de dados oficiais brasileiras — população, empresas, saúde, clima, segurança, economia, eleições e mais — para responder com números e fontes reais. |
+| **[Geração de imagens](geracao-de-imagens.md)** | `image_generation` | `S5.1`, `S5`, `S5-br-sp` e `S5-nano` | Cria imagens a partir de texto e edita ou combina imagens enviadas na requisição. |
 
 :::info O Data Ocean liga as outras ferramentas automaticamente
 Ao ativar `data_ocean`, a **busca na web** (`web_search`) e a **execução de código** (`code_execution`) também são ativadas automaticamente. As respostas do Data Ocean costumam cruzar dados oficiais com busca na web e cálculos. Como consequência, `data_ocean: true` pode gerar cobranças de **Data Ocean + busca na web + execução de código** na mesma requisição (veja [Preços](precos.md#ferramentas-integradas)).
@@ -35,7 +35,7 @@ curl https://chat.maritaca.ai/api/chat/completions \
   -H "Authorization: Bearer $MARITACA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4-thinking",
+    "model": "S5.1",
     "stream": false,
     "data_ocean": true,
     "messages": [
@@ -50,7 +50,7 @@ from openai import OpenAI
 client = OpenAI(api_key=MARITACA_API_KEY, base_url="https://chat.maritaca.ai/api")
 
 response = client.chat.completions.create(
-    model="sabia-4-thinking",
+    model="S5.1",
     stream=False,
     messages=[{"role": "user", "content": "Pesquise na web a cotação atual do dólar e cite a fonte."}],
     extra_body={"web_search": True},
@@ -67,7 +67,7 @@ curl https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer $MARITACA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4-thinking",
+    "model": "S5.1",
     "input": "Gere um gráfico de barras (3, 7, 2, 5) com matplotlib e mostre para mim.",
     "tools": [{"type": "code_interpreter"}]
   }'
@@ -84,7 +84,7 @@ from openai import OpenAI
 client = OpenAI(api_key=MARITACA_API_KEY, base_url="https://chat.maritaca.ai/api")
 
 response = client.responses.create(
-    model="sabia-4-thinking",
+    model="S5.1",
     input="Gere um gráfico de barras (3, 7, 2, 5) com matplotlib e mostre para mim.",
     tools=[{"type": "code_interpreter"}],  # ou extra_body={"code_execution": True}
 )
@@ -122,7 +122,7 @@ Na Responses API, use `filters` dentro da ferramenta `web_search`:
 
 ```python
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input="Quais foram as decisões recentes do STF sobre o tema?",
     tools=[{
         "type": "web_search",
@@ -135,7 +135,7 @@ Em Chat Completions, envie o filtro pela extensão `web_search_filters`:
 
 ```python
 response = client.chat.completions.create(
-    model="sabia-4",
+    model="S5.1",
     stream=False,
     messages=[{"role": "user", "content": "Pesquise notícias sobre o tema."}],
     extra_body={

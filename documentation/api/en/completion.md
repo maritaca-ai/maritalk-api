@@ -24,7 +24,7 @@ This endpoint calls the model to generate responses based on specified inputs. B
 
 ---
 ### model `string` <sup class="sup-obrigatorio">Required</sup>
-Default is `sabia-4`. The model that will generate the response.
+ID of the model that will generate the response, such as `S5.1` or `S5-nano`.
 
 ---
 ### messages `array` <sup class="sup-obrigatorio">Required</sup>
@@ -108,9 +108,9 @@ Options to control streaming behavior, used only if stream=True. Available optio
 
 ---
 ### temperature `float or null` <sup class="sup-opcional">Optional</sup>
-Like Sabiá 4, `S5.1`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled (`reasoning_effort="none"`).
+`S5.1`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled (`reasoning_effort="none"`).
 
-Other models, such as Sabiá 4, use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
+Some earlier models use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
 
 Chat Completions omits `temperature` from responses, streaming chunks, and Batch output. Flex requests follow the same response format.
 
@@ -166,7 +166,7 @@ client = openai.OpenAI(
 
 
 completion = client.chat.completions.create(
-  model="sabia-4",
+  model="S5.1",
   messages= [
     {
       "role": "system",
@@ -190,7 +190,7 @@ python import openai
 client = openai.OpenAI( api_key=maritaca_key, base_url="https://chat.maritaca.ai/api", )
 
 completion = client.chat.completions.create(
-  model="sabia-4", 
+  model="S5.1",
   messages= 
   [ 
     { "role": "system", "content": "You are a travel assistant specialized in providing information on tourist destinations, hotels, restaurants, and local activities." }, 
@@ -232,7 +232,7 @@ functions = [
 
 # Define the conversation and use of function_call
 completion = client.chat.completions.create(
-    model="sabia-4",
+    model="S5.1",
     messages=[
         {
           "role": "system",
@@ -268,7 +268,7 @@ headers = {
 
 # Request body
 data = {
-    "model": "sabia-4",
+    "model": "S5.1",
     "messages": [
         {
             "role": "system",

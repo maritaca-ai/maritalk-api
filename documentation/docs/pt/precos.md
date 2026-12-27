@@ -9,7 +9,7 @@ Todos os preços são por milhão de tokens processados. A cobrança considera t
 
 ## Modelos
 
-| | **S5.1** | **S5** | **S5 Nano** |
+| | **S5.1** | **S5** | **S5-nano** |
 |---|---|---|---|
 | **Input** | R$ 0,50 | R$ 0,50 | R$ 0,10 |
 | **Output** | R$ 2,50 | R$ 2,50 | R$ 0,60 |
@@ -25,7 +25,7 @@ O S5.1 aceita chamadas em tempo real, com as mesmas tarifas padrão, de cache e 
 
 ### Modelos da geração anterior {#previous-generation-pricing}
 
-| | **Sabiá 4 Thinking** | **Sabiá 4** | **Sabiazinho 4** |
+| | **Geração 4, raciocínio** | **Geração 4, geral** | **Geração 4, compacto** |
 |---|---|---|---|
 | **Input** | R$ 5,00 | R$ 5,00 | R$ 1,00 |
 | **Output** | R$ 40,00 | R$ 20,00 | R$ 4,00 |
@@ -37,7 +37,7 @@ O S5.1 aceita chamadas em tempo real, com as mesmas tarifas padrão, de cache e 
 | **Input Batch API** | R$ 2,50 | R$ 2,50 | R$ 0,50 |
 | **Output Batch API** | R$ 20,00 | R$ 10,00 | R$ 2,00 |
 
-<small>¹ Tokens de input reutilizados entre requisições são cobrados com 75% de desconto (1/4 do preço); nos modelos S5 (incluindo o S5 Nano), com 90% de desconto (1/10 do preço). Saiba mais em [Cache de Prompt](cache-de-prompt).</small>
+<small>¹ Tokens de input reutilizados entre requisições são cobrados com 75% de desconto (1/4 do preço); nos modelos S5 (incluindo o S5-nano), com 90% de desconto (1/10 do preço). Saiba mais em [Cache de Prompt](cache-de-prompt).</small>
 
 <small>² Noturno: 22:00–06:00 BRT.</small>
 
@@ -49,7 +49,7 @@ O desconto de cache (90% na família S5 e 75% nos demais modelos) se aplica apen
 
 ## Modelos BR-SP
 
-Os modelos BR-SP têm inferência e processamento realizados 100% em território nacional, com os mesmos preços do modelo correspondente acrescidos de 30%. Nomes na API: `S5-br-sp`, `sabia-4-thinking-br-sp`, `sabia-4-br-sp`, `sabiazinho-4-br-sp`.
+Os modelos BR-SP têm inferência e processamento realizados 100% em território nacional, com os mesmos preços do modelo correspondente acrescidos de 30%. Para o S5, use `S5-br-sp` na API.
 
 | | **S5 BR-SP** |
 |---|---|
@@ -65,7 +65,7 @@ Os modelos BR-SP têm inferência e processamento realizados 100% em território
 
 ### Modelos da geração anterior {#previous-generation-br-sp}
 
-| | **Sabiá 4 Thinking BR-SP** | **Sabiá 4 BR-SP** | **Sabiazinho 4 BR-SP** |
+| | **Geração 4, raciocínio BR-SP** | **Geração 4, geral BR-SP** | **Geração 4, compacto BR-SP** |
 |---|---|---|---|
 | **Input** | R$ 6,50 | R$ 6,50 | R$ 1,30 |
 | **Output** | R$ 52,00 | R$ 26,00 | R$ 5,20 |
@@ -96,21 +96,29 @@ Como o `data_ocean` liga automaticamente a busca na web e a execução de códig
 
 Na [geração de imagens](geracao-de-imagens.md), só as imagens entregues são cobradas: tentativas bloqueadas pela moderação ou que falham não geram cobrança.
 
-## Como saber quantos tokens serei cobrado?
+## Como conferir o consumo de tokens?
 
-Para saber de antemão o quanto suas requisições irão custar, use a função `count_tokens` para saber o número de tokens em um dado prompt.
+Em Chat Completions, consulte `usage` na resposta. Os tokens em cache já fazem parte da entrada. Aplique a tarifa de cache apenas a essa parcela e a tarifa de entrada aos demais tokens.
 
 ```python
-from maritalk import count_tokens
+import os
+from openai import OpenAI
 
-prompt = "Com quantos paus se faz uma canoa?"
-
-total_tokens = count_tokens(prompt, model="sabia-4")
-
-print(f'O prompt "{prompt}" contém {total_tokens} tokens.')
+client = OpenAI(
+    api_key=os.environ["MARITACA_API_KEY"],
+    base_url="https://chat.maritaca.ai/api",
+)
+response = client.chat.completions.create(
+    model="S5.1",
+    messages=[{"role": "user", "content": "Quanto é 25 + 27?"}],
+    reasoning_effort="none",
+)
+usage = response.usage
+cached = getattr(usage.prompt_tokens_details, "cached_tokens", 0) or 0
+print("Entrada sem cache", usage.prompt_tokens - cached)
+print("Entrada em cache", cached)
+print("Saída", usage.completion_tokens)
 ```
-
-É necessário instalar a biblioteca da Maritaca (`pip install maritalk`) para rodar o trecho de código acima.
 
 <style>
   {`

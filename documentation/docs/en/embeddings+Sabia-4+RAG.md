@@ -1,9 +1,9 @@
 ---
 id: embeddings+Sabia-4+RAG
-title: Embeddings+Sabia-4+RAG
+title: Embeddings and RAG
 ---
 
-# Embeddings + Sabiá-4 + RAG
+# Embeddings and RAG
 
 ## Embeddings
 
@@ -105,12 +105,12 @@ Example:
 
 Visit the DeepInfra pricing page for details: [(https://deepinfra.com/intfloat/multilingual-e5-large)](https://deepinfra.com/intfloat/multilingual-e5-large).
 
-## RAG with Sabiá-4
-RAG (Retrieval-Augmented Generation) is an approach that combines information retrieval from a database with text generation capabilities of a language model (LLM). Below is a detailed step-by-step guide to creating a RAG system using the Sabiá-4 model. In this example, we will use:
+## RAG with S5.1
+RAG (Retrieval-Augmented Generation) is an approach that combines information retrieval from a database with text generation capabilities of a language model (LLM). Below is a detailed step-by-step guide to creating a RAG system using the S5.1 model. In this example, we will use:
 * A data source (a PDF of an admissions notice from Unicamp).
 * A tool to extract and split the PDF text into chunks.
 * A retriever system based on the "intfloat/multilingual-e5-large" model from DeepInfra, which retrieves the most relevant sections for a given question.
-* The Sabiá-4 model to generate the final response.
+* The S5.1 model to generate the final response.
 * A prompt in conversational format, providing context and the user's question.
 
 
@@ -159,13 +159,13 @@ vectorstore = FAISS.from_documents(texts, embeddings)
 retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
 ```
 **Note:** Before running the code, you need to export the DeepInfra access key for authentication. Make sure you have properly configured the corresponding environment variable, following the official DeepInfra documentation.
-### Step 4: Configure sabia-4
-Here, we use OpenAI compatibility via ChatOpenAI to access the sabia-4 model. You need to provide the base_url and api_key.
+### Step 4: Configure S5.1
+Here, we use OpenAI compatibility via ChatOpenAI to access the S5.1 model. You need to provide the base_url and api_key.
 ```python
 from langchain.chat_models import ChatOpenAI
 
 llm = ChatOpenAI(
-    model="sabia-4",
+    model="S5.1",
     temperature=0,
     api_key=api_key, # Insert your API key here
     base_url="https://chat.maritaca.ai/api",

@@ -23,7 +23,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     reasoning={"effort": "medium"},
     input="A train leaves Campinas at 8:00 at 80 km/h. Another leaves São Paulo, 90 km away, "
           "at 8:30 at 100 km/h, heading the opposite way. When do they meet?",
@@ -33,7 +33,7 @@ print(response.output_text)
 ```
 
 :::tip Read the answer with `output_text`
-On S5 models the first item in `output` is the `reasoning` item, and the message comes after it. Use `response.output_text` (which joins the text of all messages) instead of `response.output[0].content[0].text`.
+When reasoning is enabled, the `reasoning` item comes before the message in `output`. Use `response.output_text` to read the answer.
 :::
 
 ## Reasoning effort
@@ -49,15 +49,15 @@ The `reasoning.effort` parameter controls how much the model thinks before answe
 
 Without `reasoning.effort`, the default is `xhigh`. Use `none` or `low` for chat and simple extraction, and keep the default for multi-step problems.
 
-The same control exists in the Chat Completions API through the `reasoning_effort` parameter (see [S5 quick start](s5-quick-start)).
+The same control exists in the Chat Completions API through the `reasoning_effort` parameter (see [S5.1 quick start](s5-quick-start)).
 
 ## Temperature
 
-Like Sabiá 4, `S5.1`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
+`S5.1`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
 
 ## How reasoning works
 
-On every call, S5 generates **reasoning tokens** before the answer. They:
+With reasoning enabled, S5.1 generates **reasoning tokens** before the answer. They:
 
 - are billed as output tokens and show up in `usage.output_tokens_details.reasoning_tokens`;
 - take up room in the context window and count toward `max_output_tokens`;
@@ -119,7 +119,7 @@ tools = [{
 }]
 
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     input="I'm going to Campinas today. Do I need an umbrella?",
     tools=tools,
 )
@@ -128,7 +128,7 @@ call = next(item for item in response.output if item.type == "function_call")
 result = {"temperature": 24, "rain": "heavy"}  # your real function here
 
 final = client.responses.create(
-    model="S5",
+    model="S5.1",
     previous_response_id=response.id,
     input=[{
         "type": "function_call_output",
@@ -150,7 +150,7 @@ If you don't want anything stored (for example, because of a data retention poli
 context = [{"role": "user", "content": "I'm going to Campinas today. Do I need an umbrella?"}]
 
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     input=context,
     tools=tools,
     store=False,
@@ -166,7 +166,7 @@ context.append({
     "output": json.dumps({"temperature": 24, "rain": "heavy"}),
 })
 
-final = client.responses.create(model="S5", input=context, tools=tools, store=False)
+final = client.responses.create(model="S5.1", input=context, tools=tools, store=False)
 print(final.output_text)
 ```
 
@@ -185,7 +185,7 @@ By default (`reasoning.context: "all_turns"`), the model sees the reasoning of e
 
 ```python
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     previous_response_id=previous.id,
     input="And tomorrow?",
     reasoning={"context": "current_turn"},
@@ -204,7 +204,7 @@ The reasoning itself is not exposed, but you can ask for a readable **summary** 
 
 ```python
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     input="What is 17 × 23? Explain.",
     reasoning={"effort": "low", "summary": "auto"},
 )
@@ -223,7 +223,7 @@ When streaming, the `reasoning` item is the first output item (`output_index` 0)
 
 ```python
 stream = client.responses.create(
-    model="S5",
+    model="S5.1",
     input="Explain in two sentences how Pix works.",
     reasoning={"effort": "low"},
     stream=True,

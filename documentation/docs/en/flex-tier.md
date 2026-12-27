@@ -7,7 +7,7 @@ title: Flex Tier
 
 The Flex Tier offers a **50% discount** on synchronous (real-time) requests, subject to capacity availability. When capacity is not immediately available, the request is queued and waits for **up to 5 minutes** before the API returns HTTP status code `429`. If the queue is already full when the request arrives, the API returns `429` immediately.
 
-For Flex, choose `S5`. `S5.1` only supports standard real-time requests.
+For Flex, choose `S5-nano` or `S5`. `S5.1` only supports standard real-time requests.
 
 ## How to use
 
@@ -22,7 +22,7 @@ client = openai.OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="sabiazinho-4",
+    model="S5-nano",
     messages=[
         {"role": "user", "content": "What is the capital of Brazil?"},
     ],
@@ -64,7 +64,7 @@ client = openai.OpenAI(
     base_url="https://chat.maritaca.ai/api",
 )
 
-def chat_flex_with_retry(messages, model="sabiazinho-4", max_retries=5):
+def chat_flex_with_retry(messages, model="S5-nano", max_retries=5):
     for attempt in range(max_retries):
         try:
             response = client.chat.completions.create(

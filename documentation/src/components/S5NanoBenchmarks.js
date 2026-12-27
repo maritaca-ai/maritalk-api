@@ -19,10 +19,10 @@ export default function S5NanoBenchmarks({lang = 'pt'}) {
   const format = value => value == null ? '—' : new Intl.NumberFormat(en ? 'en-US' : 'pt-BR', {
     minimumFractionDigits: 1, maximumFractionDigits: 1,
   }).format(value);
-  return <section className="s5-nano-benchmarks" aria-label={en ? 'S5 Nano benchmark results' : 'Resultados do S5 Nano'}>
-    <div className="s5-nano-scroll" role="region" tabIndex={0} aria-label={en ? 'S5 Nano scores' : 'Scores do S5 Nano'}>
+  return <section className="s5-nano-benchmarks" aria-label={en ? 'S5-nano benchmark results' : 'Resultados do S5-nano'}>
+    <div className="s5-nano-scroll" role="region" tabIndex={0} aria-label={en ? 'S5-nano scores' : 'Scores do S5-nano'}>
       <table>
-        <caption>S5 Nano · Thinking / Instruct · Score (0–100)</caption>
+        <caption>S5-nano · Thinking / Instruct · Score (0–100)</caption>
         <thead><tr><th scope="col">Benchmark</th><th scope="col">Thinking</th><th scope="col">Instruct</th></tr></thead>
         <tbody>
           {Object.entries(groups[en ? 'en' : 'pt']).map(([key, title]) => <tr key={key} className="s5-nano-average">

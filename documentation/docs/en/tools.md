@@ -5,18 +5,18 @@ title: Built-in Tools
 
 # Built-in Tools
 
-Built-in tools let Sabiá models **search the web, run code, query official Brazilian databases, and generate images on the server side**, without you having to implement or host anything. Unlike [function calls](function-call.md) — which the model delegates back to *your* code — built-in tools run inside Maritaca's infrastructure as an agentic flow: the model decides which tools to call, calls them across multiple steps, and returns only the final answer. The intermediate reasoning and tool calls stay internal.
+Built-in tools let models **search the web, run code, query official Brazilian databases, and generate images on the server side**, without you having to implement or host anything. Unlike [function calls](function-call.md) — which the model delegates back to *your* code — built-in tools run inside Maritaca's infrastructure as an agentic flow: the model decides which tools to call, calls them across multiple steps, and returns only the final answer. The intermediate reasoning and tool calls stay internal.
 
-S5.1 supports web search, code execution, Data Ocean, and image generation. The table shows which models support each tool.
+S5.1 supports web search, code execution, Data Ocean, and image generation. The table compares current-generation models.
 
 ## Available tools
 
 | Tool | Flag | Models | What it does |
 |---|---|---|---|
-| **Web search** | `web_search` | All Sabiá models | Searches the web and reads pages to answer with up-to-date information and sources. |
-| **Code execution** | `code_execution` | `S5.1`, `S5`, `S5-br-sp`, `S5-nano`, `sabia-4`, and `sabia-4-thinking` | Runs Python/Bash in a sandbox to compute, analyze data, and generate files (charts, documents). |
-| **Data Ocean** | `data_ocean` | `S5.1`, `S5`, `S5-br-sp`, `S5-nano`, `sabia-4`, and `sabia-4-thinking` | Queries dozens of official Brazilian databases — population, companies, health, climate, public safety, economy, elections, and more — to answer with real figures and sources. |
-| **[Image generation](image-generation.md)** | `image_generation` | `S5.1`, `S5`, `S5-br-sp`, `S5-nano`, `sabia-4`, and `sabia-4-thinking` | Creates images from text and edits or combines images sent in the request. |
+| **Web search** | `web_search` | All models | Searches the web and reads pages to answer with up-to-date information and sources. |
+| **Code execution** | `code_execution` | `S5.1`, `S5`, `S5-br-sp`, and `S5-nano` | Runs Python/Bash in a sandbox to compute, analyze data, and generate files (charts, documents). |
+| **Data Ocean** | `data_ocean` | `S5.1`, `S5`, `S5-br-sp`, and `S5-nano` | Queries dozens of official Brazilian databases — population, companies, health, climate, public safety, economy, elections, and more — to answer with real figures and sources. |
+| **[Image generation](image-generation.md)** | `image_generation` | `S5.1`, `S5`, `S5-br-sp`, and `S5-nano` | Creates images from text and edits or combines images sent in the request. |
 
 :::info Data Ocean turns on the other tools automatically
 Enabling `data_ocean` also turns on **web search** (`web_search`) and **code execution** (`code_execution`) automatically. Data Ocean answers typically cross official data with web search and calculations. As a result, `data_ocean: true` can incur charges for **Data Ocean + web search + code execution** in the same request (see [Pricing](precos.md#built-in-tools)).
@@ -35,7 +35,7 @@ curl https://chat.maritaca.ai/api/chat/completions \
   -H "Authorization: Bearer $MARITACA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4-thinking",
+    "model": "S5.1",
     "stream": false,
     "data_ocean": true,
     "messages": [
@@ -50,7 +50,7 @@ from openai import OpenAI
 client = OpenAI(api_key=MARITACA_API_KEY, base_url="https://chat.maritaca.ai/api")
 
 response = client.chat.completions.create(
-    model="sabia-4-thinking",
+    model="S5.1",
     stream=False,
     messages=[{"role": "user", "content": "Pesquise na web a cotação atual do dólar e cite a fonte."}],
     extra_body={"web_search": True},
@@ -67,7 +67,7 @@ curl https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer $MARITACA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4-thinking",
+    "model": "S5.1",
     "input": "Gere um gráfico de barras (3, 7, 2, 5) com matplotlib e mostre para mim.",
     "tools": [{"type": "code_interpreter"}]
   }'
@@ -84,7 +84,7 @@ from openai import OpenAI
 client = OpenAI(api_key=MARITACA_API_KEY, base_url="https://chat.maritaca.ai/api")
 
 response = client.responses.create(
-    model="sabia-4-thinking",
+    model="S5.1",
     input="Gere um gráfico de barras (3, 7, 2, 5) com matplotlib e mostre para mim.",
     tools=[{"type": "code_interpreter"}],  # or extra_body={"code_execution": True}
 )
@@ -121,7 +121,7 @@ On the Responses API, use `filters` inside the `web_search` tool:
 
 ```python
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input="What are the latest decisions from Brazil's Supreme Court on this topic?",
     tools=[{
         "type": "web_search",
@@ -135,7 +135,7 @@ extension:
 
 ```python
 response = client.chat.completions.create(
-    model="sabia-4",
+    model="S5.1",
     stream=False,
     messages=[{"role": "user", "content": "Search for news about this topic."}],
     extra_body={

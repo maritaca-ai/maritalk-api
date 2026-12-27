@@ -266,7 +266,8 @@ On S5 models, the `reasoning` item is the first output item (`output_index` 0) a
   "object": "response",
   "created_at": 1234567890,
   "status": "completed",
-  "model": "sabia-4",
+  "model": "S5.1",
+  "reasoning": {"effort": "none"},
   "output": [
     {
       "id": "msg-def456",
@@ -307,13 +308,13 @@ On S5 models, the `reasoning` item is the first output item (`output_index` 0) a
 }
 ```
 
-### Example with reasoning (S5)
+### Example with reasoning (S5.1)
 ```json
 {
   "id": "resp-7c1e9a2b",
   "object": "response",
   "status": "completed",
-  "model": "S5",
+  "model": "S5.1",
   "output": [
     {
       "id": "rs_6f1c0d3e",
@@ -357,7 +358,8 @@ On S5 models, the `reasoning` item is the first output item (`output_index` 0) a
   "object": "response",
   "created_at": 1234567890,
   "status": "completed",
-  "model": "sabia-4",
+  "model": "S5.1",
+  "reasoning": {"effort": "none"},
   "output": [
     {
       "id": "fc-abc123",

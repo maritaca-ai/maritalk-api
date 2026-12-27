@@ -13,8 +13,8 @@ pip install -U llama-index-core llama-index-llms-openai-like
 export MARITACA_API_KEY="sua-chave-aqui"
 ```
 
-O exemplo usa `sabia-4` por padrão. Para usar o modelo de raciocínio, defina
-`MARITACA_MODEL=sabia-4-thinking`.
+O exemplo usa `S5-nano` por padrão. Para usar o S5.1, defina
+`MARITACA_MODEL=S5.1`.
 
 ## Chamada normal e tools
 
@@ -27,7 +27,7 @@ from llama_index.core.tools import FunctionTool
 from llama_index.llms.openai_like import OpenAILike
 
 
-model_name = os.getenv("MARITACA_MODEL", "sabia-4")
+model_name = os.getenv("MARITACA_MODEL", "S5-nano")
 llm = OpenAILike(
     model=model_name,
     api_key=os.environ["MARITACA_API_KEY"],
@@ -76,8 +76,8 @@ final_response = llm.chat(messages, tools=[tool_spec])
 print("Resposta com tool:", final_response)  # 42
 ```
 
-Esse tool loop usa apenas APIs públicas do LlamaIndex e funciona com `sabia-4`
-e `sabia-4-thinking`. Sua aplicação recebe a solicitação estruturada, executa a
+Esse tool loop usa apenas APIs públicas do LlamaIndex e funciona com `S5-nano`
+e `S5.1`. Sua aplicação recebe a solicitação estruturada, executa a
 função e devolve o resultado como uma mensagem com o mesmo `tool_call_id`.
 
 Para mais detalhes, consulte a

@@ -24,7 +24,7 @@ Tipo do objeto retornado. Para esta rota, é sempre "list".
 
 ### data  `array`
 
-Lista de objetos `model` disponíveis.
+Lista de objetos `model` disponíveis. O exemplo mostra dois modelos.
 
 ---
 
@@ -66,41 +66,28 @@ Informações do provedor principal, incluindo `context_length` e `max_completio
   "object": "list",
   "data": [
     {
-      "id": "sabia-4-thinking",
-      "created": 1781049600,
+      "id": "S5.1",
+      "created": 1797984000,
       "object": "model",
       "owned_by": "maritacaai",
       "context_length": 1000000,
       "top_provider": {
         "context_length": 1000000,
-        "max_completion_tokens": 32768
+        "max_completion_tokens": 131072
       }
     },
     {
-      "id": "sabia-4",
-      "created": 1767657600,
+      "id": "S5-nano",
+      "created": 1793923200,
       "object": "model",
       "owned_by": "maritacaai",
-      "context_length": 128000,
+      "context_length": 256000,
       "top_provider": {
-        "context_length": 128000,
-        "max_completion_tokens": 32768
-      }
-    },
-    {
-      "id": "sabiazinho-4",
-      "created": 1767657600,
-      "object": "model",
-      "owned_by": "maritacaai",
-      "context_length": 128000,
-      "top_provider": {
-        "context_length": 128000,
+        "context_length": 256000,
         "max_completion_tokens": 32768
       }
     }
   ]
 }
-
-
 ```
 </div></div> 

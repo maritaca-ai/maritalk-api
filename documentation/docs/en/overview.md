@@ -10,7 +10,7 @@ import S5NanoBenchmarks from '@site/src/components/S5NanoBenchmarks';
 
 # Overview
 
-Maritaca AI’s Sabiá models specialize in Portuguese and Brazilian contexts. Use them in [chat](https://chat.maritaca.ai/) or integrate them into your products through an OpenAI-compatible API.
+Try S5.1 in [chat](https://chat.maritaca.ai/) or integrate S5.1 and S5-nano into your products through the OpenAI-compatible API.
 
 <S5Cover lang="en" />
 
@@ -20,7 +20,7 @@ Use **S5.1** to analyze documents, write code, and work with data. It supports u
 
 For Batch or Flex, use `S5`. To run S5 with inference in Brazil, use `S5-br-sp`.
 
-**S5 Nano** is the compact, [open-weights](https://huggingface.co/maritaca-ai/S5-nano) version for simple, high-volume tasks. In the API, use `S5-nano`.
+**S5-nano** is the compact, [open-weights](https://huggingface.co/maritaca-ai/S5-nano) version for simple, high-volume tasks. In the API, use `S5-nano`.
 
 Billing accounts for input and output tokens. See [models and capabilities](models) and [pricing](precos).
 
@@ -38,9 +38,9 @@ S5 results with `xhigh` reasoning effort, compared with Luna 6 max, Haiku 5.5 ma
 
 <S5Benchmarks lang="en" />
 
-### S5 Nano {#s5-nano}
+### S5-nano {#s5-nano}
 
-S5 Nano results in Thinking and Instruct modes, from the evaluation published in the Maritaca Observatory.
+S5-nano results in Thinking and Instruct modes, from the evaluation published in the Maritaca Observatory.
 
 <S5NanoBenchmarks lang="en" />
 

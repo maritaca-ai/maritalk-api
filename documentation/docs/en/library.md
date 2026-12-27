@@ -35,7 +35,7 @@ import maritalk
 
 model = maritalk.MariTalk(
     key="insert your key here. Ex: '100088...'",
-    model="sabiazinho-4"  # The list of supported models is available at https://docs.maritaca.ai/en/models
+    model="S5-nano"  # The list of supported models is available at https://docs.maritaca.ai/en/models
 )
 
 response = model.generate("What is 25 + 27?", max_tokens=8000)
@@ -56,7 +56,7 @@ For long text generation tasks, such as creating an extensive article or transla
 for response in model.generate(
     messages,
     do_sample=True,
-    max_tokens=200,
+    max_tokens=8000,
     temperature=0.7,
     top_p=0.95,
     stream=True,
@@ -74,7 +74,7 @@ import asyncio
 async_generator = model.generate(
     messages,
     do_sample=True,
-    max_tokens=200,
+    max_tokens=8000,
     temperature=0.7,
     top_p=0.95,
     stream=True,
@@ -108,7 +108,7 @@ messages = [
 answer = model.generate(
     messages,
     do_sample=True,
-    max_tokens=200,
+    max_tokens=8000,
     temperature=0.7,
     top_p=0.95)["answer"]
 
@@ -118,9 +118,9 @@ print(f"Answer: {answer}")   # Should print something like "Nemo, Dory, and Nept
 
 ## Few-Shot Examples
 
-While Sabia can respond to instructions without any demonstration examples, providing a few task examples can significantly improve the quality of its responses.
+While the model can respond to instructions without any demonstration examples, providing a few task examples can significantly improve the quality of its responses.
 
-Below, we show how this is done for a simple sentiment analysis task, i.e., classifying whether a movie review is positive or negative. In this case, we will pass two few-shot examples, one positive and one negative, and a third example, for which Sabia will actually make the prediction.
+Below, we show how this is done for a simple sentiment analysis task, i.e., classifying whether a movie review is positive or negative. In this case, we will pass two few-shot examples, one positive and one negative, and a third example, for which the model will actually make the prediction.
 ```python
 prompt = """Classify the movie review as "positive" or "negative".
 
@@ -137,7 +137,7 @@ answer = model.generate(
     prompt,
     chat_mode=False,
     do_sample=False,
-    max_tokens=20,
+    max_tokens=8000,
     stopping_tokens=["\n"]
 )["answer"]
 
@@ -149,6 +149,4 @@ Note that we use `chat_mode=False` as it improves the quality of responses when 
 
 The argument `stopping_tokens=["\n"]` is used to stop generation when the "\n" token is generated. This is necessary because, when not in chat mode, the model might not know when to stop generating.
 
-For tasks with only one correct answer, like the example above, it is recommended to use `do_sample=False`. This ensures the same response is generated given a specific prompt.
-
-For diverse or long text generation tasks, it is recommended to use `do_sample=True` and `temperature=0.7`. The higher the temperature, the more diverse the generated texts will be, but there is a greater chance the model may "hallucinate" and generate nonsensical text. The lower the temperature, the more conservative the response, but it risks generating repetitive text.
+S5.1 and S5-nano set the generation temperature according to the reasoning mode. See the [reasoning guide](reasoning).

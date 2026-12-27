@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 // Run after npm run build: a successful locale build alone does not guarantee
@@ -67,3 +67,22 @@ for (const lang of ['pt', 'en']) {
     assert.match(read(pt ? 'primeiros-passos-s5' : 's5-quick-start'), /S5\.1/);
   });
 }
+
+test('guides and API reference use current names in both languages', () => {
+  // Inspect rendered text, including code samples. Existing RAG URLs must keep working.
+  for (const lang of ['pt', 'en']) {
+    const rag = lang + '/embeddings+Sabia-4+RAG.html';
+    assert.ok(existsSync(output(rag)), rag);
+    for (const root of [lang, 'api/' + lang]) {
+      for (const page of readdirSync(output(root), {recursive: true})) {
+        if (!page.endsWith('.html')) continue;
+        const path = root + '/' + page;
+        const html = readFileSync(output(path), 'utf8');
+        const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+          .replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
+        assert.doesNotMatch(text.normalize('NFC'), /sabi[áa]|sábia/i, path);
+        assert.doesNotMatch(html, /(?:alt|aria-label|title)="[^"]*(?:sabi[áa]|sábia)/i, path);
+      }
+    }
+  }
+});

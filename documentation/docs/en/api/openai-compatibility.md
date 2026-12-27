@@ -8,9 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # Compatibility with OpenAI
 
-Maritaca API is compatible with OpenAI client libraries, making it easy to experiment with our open-source models in existing applications.
-
-This means that Sabiá models can be used in any program that uses OpenAI libraries.
+You can use S5.1 and S5-nano with the OpenAI client libraries.
 
 ### **Setting Up OpenAI to Use Maritaca API**
 
@@ -23,7 +21,7 @@ pip install openai
 ```
 
 ### <span className="inline-heading"><span className="geo-icon geo-icon-chain geo-icon-small" aria-hidden="true"></span><span>Setting Up the Client</span></span>
-Setting up the OpenAI client is the first step to using the API. Make sure to provide your API key and the custom base URL. That is, to use Maritaca API, simply point the endpoint to `https://chat.maritaca.ai/api`, fill in the API key with a key obtained from the platform (as described in quick start), and use one of the Sabiá models.
+Configure the client with your Maritaca API key and the base URL `https://chat.maritaca.ai/api`. Specify the model in each request.
 ```python
 import os
 import openai
@@ -36,19 +34,19 @@ client = openai.OpenAI(
 
 ### <span className="inline-heading"><span className="geo-icon geo-icon-chat geo-icon-small" aria-hidden="true"></span><span>Making a Request</span></span>
 
-You can make a request to the sabia-4 model using the Responses API.
+You can make a request to the S5.1 model using the Responses API.
 
 <Tabs>
 <TabItem value="python" label="Python" default>
 ```python
 response = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   instructions="You are a travel agent. Be descriptive and kind.",
   input="Tell me about the Christ the Redeemer.",
   max_output_tokens=8000
 )
 
-print(response.output[0].content[0].text)
+print(response.output_text)
 ```
 </TabItem>
 <TabItem value="curl" label="cURL">
@@ -57,7 +55,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer my_key" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "instructions": "You are a travel agent. Be descriptive and kind.",
     "input": "Tell me about the Christ the Redeemer.",
     "max_output_tokens": 8000
@@ -74,7 +72,7 @@ You can also pass a list of messages as input for multi-turn conversations.
 <TabItem value="python" label="Python" default>
 ```python
 response = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   input=[
     {"role": "user", "content": "My name is Alice."},
     {"role": "assistant", "content": "Hello Alice! Nice to meet you."},
@@ -83,7 +81,7 @@ response = client.responses.create(
   max_output_tokens=8000
 )
 
-print(response.output[0].content[0].text)
+print(response.output_text)
 ```
 </TabItem>
 <TabItem value="curl" label="cURL">
@@ -92,7 +90,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer my_key" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "input": [
       {"role": "user", "content": "My name is Alice."},
       {"role": "assistant", "content": "Hello Alice! Nice to meet you."},
@@ -115,7 +113,7 @@ import os
 import openai
 
 stream = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   instructions="You are a travel agent. Be descriptive and kind.",
   input="Tell me about the Christ the Redeemer.",
   stream=True,
@@ -132,7 +130,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer my_key" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "instructions": "You are a travel agent. Be descriptive and kind.",
     "input": "Tell me about the Christ the Redeemer.",
     "stream": true,
@@ -148,7 +146,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
 <TabItem value="python" label="Python" default>
 ```python
 response = client.chat.completions.create(
-  model="sabia-4",
+  model="S5.1",
   messages=[
     {"role": "system", "content": "You are a travel agent. Be descriptive and kind."},
     {"role": "user", "content": "Tell me about the Christ the Redeemer."},
@@ -165,7 +163,7 @@ curl https://chat.maritaca.ai/api/chat/completions \
   -H "Authorization: Bearer my_key" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "messages": [{"role": "system", "content": "You are a travel agent. Be descriptive and kind."},
                  {"role": "user", "content": "Tell me about the Christ the Redeemer."}],
     "max_tokens": 8000

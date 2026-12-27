@@ -31,17 +31,17 @@ The Batch API consists of a set of endpoints that allow you to:
 1. Create a new batch (`POST /batches`): Start batch processing by sending a set of requests at once.
 2. Check the batch status (`GET /batches/{id}/status`): Returns the processing progress, indicating whether it is still running or has finished.
 3. Retrieve results (`GET /batches/{id}/results`): Provides the answers to each request in the batch as soon as the processing is completed.
-For Batch, choose `S5`. `S5.1` only supports standard real-time requests.
+For Batch, choose `S5-nano` or `S5`. `S5.1` only supports standard real-time requests.
 
 # How to use
 You can work with the Batch API in two ways: through the visual interface or programmatically (code).
 
 ## Visual interface
 1. In the web interface, the process for uploading your .jsonl file starts in the side-menu: select Files and, in the upper-right corner of the page, click + Upload. A modal window opens where you can drag-and-drop or browse for the file on your computer—just drop the .jsonl into the dashed area in the centre of the dialog. After selecting the file, press Upload to start the transfer. When the upload finishes, the document appears in the file list with the status processed and receives a file_id; you’ll use this identifier to create the batch in the next step. Each file can be at most 200 MB and contain up to 50,000 requests.
-<img src="/img/Batch0_novo.png" alt="Sabia" style={{ width: '100rem', height: 'auto', marginRight: '15px' }} />
+<img src="/img/Batch0_novo.png" alt="Uploading the batch file" style={{ width: '100rem', height: 'auto', marginRight: '15px' }} />
 
 2. To create the batch in the web interface, open the side-menu and select Batch API; the batch list is shown in the main panel. In the upper-right corner, click + Create to open the Create Batch dialog. Simply paste the File ID generated in the previous step (the file must be under 200 MB or 50,000 requests) and then press Create Batch. The system validates the file and, once execution begins, the new batch appears in the list with its identifier and real-time progress.
-<img src="/img/Batch1_novo.png" alt="Sabia" style={{ width: '100rem', height: 'auto', marginRight: '15px' }} />
+<img src="/img/Batch1_novo.png" alt="Creating a batch on the platform" style={{ width: '100rem', height: 'auto', marginRight: '15px' }} />
 
 
 ## Programmatic use
@@ -50,11 +50,11 @@ You can work with the Batch API in two ways: through the visual interface or pro
 
 For each batch, use a single `.jsonl` file: each line corresponds to one API request (the same parameters as the endpoint). Include a unique `custom_id` in each request to locate the result later. Each file can be at most 200 MB and contain up to 50,000 requests. Example (two requests):
 
-*Note:* Each file can only contain requests for a single model.  For example, it is not possible to have requests for sabia-4 and sabiazinho-4 in the same file.
+Each file must contain requests for a single model. This example uses `S5-nano`.
 
 ```json
-{"custom_id": "request-1", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "sabia-4", "messages": [{"role": "user", "content": "Escreva um lindo poema sobre a Serra do Mar"}],"max_tokens": 1000}}
-{"custom_id": "request-2", "method": "POST", "url": "/v1/chat/completions","body": {"model": "sabia-4", "messages": [{"role": "user", "content": "O Brasil tem vulcão?"}],"max_tokens": 200}}
+{"custom_id": "request-1", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "S5-nano", "reasoning_effort": "none", "messages": [{"role": "user", "content": "Escreva um lindo poema sobre a Serra do Mar"}],"max_tokens": 1000}}
+{"custom_id": "request-2", "method": "POST", "url": "/v1/chat/completions","body": {"model": "S5-nano", "reasoning_effort": "none", "messages": [{"role": "user", "content": "O Brasil tem vulcão?"}],"max_tokens": 200}}
 ```
 
 ### 2. Uploading the Batch Input File
@@ -171,8 +171,8 @@ The JSONL output file will contain a single response line for each successful re
 Keep in mind that the order of the output lines may not match the input lines. To reliably match each output to its corresponding input, use the custom_id field, which is included in every line of the output file.
 
 ```jsonl
-{"id": "batch_req_1", "custom_id": "request1", "response": {"status_code": 200, "request_id": "req_1", "body": {"id": "chat1", "object": "chat.completion", "created": 1744838747, "model": "sabia-4", "choices": [{"index": 0, "message": {"role": "assistant", "content": "Olá mundo."}, "logprobs": null, "finish_reason": "stop"}], "usage": {"prompt_tokens": 5, "completion_tokens": 14, "total_tokens": 19}, "system_fingerprint": "abc123"}}, "error": null}
-{"id": "batch_req_1", "custom_id": "request2", "response": {"status_code": 200, "request_id": "req_2", "body": {"id": "chat2", "object": "chat.completion", "created": 1744838747, "model": "sabia-4", "choices": [{"index": 0, "message": {"role": "assistant", "content": "Hello World."}, "logprobs": null, "finish_reason": "stop"}], "usage": {"prompt_tokens": 4, "completion_tokens": 26, "total_tokens": 30}, "system_fingerprint": "abc123"}}, "error": null}
+{"id": "batch_req_1", "custom_id": "request1", "response": {"status_code": 200, "request_id": "req_1", "body": {"id": "chat1", "object": "chat.completion", "created": 1744838747, "model": "S5-nano", "choices": [{"index": 0, "message": {"role": "assistant", "content": "Olá mundo."}, "logprobs": null, "finish_reason": "stop"}], "usage": {"prompt_tokens": 5, "completion_tokens": 14, "total_tokens": 19}, "system_fingerprint": "abc123"}}, "error": null}
+{"id": "batch_req_1", "custom_id": "request2", "response": {"status_code": 200, "request_id": "req_2", "body": {"id": "chat2", "object": "chat.completion", "created": 1744838747, "model": "S5-nano", "choices": [{"index": 0, "message": {"role": "assistant", "content": "Hello World."}, "logprobs": null, "finish_reason": "stop"}], "usage": {"prompt_tokens": 4, "completion_tokens": 26, "total_tokens": 30}, "system_fingerprint": "abc123"}}, "error": null}
 ```
 After the batch finishes, the output file remains available for 30 days and is then automatically deleted.
 

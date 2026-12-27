@@ -23,7 +23,7 @@ Este endpoint faz chamada para o modelo para gerar respostas baseadas em entrada
 
 ---
 ### model `string` <sup class="sup-obrigatorio">Obrigatório</sup>
-Padrão é `sabia-4`. Modelo que irá gerar a resposta.
+Identificador do modelo que vai gerar a resposta. Use, por exemplo, `S5.1` ou `S5-nano`.
 
 ---
 ### messages `array` <sup class="sup-obrigatorio">Obrigatório</sup>
@@ -107,9 +107,9 @@ Opções para controlar o comportamento do streaming. Usada apenas se stream=Tru
 
 ---
 ### temperature `float ou null` <sup class="sup-opcional">Opcional</sup>
-`S5.1`, `S5`, `S5-br-sp` e `S5-nano` aceitam a mesma faixa de `temperature` do Sabiá 4, de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado (`reasoning_effort="none"`).
+`S5.1`, `S5`, `S5-br-sp` e `S5-nano` aceitam valores de `temperature` de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado (`reasoning_effort="none"`).
 
-Em outros modelos, como o Sabiá 4, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
+Em alguns modelos anteriores, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
 
 Chat Completions omite `temperature` da resposta, dos eventos de streaming e do arquivo de saída do Batch. A mesma regra vale para requisições Flex.
 
@@ -165,7 +165,7 @@ client = openai.OpenAI(
 
 
 completion = client.chat.completions.create(
-  model="sabia-4",
+  model="S5.1",
   messages= [
     {
       "role": "system",
@@ -194,7 +194,7 @@ client = openai.OpenAI(
 
 
 completion = client.chat.completions.create(
-  model="sabia-4",
+  model="S5.1",
   messages= [
     {
       "role": "system",
@@ -241,7 +241,7 @@ functions = [
 
 # Definindo a conversa e o uso de function_call
 completion = client.chat.completions.create(
-    model="sabia-4",
+    model="S5.1",
     messages=[
         {
           "role": "system",
@@ -277,7 +277,7 @@ headers = {
 
 # Corpo da requisição
 data = {
-    "model": "sabia-4",
+    "model": "S5.1",
     "messages": [
         {
             "role": "system",
