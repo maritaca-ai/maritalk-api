@@ -3,9 +3,9 @@ id: embeddings-rag
 title: Embeddings and RAG with S5.1
 ---
 
-How much time do applicants have for the first round of Unicamp’s 2024 entrance exam? In this example, you’ll search the [official exam notice](https://www.comvest.unicamp.br/wp-content/uploads/2023/10/31-2023-Dispoe-sobre-o-Vestibular-Unicamp-2024_com-retificacao.pdf) and ask S5.1 to answer with a page reference.
+With **retrieval-augmented generation** (RAG), S5.1 can answer questions using your documents. Your application sends the model a question alongside the most relevant passages it found. S5.1 uses that information to answer and cite its sources.
 
-This technique is called **retrieval-augmented generation** (RAG). An embedding model converts the question and passages from the PDF into vectors. FAISS compares the vectors to find the five passages closest to the question. S5.1 uses those passages to write the answer.
+This guide uses **embeddings**, vectors that represent the meaning of text. FAISS compares the question’s vector with those of passages from a PDF. This lets you find relevant passages even when the document and the question use different words.
 
 ## Set up your environment
 
@@ -20,7 +20,7 @@ Run the Python blocks in order in the same session or script. The first run down
 
 ## 1. Download and split the PDF
 
-The loader preserves each passage’s page number. A 100-character overlap helps retain context at chunk boundaries.
+For this example, use the [official notice for Unicamp’s 2024 entrance exam](https://www.comvest.unicamp.br/wp-content/uploads/2023/10/31-2023-Dispoe-sobre-o-Vestibular-Unicamp-2024_com-retificacao.pdf). The loader preserves each passage’s page number. A 100-character overlap helps retain context at chunk boundaries.
 
 ```python
 from pathlib import Path
@@ -56,7 +56,7 @@ embeddings = HuggingFaceEmbeddings(
 )
 ```
 
-To get just the vector for a question, use `embeddings.embed_query("Qual é a duração da prova?")`. E5 Large returns a list of 1,024 numbers. The next step makes this call for you.
+To get just the vector for a question, use `embeddings.embed_query("How does search work?")`. E5 Large returns a list of 1,024 numbers. The retriever in the next step makes this call for you.
 
 ## 3. Retrieve the five most relevant passages
 

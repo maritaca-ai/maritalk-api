@@ -3,9 +3,9 @@ id: embeddings-rag
 title: Embeddings e RAG com o S5.1
 ---
 
-Quantas horas um candidato tem para fazer a primeira fase do Vestibular Unicamp 2024? Neste exemplo, você vai buscar a regra no [edital da Unicamp](https://www.comvest.unicamp.br/wp-content/uploads/2023/10/31-2023-Dispoe-sobre-o-Vestibular-Unicamp-2024_com-retificacao.pdf) e pedir ao S5.1 que responda citando a página.
+Com **RAG** (*Retrieval-Augmented Generation*), o S5.1 responde a perguntas com base nos seus documentos. A aplicação envia ao modelo a pergunta e os trechos mais relevantes que encontrou. O S5.1 usa essas informações para responder e citar as fontes.
 
-A técnica se chama **geração aumentada por recuperação** (RAG). O modelo de embeddings transforma a pergunta e os trechos do PDF em vetores. O FAISS compara esses vetores e recupera os cinco trechos mais próximos da pergunta. O S5.1 recebe a pergunta e esses trechos para redigir a resposta.
+Para buscar por significado, você vai usar **embeddings**, vetores que representam o sentido de um texto. O FAISS compara o vetor da pergunta com o de cada trecho do PDF. Assim, ele pode encontrar passagens relevantes mesmo quando o documento e a pergunta usam palavras diferentes.
 
 ## Prepare o ambiente
 
@@ -18,9 +18,9 @@ python -m pip install "langchain-huggingface>=1.3,<2" "sentence-transformers>=5,
 
 Execute os blocos Python na ordem, na mesma sessão ou em um único arquivo. Na primeira execução, o modelo de embeddings ocupa cerca de 2,2 GB em disco. Para usar a [DeepInfra](#deepinfra), pule o segundo comando de instalação e substitua apenas o bloco que cria os embeddings.
 
-## 1. Baixe o edital e divida o texto
+## 1. Baixe o PDF e divida o texto
 
-O carregador preserva a página de origem de cada trecho. A sobreposição de 100 caracteres ajuda a manter juntas as informações perto de cada corte.
+Vamos usar o [edital do Vestibular Unicamp 2024](https://www.comvest.unicamp.br/wp-content/uploads/2023/10/31-2023-Dispoe-sobre-o-Vestibular-Unicamp-2024_com-retificacao.pdf) como exemplo. O carregador preserva a página de origem de cada trecho. A sobreposição de 100 caracteres ajuda a manter juntas as informações perto de cada corte.
 
 ```python
 from pathlib import Path
@@ -56,7 +56,7 @@ embeddings = HuggingFaceEmbeddings(
 )
 ```
 
-Para obter apenas o vetor de uma pergunta, use `embeddings.embed_query("Qual é a duração da prova?")`. O E5 Large retorna uma lista de 1.024 números. O próximo passo faz essa chamada por você.
+Para obter apenas o vetor de uma pergunta, use `embeddings.embed_query("Como funciona a busca?")`. O E5 Large retorna uma lista de 1.024 números. No próximo passo, o buscador faz essa chamada por você.
 
 ## 3. Busque os cinco trechos mais relevantes
 
