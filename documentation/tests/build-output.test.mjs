@@ -66,13 +66,25 @@ for (const lang of ['pt', 'en']) {
     assert.match(overview, /id="s5">S5</);
     assert.match(read(pt ? 'primeiros-passos-s5' : 's5-quick-start'), /S5\.1/);
   });
+
+  test(lang + ' keeps old RAG links working and uses S5.1 for generation', () => {
+    const legacy = read('embeddings+Sabia-4+RAG');
+    assert.ok(legacy.includes(`content="0;url=/${lang}/embeddings-rag"`));
+    const guide = read('embeddings-rag');
+    assert.match(guide, /<h1>Embeddings [^<]*S5\.1<\/h1>/);
+    const code = [...guide.matchAll(/<pre\b[^>]*>(.*?)<\/pre>/gs)]
+      .map(([, block]) => block.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"')).join('\n');
+    assert.match(code, /from langchain_openai import ChatOpenAI/);
+    assert.match(code, /model="S5\.1"/);
+    assert.match(code, /os\.environ\["MARITACA_API_KEY"\]/);
+    assert.match(code, /retriever\.invoke\(question\)/);
+    assert.doesNotMatch(code, /get_relevant_documents|load_qa_chain/);
+  });
 }
 
 test('guides and API reference use current names in both languages', () => {
-  // Inspect rendered text, including code samples. Existing RAG URLs must keep working.
+  // Inspect rendered text, including code samples.
   for (const lang of ['pt', 'en']) {
-    const rag = lang + '/embeddings+Sabia-4+RAG.html';
-    assert.ok(existsSync(output(rag)), rag);
     for (const root of [lang, 'api/' + lang]) {
       for (const page of readdirSync(output(root), {recursive: true})) {
         if (!page.endsWith('.html')) continue;
