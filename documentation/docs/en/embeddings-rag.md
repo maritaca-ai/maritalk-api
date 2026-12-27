@@ -7,7 +7,7 @@ In this section, you'll learn how to use S5.1 with **retrieval-augmented generat
 
 RAG is useful when answers need to reflect what the documents say. When someone asks a question, the application retrieves the most relevant passages from the collection and sends them to S5.1 along with the question. The model can then base its answer on those passages and cite its sources.
 
-We'll use **embeddings** to retrieve these passages. An embedding is a numerical vector that a model generates from text. The search engine compares the question's vector with the passage vectors and selects the closest matches. This helps it find relevant passages even when the question and the document use different words.
+An **embedding** is a list of numbers that represents a piece of text. To search the collection, we generate an embedding for each passage and one for the question. By comparing these lists, the search engine can find relevant passages even when the question and the document use different words.
 
 ## Set up your environment
 
@@ -58,11 +58,11 @@ embeddings = HuggingFaceEmbeddings(
 )
 ```
 
-To get just the vector for a question, use `embeddings.embed_query("How does search work?")`. E5 Large returns a list of 1,024 numbers. The retriever in the next step makes this call for you.
+To see the embedding for a question, use `embeddings.embed_query("How does search work?")`. E5 Large returns a list of 1,024 numbers. The retriever in the next step makes this call for you.
 
 ## 3. Retrieve the five most relevant passages
 
-Build a FAISS index from the passage vectors. For each question, FAISS finds the five vectors closest to the question vector, and the retriever returns the corresponding passages. Reuse `retriever` for subsequent questions.
+Build a FAISS index from the passage embeddings. FAISS compares the embedding for each question with those in the index. The retriever returns the five closest matches. Reuse `retriever` for subsequent questions.
 
 The question is in Portuguese to match the source document. The loader counts pages from zero, so we add 1 to display the PDF page number.
 

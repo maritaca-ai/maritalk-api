@@ -7,7 +7,7 @@ Nesta seção, você vai aprender a usar o S5.1 com **RAG** (*Retrieval-Augmente
 
 O RAG é útil quando a resposta precisa ser fiel ao conteúdo dos documentos. Ao receber uma pergunta, a aplicação busca na base os trechos mais relevantes e os envia ao S5.1 junto com a pergunta. Assim, o modelo pode fundamentar a resposta nesses trechos e citar as fontes.
 
-Para fazer essa busca, vamos usar **embeddings**. Um embedding é um vetor numérico que um modelo gera a partir de um texto. O buscador compara o vetor da pergunta com os vetores dos trechos da base e seleciona os mais próximos. Isso permite encontrar passagens relevantes mesmo quando a pergunta e o documento usam palavras diferentes.
+Um **embedding** é uma lista de números que representa um texto. Para fazer a busca, geramos um embedding para cada trecho da base e outro para a pergunta. Ao comparar essas listas, o buscador pode encontrar trechos relevantes mesmo quando a pergunta e o documento usam palavras diferentes.
 
 ## Prepare o ambiente
 
@@ -58,11 +58,11 @@ embeddings = HuggingFaceEmbeddings(
 )
 ```
 
-Para obter apenas o vetor de uma pergunta, use `embeddings.embed_query("Como funciona a busca?")`. O E5 Large retorna uma lista de 1.024 números. No próximo passo, o buscador faz essa chamada por você.
+Para ver o embedding de uma pergunta, use `embeddings.embed_query("Como funciona a busca?")`. O E5 Large retorna uma lista de 1.024 números. No próximo passo, o buscador faz essa chamada por você.
 
 ## 3. Busque os cinco trechos mais relevantes
 
-Crie um índice do FAISS com os vetores dos trechos do PDF. A cada consulta, o FAISS localiza os cinco vetores mais próximos do vetor da pergunta e o buscador devolve os trechos correspondentes. Para fazer outra pergunta, reutilize `retriever`.
+Crie um índice do FAISS com os embeddings dos trechos do PDF. A cada consulta, o FAISS compara o embedding da pergunta com os do índice. O buscador devolve os cinco trechos mais próximos. Para fazer outra pergunta, reutilize `retriever`.
 
 O carregador numera as páginas a partir de zero, por isso somamos 1 ao exibir a fonte.
 
