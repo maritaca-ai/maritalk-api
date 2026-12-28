@@ -14,9 +14,9 @@ O S5.1 oferece busca na web, execução de código, Data Ocean e geração de im
 | Ferramenta | Flag | Modelos | O que faz |
 |---|---|---|---|
 | **Busca na web** | `web_search` | Todos os modelos | Pesquisa na web e lê páginas para responder com informações atualizadas e fontes. |
-| **Execução de código** | `code_execution` | `S5.1`, `S5`, `S5-br-sp` e `S5-nano` | Executa Python/Bash em um sandbox para calcular, analisar dados e gerar arquivos (gráficos, documentos). |
-| **Data Ocean** | `data_ocean` | `S5.1`, `S5`, `S5-br-sp` e `S5-nano` | Consulta dezenas de bases de dados oficiais brasileiras — população, empresas, saúde, clima, segurança, economia, eleições e mais — para responder com números e fontes reais. |
-| **[Geração de imagens](geracao-de-imagens.md)** | `image_generation` | `S5.1`, `S5`, `S5-br-sp` e `S5-nano` | Cria imagens a partir de texto e edita ou combina imagens enviadas na requisição. |
+| **Execução de código** | `code_execution` | `S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` | Executa Python/Bash em um sandbox para calcular, analisar dados e gerar arquivos (gráficos, documentos). |
+| **Data Ocean** | `data_ocean` | `S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` | Consulta dezenas de bases de dados oficiais brasileiras — população, empresas, saúde, clima, segurança, economia, eleições e mais — para responder com números e fontes reais. |
+| **[Geração de imagens](geracao-de-imagens.md)** | `image_generation` | `S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` | Cria imagens a partir de texto e edita ou combina imagens enviadas na requisição. |
 
 :::info O Data Ocean liga as outras ferramentas automaticamente
 Ao ativar `data_ocean`, a **busca na web** (`web_search`) e a **execução de código** (`code_execution`) também são ativadas automaticamente. As respostas do Data Ocean costumam cruzar dados oficiais com busca na web e cálculos. Como consequência, `data_ocean: true` pode gerar cobranças de **Data Ocean + busca na web + execução de código** na mesma requisição (veja [Preços](precos.md#ferramentas-integradas)).

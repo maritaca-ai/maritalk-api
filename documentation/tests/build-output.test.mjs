@@ -47,6 +47,26 @@ for (const lang of ['pt', 'en']) {
     }
   });
 
+  test(lang + ' documents the S5.1 BR-SP identifier, limits and real-time rates', () => {
+    const tables = read('precos').match(/<table>.*?<\/table>/gs);
+    const [head, ...rows] = tableRows(tables.find(t => t.includes('S5.1 BR-SP')));
+    assert.deepEqual(head.slice(1), ['S5.1 BR-SP', 'S5 BR-SP']);
+    assert.equal(rows.length, 9);
+    assert.deepEqual(rows.slice(0, 5).map(r => r[1]), ['0.65', '3.25', '0.065', '0.455', '2.275']
+      .map(price => 'R$ ' + (pt ? price.replace('.', ',') : price)));
+    for (const [label, br51, br5] of rows) {
+      assert.equal(br51, /Flex|Batch/.test(label) ? '—' : br5, label);
+    }
+    const specs = tableRows(read(pt ? 'modelos' : 'models').match(/<table>.*?<\/table>/s)[0]);
+    assert.equal(specs[0][2], 'S5.1 BR-SP');
+    assert.equal(specs[1][2], '1M');
+    assert.equal(specs[2][2], pt ? '131.072' : '131,072');
+    assert.ok(specs[3][2].includes('S5.1-br-sp'));
+    for (const slug of ['completion', 'responses-api']) {
+      assert.ok(readFileSync(output('api/' + lang + '/' + slug + '.html'), 'utf8').includes('S5.1-br-sp'));
+    }
+  });
+
   test(lang + ' matches S5.1 and S5 quotas in all six tiers', () => {
     const tables = read('rate-limits').match(/<table class="tier-table">.*?<\/table>/gs);
     assert.equal(tables.length, 6);
@@ -56,7 +76,9 @@ for (const lang of ['pt', 'en']) {
       for (const [model] of rows) {
         assert.doesNotMatch(model, /^(?:Geração|Generation|Sabi[aá](?:zinho)?)[ -]3\b/i, `Tier ${i}: ${model}`);
       }
-      const [, s51, s5] = rows;
+      const [, s51, br51, s5] = rows;
+      assert.equal(br51[0], 'S5.1-br-sp');
+      assert.deepEqual(br51.slice(1), s51.slice(1));
       assert.equal(s51[0], 'S5.1');
       assert.equal(s5[0], 'S5');
       assert.deepEqual(s51.slice(1), s5.slice(1));

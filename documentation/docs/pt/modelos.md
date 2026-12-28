@@ -17,6 +17,10 @@ Na API, informe `S5.1` no campo `model`. O modelo aceita até **131.072 tokens d
 
 O S5.1 tem os mesmos [preços](precos) e [limites por minuto](rate-limits) do S5 nas chamadas em tempo real. Cada modelo tem sua própria cota. Para Batch ou Flex, use o `S5`.
 
+### <span className="inline-title"><span className="geo-icon geo-icon-model geo-icon-small" aria-hidden="true"></span><span>S5.1 BR-SP</span></span>
+
+Para usar a versão BR-SP, envie `S5.1-br-sp` no campo `model`. Ela mantém a janela de 1.000.000 de tokens e o limite de 131.072 tokens de saída do S5.1. As [tarifas](precos) são as mesmas do S5 BR-SP para chamadas em tempo real. Batch e Flex não estão disponíveis.
+
 ### <span className="inline-title"><span className="geo-icon geo-icon-model geo-icon-small" aria-hidden="true"></span><span>S5</span></span>
 
 Modelo para analisar documentos, trabalhar com dados e resolver problemas complexos. Use-o para criar assistentes que consultam informações e executam tarefas com ferramentas.
@@ -37,7 +41,7 @@ Versão compacta do S5, com **pesos abertos** ([maritaca-ai/S5-nano no Hugging F
 
 **Exemplos de uso:** Classificação e extração de informações em alto volume, atendimento e conversas com respostas rápidas, roteamento e triagem em fluxos agênticos, e tarefas simples em que custo e latência importam mais que o máximo de qualidade.
 
-`S5.1`, `S5`, `S5-br-sp` e `S5-nano` aceitam valores de `temperature` de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado.
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam valores de `temperature` de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado.
 
 ## Modelos da geração anterior {#previous-generation-models}
 
@@ -47,11 +51,11 @@ As versões BR-SP executam a inferência no Brasil e custam 30% a mais que as ve
 
 ## Especificações
 
-| | **S5.1** | **S5** | **S5 BR-SP** | **S5-nano** |
-|---|---|---|---|---|
-| **Contexto máximo** | 1M | 1M | 1M | 256K |
-| **Máximo de tokens de saída** | 131.072 | 64K | 64K | 32K |
-| **Nomes aceitos (alias)** | S5.1<br />s5.1 | S5<br />s5 | S5-br-sp<br />s5-br-sp | S5-nano<br />s5-nano |
+| | **S5.1** | **S5.1 BR-SP** | **S5** | **S5 BR-SP** | **S5-nano** |
+|---|---|---|---|---|---|
+| **Contexto máximo** | 1M | 1M | 1M | 1M | 256K |
+| **Máximo de tokens de saída** | 131.072 | 131.072 | 64K | 64K | 32K |
+| **Nomes aceitos (alias)** | S5.1<br />s5.1 | S5.1-br-sp<br />s5.1-br-sp | S5<br />s5 | S5-br-sp<br />s5-br-sp | S5-nano<br />s5-nano |
 
 ### Modelos da geração anterior {#previous-generation-specs}
 

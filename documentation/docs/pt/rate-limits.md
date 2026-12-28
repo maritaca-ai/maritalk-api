@@ -72,7 +72,7 @@ Seu tier é definido pelo valor acumulado em compras de créditos. Assim que o p
 
 ## Limites por tier
 
-O `S5.1`, o `S5`, o `S5-br-sp` e o `S5-nano` têm os mesmos limites em todos os tiers (cada modelo com a sua própria cota).
+O `S5.1`, o `S5.1-br-sp`, o `S5`, o `S5-br-sp` e o `S5-nano` têm os mesmos limites em todos os tiers (cada modelo com a sua própria cota).
 
 <div className="tier-grid tier-grid--wide">
   <div className="tier-card tier-card--table">
@@ -86,6 +86,7 @@ O `S5.1`, o `S5`, o `S5-br-sp` e o `S5-nano` têm os mesmos limites em todos os 
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>180</td><td>128k</td><td>10k</td></tr>
+        <tr><td>S5.1-br-sp</td><td>180</td><td>128k</td><td>10k</td></tr>
         <tr><td>S5</td><td>180</td><td>128k</td><td>10k</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Modelos da geração anterior</span></th></tr>
         <tr><td>Geração 4</td><td>180</td><td>128k</td><td>10k</td></tr>
@@ -105,6 +106,7 @@ O `S5.1`, o `S5`, o `S5-br-sp` e o `S5-nano` têm os mesmos limites em todos os 
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>3.000</td><td>2M</td><td>200k</td></tr>
+        <tr><td>S5.1-br-sp</td><td>3.000</td><td>2M</td><td>200k</td></tr>
         <tr><td>S5</td><td>3.000</td><td>2M</td><td>200k</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Modelos da geração anterior</span></th></tr>
         <tr><td>Geração 4</td><td>3.000</td><td>2M</td><td>200k</td></tr>
@@ -124,6 +126,7 @@ O `S5.1`, o `S5`, o `S5-br-sp` e o `S5-nano` têm os mesmos limites em todos os 
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>4.500</td><td>4M</td><td>350k</td></tr>
+        <tr><td>S5.1-br-sp</td><td>4.500</td><td>4M</td><td>350k</td></tr>
         <tr><td>S5</td><td>4.500</td><td>4M</td><td>350k</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Modelos da geração anterior</span></th></tr>
         <tr><td>Geração 4</td><td>4.500</td><td>4M</td><td>350k</td></tr>
@@ -143,6 +146,7 @@ O `S5.1`, o `S5`, o `S5-br-sp` e o `S5-nano` têm os mesmos limites em todos os 
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>6.000</td><td>6M</td><td>500k</td></tr>
+        <tr><td>S5.1-br-sp</td><td>6.000</td><td>6M</td><td>500k</td></tr>
         <tr><td>S5</td><td>6.000</td><td>6M</td><td>500k</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Modelos da geração anterior</span></th></tr>
         <tr><td>Geração 4</td><td>6.000</td><td>6M</td><td>500k</td></tr>
@@ -162,6 +166,7 @@ O `S5.1`, o `S5`, o `S5-br-sp` e o `S5-nano` têm os mesmos limites em todos os 
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>15.000</td><td>10M</td><td>1M</td></tr>
+        <tr><td>S5.1-br-sp</td><td>15.000</td><td>10M</td><td>1M</td></tr>
         <tr><td>S5</td><td>15.000</td><td>10M</td><td>1M</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Modelos da geração anterior</span></th></tr>
         <tr><td>Geração 4</td><td>15.000</td><td>10M</td><td>1M</td></tr>
@@ -181,6 +186,7 @@ O `S5.1`, o `S5`, o `S5-br-sp` e o `S5-nano` têm os mesmos limites em todos os 
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>30.000</td><td>20M</td><td>2M</td></tr>
+        <tr><td>S5.1-br-sp</td><td>30.000</td><td>20M</td><td>2M</td></tr>
         <tr><td>S5</td><td>30.000</td><td>20M</td><td>2M</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Modelos da geração anterior</span></th></tr>
         <tr><td>Geração 4</td><td>30.000</td><td>20M</td><td>2M</td></tr>

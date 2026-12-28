@@ -49,19 +49,19 @@ The cache discount (90% for the S5 family and 75% for other models) applies only
 
 ## BR-SP models
 
-BR-SP models perform inference and processing entirely (100%) within Brazilian territory, priced 30% above the corresponding model. For S5, use `S5-br-sp` in the API.
+Set `model` to `S5.1-br-sp` or `S5-br-sp`. Both versions have the same standard, cached input and off-peak rates. Only `S5-br-sp` supports Flex and Batch.
 
-| | **S5 BR-SP** |
-|---|---|
-| **Input** | R$ 0.65 |
-| **Output** | R$ 3.25 |
-| **Cached input ¹** | R$ 0.065 |
-| **Off-peak input ²** | R$ 0.455 |
-| **Off-peak output ²** | R$ 2.275 |
-| **Flex input ³** | R$ 0.325 |
-| **Flex output ³** | R$ 1.625 |
-| **Batch API input** | R$ 0.325 |
-| **Batch API output** | R$ 1.625 |
+| | **S5.1 BR-SP** | **S5 BR-SP** |
+|---|---|---|
+| **Input** | R$ 0.65 | R$ 0.65 |
+| **Output** | R$ 3.25 | R$ 3.25 |
+| **Cached input ¹** | R$ 0.065 | R$ 0.065 |
+| **Off-peak input ²** | R$ 0.455 | R$ 0.455 |
+| **Off-peak output ²** | R$ 2.275 | R$ 2.275 |
+| **Flex input ³** | — | R$ 0.325 |
+| **Flex output ³** | — | R$ 1.625 |
+| **Batch API input** | — | R$ 0.325 |
+| **Batch API output** | — | R$ 1.625 |
 
 ### Previous-generation models {#previous-generation-br-sp}
 

@@ -72,7 +72,7 @@ Your tier is determined by your total credit purchases. As soon as payment is co
 
 ## Limits per tier
 
-`S5.1`, `S5`, `S5-br-sp`, and `S5-nano` have the same limits in every tier (each model with its own quota).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` have the same limits in every tier (each model with its own quota).
 
 <div className="tier-grid tier-grid--wide">
   <div className="tier-card tier-card--table">
@@ -86,6 +86,7 @@ Your tier is determined by your total credit purchases. As soon as payment is co
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>180</td><td>128k</td><td>10k</td></tr>
+        <tr><td>S5.1-br-sp</td><td>180</td><td>128k</td><td>10k</td></tr>
         <tr><td>S5</td><td>180</td><td>128k</td><td>10k</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>180</td><td>128k</td><td>10k</td></tr>
@@ -105,6 +106,7 @@ Your tier is determined by your total credit purchases. As soon as payment is co
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>3,000</td><td>2M</td><td>200k</td></tr>
+        <tr><td>S5.1-br-sp</td><td>3,000</td><td>2M</td><td>200k</td></tr>
         <tr><td>S5</td><td>3,000</td><td>2M</td><td>200k</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>3,000</td><td>2M</td><td>200k</td></tr>
@@ -124,6 +126,7 @@ Your tier is determined by your total credit purchases. As soon as payment is co
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>4,500</td><td>4M</td><td>350k</td></tr>
+        <tr><td>S5.1-br-sp</td><td>4,500</td><td>4M</td><td>350k</td></tr>
         <tr><td>S5</td><td>4,500</td><td>4M</td><td>350k</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>4,500</td><td>4M</td><td>350k</td></tr>
@@ -143,6 +146,7 @@ Your tier is determined by your total credit purchases. As soon as payment is co
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>6,000</td><td>6M</td><td>500k</td></tr>
+        <tr><td>S5.1-br-sp</td><td>6,000</td><td>6M</td><td>500k</td></tr>
         <tr><td>S5</td><td>6,000</td><td>6M</td><td>500k</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>6,000</td><td>6M</td><td>500k</td></tr>
@@ -162,6 +166,7 @@ Your tier is determined by your total credit purchases. As soon as payment is co
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>15,000</td><td>10M</td><td>1M</td></tr>
+        <tr><td>S5.1-br-sp</td><td>15,000</td><td>10M</td><td>1M</td></tr>
         <tr><td>S5</td><td>15,000</td><td>10M</td><td>1M</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>15,000</td><td>10M</td><td>1M</td></tr>
@@ -181,6 +186,7 @@ Your tier is determined by your total credit purchases. As soon as payment is co
       </thead>
       <tbody>
         <tr><td>S5.1</td><td>30,000</td><td>20M</td><td>2M</td></tr>
+        <tr><td>S5.1-br-sp</td><td>30,000</td><td>20M</td><td>2M</td></tr>
         <tr><td>S5</td><td>30,000</td><td>20M</td><td>2M</td></tr>
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>30,000</td><td>20M</td><td>2M</td></tr>

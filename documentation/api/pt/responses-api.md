@@ -23,7 +23,7 @@ Envia uma pergunta ao modelo e recebe uma resposta. Suporta texto simples, conve
 
 ---
 ### model `string` <sup class="sup-obrigatorio">Obrigatório</sup>
-Modelo a ser usado (ex: `S5.1`).
+Identificador do modelo, como `S5.1` ou `S5.1-br-sp`.
 
 ---
 ### input `string ou array` <sup class="sup-obrigatorio">Obrigatório</sup>
@@ -100,7 +100,7 @@ Instruções de sistema que definem o comportamento do modelo (ex: "Responda sem
 
 ---
 ### temperature `float ou null` <sup class="sup-opcional">Opcional</sup>
-`S5.1`, `S5`, `S5-br-sp` e `S5-nano` aceitam valores de `temperature` de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado (`reasoning={"effort": "none"}`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam valores de `temperature` de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado (`reasoning={"effort": "none"}`).
 
 Em alguns modelos anteriores, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
 

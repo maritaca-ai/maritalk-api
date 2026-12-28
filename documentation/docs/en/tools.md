@@ -14,9 +14,9 @@ S5.1 supports web search, code execution, Data Ocean, and image generation. The 
 | Tool | Flag | Models | What it does |
 |---|---|---|---|
 | **Web search** | `web_search` | All models | Searches the web and reads pages to answer with up-to-date information and sources. |
-| **Code execution** | `code_execution` | `S5.1`, `S5`, `S5-br-sp`, and `S5-nano` | Runs Python/Bash in a sandbox to compute, analyze data, and generate files (charts, documents). |
-| **Data Ocean** | `data_ocean` | `S5.1`, `S5`, `S5-br-sp`, and `S5-nano` | Queries dozens of official Brazilian databases — population, companies, health, climate, public safety, economy, elections, and more — to answer with real figures and sources. |
-| **[Image generation](image-generation.md)** | `image_generation` | `S5.1`, `S5`, `S5-br-sp`, and `S5-nano` | Creates images from text and edits or combines images sent in the request. |
+| **Code execution** | `code_execution` | `S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` | Runs Python/Bash in a sandbox to compute, analyze data, and generate files (charts, documents). |
+| **Data Ocean** | `data_ocean` | `S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` | Queries dozens of official Brazilian databases — population, companies, health, climate, public safety, economy, elections, and more — to answer with real figures and sources. |
+| **[Image generation](image-generation.md)** | `image_generation` | `S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` | Creates images from text and edits or combines images sent in the request. |
 
 :::info Data Ocean turns on the other tools automatically
 Enabling `data_ocean` also turns on **web search** (`web_search`) and **code execution** (`code_execution`) automatically. Data Ocean answers typically cross official data with web search and calculations. As a result, `data_ocean: true` can incur charges for **Data Ocean + web search + code execution** in the same request (see [Pricing](precos.md#built-in-tools)).

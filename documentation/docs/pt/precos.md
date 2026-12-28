@@ -49,19 +49,19 @@ O desconto de cache (90% na família S5 e 75% nos demais modelos) se aplica apen
 
 ## Modelos BR-SP
 
-Os modelos BR-SP têm inferência e processamento realizados 100% em território nacional, com os mesmos preços do modelo correspondente acrescidos de 30%. Para o S5, use `S5-br-sp` na API.
+Use `S5.1-br-sp` ou `S5-br-sp` no campo `model`. As duas versões têm as mesmas tarifas padrão, de cache e noturnas. Apenas o `S5-br-sp` aceita Flex e Batch.
 
-| | **S5 BR-SP** |
-|---|---|
-| **Input** | R$ 0,65 |
-| **Output** | R$ 3,25 |
-| **Input em cache ¹** | R$ 0,065 |
-| **Input noturno ²** | R$ 0,455 |
-| **Output noturno ²** | R$ 2,275 |
-| **Input Flex ³** | R$ 0,325 |
-| **Output Flex ³** | R$ 1,625 |
-| **Input Batch API** | R$ 0,325 |
-| **Output Batch API** | R$ 1,625 |
+| | **S5.1 BR-SP** | **S5 BR-SP** |
+|---|---|---|
+| **Input** | R$ 0,65 | R$ 0,65 |
+| **Output** | R$ 3,25 | R$ 3,25 |
+| **Input em cache ¹** | R$ 0,065 | R$ 0,065 |
+| **Input noturno ²** | R$ 0,455 | R$ 0,455 |
+| **Output noturno ²** | R$ 2,275 | R$ 2,275 |
+| **Input Flex ³** | — | R$ 0,325 |
+| **Output Flex ³** | — | R$ 1,625 |
+| **Input Batch API** | — | R$ 0,325 |
+| **Output Batch API** | — | R$ 1,625 |
 
 ### Modelos da geração anterior {#previous-generation-br-sp}
 

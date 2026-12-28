@@ -24,7 +24,7 @@ This endpoint calls the model to generate responses based on specified inputs. B
 
 ---
 ### model `string` <sup class="sup-obrigatorio">Required</sup>
-ID of the model that will generate the response, such as `S5.1` or `S5-nano`.
+ID of the model that will generate the response, such as `S5.1`, `S5.1-br-sp`, or `S5-nano`.
 
 ---
 ### messages `array` <sup class="sup-obrigatorio">Required</sup>
@@ -83,7 +83,7 @@ Default is `0`. Range is from -2.0 to 2.0. Positive values penalize tokens based
 
 ---
 ### max_tokens `int or null` <sup class="sup-opcional">Optional</sup>
-Sets the maximum number of output tokens per response. You can also use `max_completion_tokens`. S5.1 allows up to **131,072** tokens, including reasoning and the final answer. The input and the requested output limit must fit within the 1,000,000-token context window. S5 still allows up to 65,536 output tokens.
+Sets the maximum number of output tokens per response. You can also use `max_completion_tokens`. `S5.1` and `S5.1-br-sp` allow up to **131,072** tokens, including reasoning and the final answer. The input and the requested output limit must fit within the 1,000,000-token context window. S5 still allows up to 65,536 output tokens.
 
 ---
 ### n `int or null` <sup class="sup-opcional">Optional</sup>
@@ -108,7 +108,7 @@ Options to control streaming behavior, used only if stream=True. Available optio
 
 ---
 ### temperature `float or null` <sup class="sup-opcional">Optional</sup>
-`S5.1`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled (`reasoning_effort="none"`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled (`reasoning_effort="none"`).
 
 Some earlier models use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
 

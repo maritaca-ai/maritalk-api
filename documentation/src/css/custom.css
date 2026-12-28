@@ -563,7 +563,7 @@ i {
 
 .tier-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 14px;
   margin: 18px 0 8px;
 }
@@ -604,12 +604,14 @@ i {
   font-size: 0.95em;
 }
 
-.tier-grid--wide .tier-card {
-  min-width: 260px;
+.tier-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
 }
 
-.tier-grid--wide {
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+@media (max-width: 480px) {
+  .theme-doc-markdown .tier-table :is(th, td) {
+    padding: 8px 4px;
+  }
 }
 
 .tier-table {

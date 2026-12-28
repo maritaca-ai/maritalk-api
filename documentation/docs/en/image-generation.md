@@ -7,7 +7,7 @@ title: Image generation
 
 Image generation is a [built-in tool](tools.md): the model **creates images from text and edits or combines images you send in the same request**. Like the other built-in tools, it runs on the server as an agentic flow. The model decides when to generate, writes the image prompt, and returns its final answer together with the finished images.
 
-Available on the models with built-in tools: **`S5.1`**, **`S5`**, and **`S5-nano`**. Images are returned as 1024×1024 JPEG.
+Available on the models with built-in tools: **`S5.1`**, **`S5.1-br-sp`**, **`S5`**, **`S5-br-sp`**, and **`S5-nano`**. Images are returned as 1024×1024 JPEG.
 
 ## Generating an image
 

@@ -23,7 +23,7 @@ Sends a question to the model and receives a response. Supports plain text, mult
 
 ---
 ### model `string` <sup class="sup-obrigatorio">Required</sup>
-Model to use (e.g., `S5.1`).
+Model ID, such as `S5.1` or `S5.1-br-sp`.
 
 ---
 ### input `string or array` <sup class="sup-obrigatorio">Required</sup>
@@ -100,7 +100,7 @@ System instructions that define the model's behavior (e.g., "Always respond in P
 
 ---
 ### temperature `float or null` <sup class="sup-opcional">Optional</sup>
-`S5.1`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled (`reasoning={"effort": "none"}`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled (`reasoning={"effort": "none"}`).
 
 Some earlier models use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
 

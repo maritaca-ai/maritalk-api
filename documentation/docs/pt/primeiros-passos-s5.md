@@ -16,10 +16,11 @@ O S5.1 e o S5 têm os mesmos preços e limites por minuto em tempo real. As cota
 | Nome na API | Para quê | Preço |
 |---|---|---|
 | `S5.1` | Chamadas em tempo real com até 131.072 tokens de saída. | R$ 0,50 (entrada) e R$ 2,50 (saída) por 1M de tokens |
+| `S5.1-br-sp` | Versão BR-SP do S5.1 para chamadas em tempo real. | R$ 0,65 (entrada) e R$ 3,25 (saída) por 1M de tokens |
 | `S5` | Até 65.536 tokens de saída. Também aceita Batch e Flex. | R$ 0,50 (entrada) e R$ 2,50 (saída) por 1M de tokens na tarifa padrão |
 | `S5-br-sp` | O mesmo S5, com inferência 100% no Brasil. | 30% acima do `S5` |
 
-Os nomes também são aceitos em minúsculas (`s5.1`, `s5`, `s5-br-sp`). Detalhes em [Modelos](modelos), [Preços](precos) e [Rate Limits](rate-limits).
+Os nomes também são aceitos em minúsculas (`s5.1`, `s5.1-br-sp`, `s5`, `s5-br-sp`). Detalhes em [Modelos](modelos), [Preços](precos) e [Rate Limits](rate-limits).
 
 ## 1. Crie uma chave de API
 

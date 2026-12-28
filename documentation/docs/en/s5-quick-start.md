@@ -16,10 +16,11 @@ S5.1 and S5 have the same real-time prices and per-minute limits. Their quotas a
 | API name | Use it for | Price |
 |---|---|---|
 | `S5.1` | Real-time requests with up to 131,072 output tokens. | R$ 0.50 (input) and R$ 2.50 (output) per 1M tokens |
+| `S5.1-br-sp` | BR-SP version of S5.1 for real-time requests. | R$ 0.65 (input) and R$ 3.25 (output) per 1M tokens |
 | `S5` | Up to 65,536 output tokens. Also supports Batch and Flex. | R$ 0.50 (input) and R$ 2.50 (output) per 1M tokens at standard rates |
 | `S5-br-sp` | The same S5, with inference 100% in Brazil. | 30% above `S5` |
 
-Lowercase names are also accepted (`s5.1`, `s5`, `s5-br-sp`). Details in [Models](models), [Pricing](precos) and [Rate Limits](rate-limits).
+Lowercase names are also accepted (`s5.1`, `s5.1-br-sp`, `s5`, `s5-br-sp`). Details in [Models](models), [Pricing](precos) and [Rate Limits](rate-limits).
 
 ## 1. Create an API key
 
