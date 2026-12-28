@@ -90,9 +90,6 @@ Your tier is determined by your total credit purchases. As soon as payment is co
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>180</td><td>128k</td><td>10k</td></tr>
         <tr><td>Generation 4, compact</td><td>180</td><td>128k</td><td>10k</td></tr>
-        <tr><td>Generation 3</td><td>180</td><td>128k</td><td>10k</td></tr>
-        <tr><td>Generation 3.1</td><td>180</td><td>128k</td><td>10k</td></tr>
-        <tr><td>Generation 3, compact</td><td>180</td><td>128k</td><td>10k</td></tr>
       </tbody>
     </table>
   </div>
@@ -112,9 +109,6 @@ Your tier is determined by your total credit purchases. As soon as payment is co
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>3,000</td><td>2M</td><td>200k</td></tr>
         <tr><td>Generation 4, compact</td><td>3,000</td><td>2M</td><td>200k</td></tr>
-        <tr><td>Generation 3</td><td>3,000</td><td>2M</td><td>200k</td></tr>
-        <tr><td>Generation 3.1</td><td>3,000</td><td>2M</td><td>200k</td></tr>
-        <tr><td>Generation 3, compact</td><td>3,000</td><td>2M</td><td>200k</td></tr>
       </tbody>
     </table>
   </div>
@@ -134,9 +128,6 @@ Your tier is determined by your total credit purchases. As soon as payment is co
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>4,500</td><td>4M</td><td>350k</td></tr>
         <tr><td>Generation 4, compact</td><td>6,000</td><td>4M</td><td>400k</td></tr>
-        <tr><td>Generation 3</td><td>4,500</td><td>4M</td><td>350k</td></tr>
-        <tr><td>Generation 3.1</td><td>4,500</td><td>4M</td><td>350k</td></tr>
-        <tr><td>Generation 3, compact</td><td>6,000</td><td>4M</td><td>400k</td></tr>
       </tbody>
     </table>
   </div>
@@ -156,9 +147,6 @@ Your tier is determined by your total credit purchases. As soon as payment is co
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>6,000</td><td>6M</td><td>500k</td></tr>
         <tr><td>Generation 4, compact</td><td>15,000</td><td>20M</td><td>800k</td></tr>
-        <tr><td>Generation 3</td><td>6,000</td><td>6M</td><td>500k</td></tr>
-        <tr><td>Generation 3.1</td><td>6,000</td><td>6M</td><td>500k</td></tr>
-        <tr><td>Generation 3, compact</td><td>15,000</td><td>20M</td><td>800k</td></tr>
       </tbody>
     </table>
   </div>
@@ -178,9 +166,6 @@ Your tier is determined by your total credit purchases. As soon as payment is co
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>15,000</td><td>10M</td><td>1M</td></tr>
         <tr><td>Generation 4, compact</td><td>30,000</td><td>50M</td><td>2M</td></tr>
-        <tr><td>Generation 3</td><td>15,000</td><td>10M</td><td>1M</td></tr>
-        <tr><td>Generation 3.1</td><td>15,000</td><td>10M</td><td>1M</td></tr>
-        <tr><td>Generation 3, compact</td><td>30,000</td><td>50M</td><td>2M</td></tr>
       </tbody>
     </table>
   </div>
@@ -200,9 +185,6 @@ Your tier is determined by your total credit purchases. As soon as payment is co
         <tr className="model-generation-divider"><th colSpan={4}><span className="model-generation-label">Previous-generation models</span></th></tr>
         <tr><td>Generation 4</td><td>30,000</td><td>20M</td><td>2M</td></tr>
         <tr><td>Generation 4, compact</td><td>90,000</td><td>100M</td><td>10M</td></tr>
-        <tr><td>Generation 3</td><td>30,000</td><td>20M</td><td>2M</td></tr>
-        <tr><td>Generation 3.1</td><td>30,000</td><td>20M</td><td>2M</td></tr>
-        <tr><td>Generation 3, compact</td><td>90,000</td><td>100M</td><td>10M</td></tr>
       </tbody>
     </table>
   </div>

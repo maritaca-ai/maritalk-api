@@ -52,7 +52,11 @@ for (const lang of ['pt', 'en']) {
     assert.equal(tables.length, 6);
     const rpm = [180, 3000, 4500, 6000, 15000, 30000];
     tables.forEach((table, i) => {
-      const [, s51, s5] = tableRows(table);
+      const rows = tableRows(table);
+      for (const [model] of rows) {
+        assert.doesNotMatch(model, /^(?:Geração|Generation|Sabi[aá](?:zinho)?)[ -]3\b/i, `Tier ${i}: ${model}`);
+      }
+      const [, s51, s5] = rows;
       assert.equal(s51[0], 'S5.1');
       assert.equal(s5[0], 'S5');
       assert.deepEqual(s51.slice(1), s5.slice(1));
