@@ -17,6 +17,8 @@ Na API, informe `S5.1` no campo `model`. O modelo aceita até **131.072 tokens d
 
 O S5.1 tem os mesmos [preços](precos) e [limites por minuto](rate-limits) do S5 nas chamadas em tempo real. Cada modelo tem sua própria cota. Para Batch ou Flex, use o `S5`.
 
+[Resultados do S5.1 nos 16 benchmarks e instruções de reprodução](https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5.1)
+
 ### <span className="inline-title"><span className="geo-icon geo-icon-model geo-icon-small" aria-hidden="true"></span><span>S5.1 BR-SP</span></span>
 
 Para usar a versão BR-SP, envie `S5.1-br-sp` no campo `model`. Ela mantém a janela de 1.000.000 de tokens e o limite de 131.072 tokens de saída do S5.1. As [tarifas](precos) são as mesmas do S5 BR-SP para chamadas em tempo real. Batch e Flex não estão disponíveis.

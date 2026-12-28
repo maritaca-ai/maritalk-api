@@ -17,6 +17,8 @@ Set `model` to `S5.1` in the API request. The model supports up to **131,072 out
 
 S5.1 has the same [prices](precos) and [per-minute limits](rate-limits) as S5 for real-time requests. Each model has its own quota. For Batch or Flex, use `S5`.
 
+[S5.1 results on 16 benchmarks and reproduction instructions](https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5.1)
+
 ### <span className="inline-title"><span className="geo-icon geo-icon-model geo-icon-small" aria-hidden="true"></span><span>S5.1 BR-SP</span></span>
 
 Set `model` to `S5.1-br-sp` to use the BR-SP version. It has the same 1,000,000-token context window and 131,072-token output limit as S5.1. Real-time [rates](precos) match S5 BR-SP. Batch and Flex are unavailable.

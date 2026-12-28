@@ -23,6 +23,7 @@ test('English and Portuguese model and chat pages document the S5.1 output budge
       const html = readFileSync(output(path), 'utf8');
       assert.ok(html.includes('S5.1') && html.includes(limit), path);
       if (path.startsWith('api/')) assert.ok(html.includes('max_completion_tokens'), path);
+      else assert.ok(html.includes('href="https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5.1"'), path);
     }
   }
 });
