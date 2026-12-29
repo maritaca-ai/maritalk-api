@@ -34,7 +34,7 @@ export MARITACA_API_KEY='your_key'
 
 The API is OpenAI-compatible. Point the `base_url` to Maritaca.
 
-The optional `temperature` parameter accepts values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
+The `temperature` parameter is optional. S5.1 accepts values from `0` to `2` and always uses `1` for generation.
 
 ```bash
 pip install openai
@@ -74,18 +74,16 @@ curl https://chat.maritaca.ai/api/chat/completions \
 
 ## 3. Tune the reasoning
 
-S5.1 thinks before answering. The `reasoning_effort` parameter controls how much: `none` (turns reasoning off, faster answers), `low` (or `minimal`), `medium` or `xhigh` (the default, also accepted as `high`). Only the final answer is returned; the reasoning stays internal.
+Use `reasoning_effort="low"` for faster answers or `reasoning_effort="xhigh"` for tasks with several steps. If you omit the parameter, the API uses `xhigh`.
 
 ```python
 response = client.chat.completions.create(
     model="S5.1",
-    reasoning_effort="low",  # none, low, medium or xhigh
+    reasoning_effort="low",
     messages=[{"role": "user", "content": "Qual é o maior divisor comum de 84 e 120?"}],
 )
 print(response.choices[0].message.content)
 ```
-
-Use `none` or `low` for conversation and simple extraction, and keep the default for multi-step problems.
 
 ## 4. Stream the response
 

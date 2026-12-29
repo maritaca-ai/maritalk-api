@@ -37,6 +37,21 @@ function tableRows(table) {
 for (const lang of ['pt', 'en']) {
   const read = slug => readFileSync(output(lang + '/' + slug + '.html'), 'utf8');
   const pt = lang === 'pt';
+  test(lang + ' limits S5.1 reasoning to low and xhigh', () => {
+    const guide = read(pt ? 'raciocinio' : 'reasoning');
+    const levels = tableRows(guide.match(/<table>.*?<\/table>/s)[0]).slice(1);
+    assert.deepEqual(levels.map(row => row[0]), ['low', 'xhigh']);
+    for (const slug of ['completion', 'responses-api']) {
+      const reference = readFileSync(output('api/' + lang + '/' + slug + '.html'), 'utf8');
+      assert.match(reference.replace(/<[^>]+>/g, ''), /S5\.1-br-sp.{0,45}\blow\b.{0,8}\bxhigh\b/);
+    }
+    for (const page of [guide, read(pt ? 'primeiros-passos-s5' : 's5-quick-start'),
+      read('embeddings-rag'), read('responses-api'), read('precos')]) {
+      const code = page.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"');
+      assert.doesNotMatch(code, /(?:reasoning_effort=|"effort":\s*)"(?:medium|high|none|minimal|max)"/);
+    }
+  });
+
   test(lang + ' shows S5.1 pricing and only supported service tiers', () => {
     const [head, ...rows] = tableRows(read('precos').match(/<table>.*?<\/table>/s)[0]);
     assert.deepEqual(head.slice(1, 3), ['S5.1', 'S5']);

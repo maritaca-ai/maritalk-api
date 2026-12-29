@@ -111,7 +111,7 @@ client = OpenAI(
 response = client.chat.completions.create(
     model="S5.1",
     messages=[{"role": "user", "content": "What is 25 + 27?"}],
-    reasoning_effort="none",
+    reasoning_effort="low",
 )
 usage = response.usage
 cached = getattr(usage.prompt_tokens_details, "cached_tokens", 0) or 0

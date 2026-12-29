@@ -40,8 +40,7 @@ response = client.chat.completions.create(
         {"role": "system", "content": "Responda de forma concisa."},
         {"role": "user", "content": "Qual é a capital do Brasil?"},
     ],
-    reasoning_effort="none",
-    max_tokens=200,
+    reasoning_effort="low",
 )
 print(response.choices[0].message.content)
 ```
@@ -52,8 +51,7 @@ response = client.responses.create(
     model="S5.1",
     instructions="Responda de forma concisa.",
     input="Qual é a capital do Brasil?",
-    reasoning={"effort": "none"},
-    max_output_tokens=200,
+    reasoning={"effort": "low"},
 )
 print(response.output_text)
 ```
@@ -231,9 +229,9 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
 
 ## Raciocínio (S5)
 
-Nos modelos S5, o `output` começa com um item `reasoning`, com o raciocínio do modelo cifrado em `encrypted_content`, e a mensagem vem depois. No `S5-nano` (pesos abertos), o raciocínio vem em texto, em `content`, sem cifra. Leia a resposta com `response.output_text`. Para o modelo retomar o raciocínio entre chamadas (por exemplo, depois de uma chamada de função), use `previous_response_id` ou devolva os itens do `output` na entrada. O esforço é ajustado com `reasoning.effort` (em Chat Completions, `reasoning_effort`). No S5, `minimal` equivale a `low` e `high` equivale a `xhigh`. Se omitido, usa **`xhigh`**; `none` desliga o raciocínio.
+Nos modelos S5, o `output` começa com um item `reasoning`, com o raciocínio do modelo cifrado em `encrypted_content`, e a mensagem vem depois. No `S5-nano` (pesos abertos), o raciocínio vem em texto, em `content`, sem cifra. Leia a resposta com `response.output_text`. Para o modelo retomar o raciocínio entre chamadas (por exemplo, depois de uma chamada de função), use `previous_response_id` ou devolva os itens do `output` na entrada. O esforço é ajustado com `reasoning.effort` (em Chat Completions, `reasoning_effort`). O `S5.1` e o `S5.1-br-sp` aceitam apenas `low` e `xhigh`. O padrão na API é `xhigh`.
 
-`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam valores de `temperature` de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado. O campo `response.temperature` informa a temperatura usada na geração, inclusive em Flex e nos eventos de streaming.
+O `S5.1` e o `S5.1-br-sp` aceitam `temperature` de `0` a `2` e sempre usam `1` na geração. O `S5`, o `S5-br-sp` e o `S5-nano` aceitam o mesmo intervalo e usam `1` com raciocínio ou `0.7` com o raciocínio desativado. O campo `response.temperature` informa a temperatura usada na geração, inclusive nos eventos de streaming.
 
 ```python
 response = client.responses.create(

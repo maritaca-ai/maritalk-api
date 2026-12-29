@@ -24,7 +24,7 @@ client = OpenAI(
 
 response = client.responses.create(
     model="S5.1",
-    reasoning={"effort": "medium"},
+    reasoning={"effort": "low"},
     input="A train leaves Campinas at 8:00 at 80 km/h. Another leaves São Paulo, 90 km away, "
           "at 8:30 at 100 km/h, heading the opposite way. When do they meet?",
 )
@@ -38,22 +38,20 @@ When reasoning is enabled, the `reasoning` item comes before the message in `out
 
 ## Reasoning effort
 
-The `reasoning.effort` parameter controls how much the model thinks before answering.
+For `S5.1` and `S5.1-br-sp`, choose one of two values for `reasoning.effort`.
 
-| Value | Behavior |
+| Value | When to use it |
 |---|---|
-| `none` | Turns reasoning off. Faster, cheaper answers. |
-| `minimal`, `low` | Short reasoning. `minimal` is the same as `low`. |
-| `medium` | Balance between quality and cost. |
-| `high`, `xhigh`, `max` | Longer reasoning, for hard problems. `high` and `max` are the same as `xhigh`. |
+| `low` | For quick answers, such as extracting a fact from a document. |
+| `xhigh` | For tasks with several steps, such as debugging code. |
 
-Without `reasoning.effort`, the default is `xhigh`. Use `none` or `low` for chat and simple extraction, and keep the default for multi-step problems.
+The API uses `xhigh` if you omit the parameter or send `null`. Other values return HTTP 400. Chat defaults to **Baixo (recomendado)** (`low`). Select **Máximo** to use `xhigh`.
 
 The same control exists in the Chat Completions API through the `reasoning_effort` parameter (see [S5.1 quick start](s5-quick-start)).
 
 ## Temperature
 
-`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
+`S5.1` and `S5.1-br-sp` accept `temperature` from `0` to `2` and always use `1` for generation. `S5`, `S5-br-sp`, and `S5-nano` accept the same range and use `1` with reasoning enabled or `0.7` with reasoning disabled.
 
 ## How reasoning works
 
@@ -80,7 +78,7 @@ With reasoning enabled, S5.1 generates **reasoning tokens** before the answer. T
       "content": [{"type": "output_text", "text": "They meet at about 8:47.", "annotations": []}]
     }
   ],
-  "reasoning": {"effort": "medium", "summary": null, "context": "all_turns", "mode": "standard"},
+  "reasoning": {"effort": "low", "summary": null, "context": "all_turns", "mode": "standard"},
   "usage": {
     "input_tokens": 61,
     "output_tokens": 812,
@@ -289,5 +287,5 @@ Differences from S5:
 ## Tips
 
 - **Agentic flows:** always pass the `reasoning` items back (or use `previous_response_id`). Without them the model restarts its reasoning at every step and spends more tokens.
-- **Cost and latency:** start with `low` or `medium` and only raise the effort if quality is not enough.
+- **Cost and latency:** start with `low` and compare answer quality with `xhigh`.
 - **Instructions:** state the goal and the constraints; there is no need to ask it to "think step by step", the model already does.

@@ -15,6 +15,8 @@ Use S5.1 to analyze documents, write code, and combine multiple tool calls in on
 
 Set `model` to `S5.1` in the API request. The model supports up to **131,072 output tokens** within a **1,000,000-token context window**. Reasoning and the final answer share the output budget.
 
+Set `reasoning_effort` in Chat Completions or `reasoning.effort` in the Responses API to control reasoning. `S5.1` and `S5.1-br-sp` accept only `low` and `xhigh`. The API defaults to `xhigh`.
+
 S5.1 has the same [prices](precos) and [per-minute limits](rate-limits) as S5 for real-time requests. Each model has its own quota. For Batch or Flex, use `S5`.
 
 [S5.1 results on 16 benchmarks and reproduction instructions](https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5.1)
@@ -43,7 +45,7 @@ A compact version of S5, with **open weights** ([maritaca-ai/S5-nano on Hugging 
 
 **Use cases:** High-volume classification and information extraction, customer support and chat with fast responses, routing and triage in agentic flows, and simple tasks where cost and latency matter more than peak quality.
 
-`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
+`S5.1` and `S5.1-br-sp` accept `temperature` from `0` to `2` and always use `1` for generation. `S5`, `S5-br-sp`, and `S5-nano` accept the same range and use `1` with reasoning enabled or `0.7` with reasoning disabled.
 
 ## Previous-generation models {#previous-generation-models}
 
