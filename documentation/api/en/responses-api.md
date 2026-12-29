@@ -80,7 +80,7 @@ Reasoning configuration (S5 models). If `reasoning` or `reasoning.effort` is omi
 <details>
 <summary>Show properties</summary>
 
-- **effort** (string or null): How much the model thinks before answering: `none`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`. Default: `xhigh`. `minimal` is the same as `low`; `high` and `max` are the same as `xhigh`; `none` turns reasoning off.
+- **effort** (string or null) — `S5.1` and `S5.1-br-sp` accept `none`, `low`, and `xhigh`. Use `none` to disable reasoning. The API defaults to `xhigh`.
 - **summary** (string): Requests a readable summary of the reasoning in the `reasoning` item: `auto` (same as `detailed`), `concise` or `detailed`. Default: no summary.
 - **context** (string): Which turns' reasoning the model sees: `all_turns` (default, every previous turn passed back) or `current_turn` (only what was generated after the last user message).
 
@@ -100,7 +100,7 @@ System instructions that define the model's behavior (e.g., "Always respond in P
 
 ---
 ### temperature `float or null` <sup class="sup-opcional">Optional</sup>
-`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled (`reasoning={"effort": "none"}`).
+S5 family models accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
 
 Some earlier models use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
 

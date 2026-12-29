@@ -16,12 +16,12 @@ All prices are per million tokens processed. Billing considers both input and ou
 | **Cached input ¹** | R$ 0.05 | R$ 0.05 | R$ 0.01 |
 | **Off-peak input ²** | R$ 0.35 | R$ 0.35 | R$ 0.07 |
 | **Off-peak output ²** | R$ 1.75 | R$ 1.75 | R$ 0.42 |
-| **Flex input ³** | — | R$ 0.25 | R$ 0.05 |
-| **Flex output ³** | — | R$ 1.25 | R$ 0.30 |
+| **Flex input ³** | R$ 0.25 | R$ 0.25 | R$ 0.05 |
+| **Flex output ³** | R$ 1.25 | R$ 1.25 | R$ 0.30 |
 | **Batch API input** | — | R$ 0.25 | R$ 0.05 |
 | **Batch API output** | — | R$ 1.25 | R$ 0.30 |
 
-S5.1 supports real-time requests at the same standard, cached input and off-peak rates as S5. A dash indicates that a service tier is unavailable.
+S5.1 and S5 have the same standard, cached input, off-peak, and [Flex](flex-tier) rates. A dash indicates that a service tier is unavailable.
 
 ### Previous-generation models {#previous-generation-pricing}
 
@@ -111,7 +111,7 @@ client = OpenAI(
 response = client.chat.completions.create(
     model="S5.1",
     messages=[{"role": "user", "content": "What is 25 + 27?"}],
-    reasoning_effort="none",
+    reasoning_effort="low",
 )
 usage = response.usage
 cached = getattr(usage.prompt_tokens_details, "cached_tokens", 0) or 0

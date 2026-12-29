@@ -18,7 +18,7 @@ Use o S5.1 no [chat](https://chat.maritaca.ai/) ou integre o S5.1 e o S5-nano ao
 
 Use o **S5.1** para analisar documentos, escrever código e trabalhar com dados. Ele aceita até 131.072 tokens de saída e tem os mesmos preços e limites por minuto do **S5** nas chamadas em tempo real.
 
-Para Batch ou Flex, use o `S5`. Para a versão BR-SP de cada modelo, use `S5.1-br-sp` ou `S5-br-sp`.
+O `S5.1` e o `S5` aceitam [Flex](flex-tier). Para Batch, use o `S5`. Para a versão BR-SP de cada modelo, use `S5.1-br-sp` ou `S5-br-sp`.
 
 O **S5-nano** é a versão compacta, com [pesos abertos](https://huggingface.co/maritaca-ai/S5-nano), para tarefas simples em alto volume. Na API, use `S5-nano`.
 

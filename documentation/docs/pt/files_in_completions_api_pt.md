@@ -286,8 +286,7 @@ messages = [
 r = client.chat.completions.create(
     model="S5.1",
     messages=messages,
-    reasoning_effort="none",
-    max_tokens=30,
+    reasoning_effort="low",
     extra_body={
         "extraction_effort": "medium",
     },

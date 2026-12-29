@@ -7,7 +7,7 @@ title: Flex Tier
 
 O Flex Tier oferece **50% de desconto** em requisições síncronas (tempo real), sujeitas a disponibilidade de capacidade. Quando não há capacidade disponível imediata, a requisição entra em uma fila e aguarda por **até 5 minutos** antes de retornar o código HTTP `429`. Se a fila estiver cheia no momento da requisição, a API retorna `429` imediatamente.
 
-Para usar Flex, escolha `S5-nano`, `S5` ou `S5-br-sp`. O `S5.1` e o `S5.1-br-sp` aceitam apenas chamadas em tempo real na modalidade padrão.
+O Flex está disponível para `S5.1`, `S5`, `S5-nano` e `S5-br-sp`. O `S5.1` tem uma fila independente da do `S5`. A versão `S5.1-br-sp` aceita apenas a modalidade padrão.
 
 ## Como usar
 
@@ -22,7 +22,7 @@ client = openai.OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="S5-nano",
+    model="S5.1",
     messages=[
         {"role": "user", "content": "Qual a capital do Brasil?"},
     ],

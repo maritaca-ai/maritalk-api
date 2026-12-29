@@ -37,6 +37,21 @@ function tableRows(table) {
 for (const lang of ['pt', 'en']) {
   const read = slug => readFileSync(output(lang + '/' + slug + '.html'), 'utf8');
   const pt = lang === 'pt';
+  test(lang + ' documents none, low and xhigh for S5.1', () => {
+    const guide = read(pt ? 'raciocinio' : 'reasoning');
+    const levels = tableRows(guide.match(/<table>.*?<\/table>/s)[0]).slice(1);
+    assert.deepEqual(levels.map(row => row[0]), ['none', 'low', 'xhigh']);
+    for (const slug of ['completion', 'responses-api']) {
+      const reference = readFileSync(output('api/' + lang + '/' + slug + '.html'), 'utf8');
+      assert.match(reference.replace(/<[^>]+>/g, ''), /S5\.1-br-sp.{0,45}\bnone\b.{0,8}\blow\b.{0,8}\bxhigh\b/);
+    }
+    for (const page of [guide, read(pt ? 'primeiros-passos-s5' : 's5-quick-start'),
+      read('embeddings-rag'), read('responses-api'), read('precos')]) {
+      const code = page.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"');
+      assert.doesNotMatch(code, /(?:reasoning_effort=|"effort":\s*)"(?:medium|high|minimal|max)"/);
+    }
+  });
+
   test(lang + ' shows S5.1 pricing and only supported service tiers', () => {
     const [head, ...rows] = tableRows(read('precos').match(/<table>.*?<\/table>/s)[0]);
     assert.deepEqual(head.slice(1, 3), ['S5.1', 'S5']);
@@ -44,8 +59,11 @@ for (const lang of ['pt', 'en']) {
     assert.deepEqual(rows.slice(0, 5).map(r => r[1]), ['0.50', '2.50', '0.05', '0.35', '1.75']
       .map(price => 'R$ ' + (pt ? price.replace('.', ',') : price)));
     for (const [label, s51, s5] of rows) {
-      assert.equal(s51, /Flex|Batch/.test(label) ? '—' : s5, label);
+      assert.equal(s51, /Batch/.test(label) ? '—' : s5, label);
     }
+    assert.deepEqual(rows.slice(5, 7).map(r => r[1]), pt ? ['R$ 0,25', 'R$ 1,25'] : ['R$ 0.25', 'R$ 1.25']);
+    const example = read('flex-tier').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"');
+    assert.match(example, /model="S5\.1"[^]*?"service_tier": "flex"/);
   });
 
   test(lang + ' documents the S5.1 BR-SP identifier, limits and real-time rates', () => {

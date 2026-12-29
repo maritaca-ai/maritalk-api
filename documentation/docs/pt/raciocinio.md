@@ -24,7 +24,7 @@ client = OpenAI(
 
 response = client.responses.create(
     model="S5.1",
-    reasoning={"effort": "medium"},
+    reasoning={"effort": "low"},
     input="Um trem sai de Campinas às 8h a 80 km/h. Outro sai de São Paulo, a 90 km de distância, "
           "às 8h30 a 100 km/h, no sentido oposto. A que horas eles se cruzam?",
 )
@@ -38,22 +38,21 @@ Com o raciocínio ativado, o item `reasoning` aparece antes da mensagem em `outp
 
 ## Esforço de raciocínio
 
-O parâmetro `reasoning.effort` controla quanto o modelo pensa antes de responder.
+No `S5.1` e no `S5.1-br-sp`, escolha um dos três valores de `reasoning.effort`.
 
-| Valor | Comportamento |
+| Valor | Quando usar |
 |---|---|
-| `none` | Desliga o raciocínio. Respostas mais rápidas e baratas. |
-| `minimal`, `low` | Raciocínio curto. `minimal` equivale a `low`. |
-| `medium` | Equilíbrio entre qualidade e custo. |
-| `high`, `xhigh`, `max` | Raciocínio mais longo, para problemas difíceis. `high` e `max` equivalem a `xhigh`. |
+| `none` | Para responder diretamente, sem gerar tokens de raciocínio. |
+| `low` | Para respostas rápidas, como extrair um dado de um documento. |
+| `xhigh` | Para problemas com várias etapas, como investigar um erro no código. |
 
-Sem `reasoning.effort`, o padrão é `xhigh`. Use `none` ou `low` para conversas e extrações simples e deixe o padrão para problemas com várias etapas.
+A API usa `xhigh` quando você omite o parâmetro ou envia `null`. Outros valores retornam HTTP 400. No chat, o padrão é **Baixo (recomendado)** (`low`). Selecione **Sem raciocínio** para usar `none` ou **Máximo** para usar `xhigh`.
 
 O mesmo controle existe na Chat Completions API, pelo parâmetro `reasoning_effort` (veja [Primeiros passos com o S5.1](primeiros-passos-s5)).
 
 ## Temperatura
 
-`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam valores de `temperature` de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado.
+Os modelos da família S5 aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
 
 ## Como o raciocínio funciona
 
@@ -80,7 +79,7 @@ Com o raciocínio ativado, o S5.1 gera **tokens de raciocínio** antes da respos
       "content": [{"type": "output_text", "text": "Eles se cruzam por volta das 8h47.", "annotations": []}]
     }
   ],
-  "reasoning": {"effort": "medium", "summary": null, "context": "all_turns", "mode": "standard"},
+  "reasoning": {"effort": "low", "summary": null, "context": "all_turns", "mode": "standard"},
   "usage": {
     "input_tokens": 61,
     "output_tokens": 812,
@@ -289,5 +288,5 @@ Diferenças em relação ao S5:
 ## Dicas
 
 - **Fluxos agênticos:** devolva sempre os itens `reasoning` (ou use `previous_response_id`). Sem eles o modelo recomeça o raciocínio a cada etapa e gasta mais tokens.
-- **Custo e latência:** comece com `low` ou `medium` e só suba o esforço se a qualidade não bastar.
+- **Custo e latência:** comece com `low` e compare a qualidade das respostas com `xhigh`.
 - **Instruções:** diga o objetivo e as restrições; não é preciso pedir "pense passo a passo", o modelo já faz isso.

@@ -102,7 +102,7 @@ Configuração de raciocínio usada (modelos S5). Não contém o texto do racioc
 <details>
 <summary>Mostrar propriedades</summary>
 
-- **effort** (string): Esforço usado (`xhigh` quando não informado).
+- **effort** (string) — No `S5.1` e no `S5.1-br-sp`, o valor é `none` (sem raciocínio), `low` ou `xhigh` (padrão).
 - **summary** (string ou null): Tipo de resumo pedido (`auto` aparece como `detailed`).
 - **context** (string): `all_turns` ou `current_turn`.
 - **mode** (string): Sempre `"standard"`.
@@ -171,7 +171,7 @@ Instruções de sistema enviadas na requisição.
 
 ### temperature `float ou null`
 
-Temperatura usada na geração, inclusive no tier Flex. Por exemplo, se você enviar `temperature=0.5` ao S5, este campo retorna `1` com raciocínio ativado e `0.7` com raciocínio desativado.
+Temperatura usada na geração. O `S5.1` e o `S5.1-br-sp` retornam `0.7` com `none` e `1` com `low` ou `xhigh`.
 
 ---
 
@@ -267,8 +267,15 @@ Nos modelos S5, o item `reasoning` é o primeiro item de saída (`output_index` 
   "created_at": 1234567890,
   "status": "completed",
   "model": "S5.1",
-  "reasoning": {"effort": "none"},
+  "reasoning": {"effort": "low"},
   "output": [
+    {
+      "id": "rs_6f1c0d3e",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABp...",
+      "summary": []
+    },
     {
       "id": "msg-def456",
       "type": "message",
@@ -285,16 +292,16 @@ Nos modelos S5, o item `reasoning` é o primeiro item de saída (`output_index` 
   ],
   "usage": {
     "input_tokens": 12,
-    "output_tokens": 8,
-    "total_tokens": 20,
+    "output_tokens": 24,
+    "total_tokens": 36,
     "input_tokens_details": {
       "cached_tokens": 0
     },
     "output_tokens_details": {
-      "reasoning_tokens": 0
+      "reasoning_tokens": 16
     }
   },
-  "temperature": 0.7,
+  "temperature": 1,
   "top_p": 0.95,
   "max_output_tokens": null,
   "instructions": null,
@@ -359,8 +366,15 @@ Nos modelos S5, o item `reasoning` é o primeiro item de saída (`output_index` 
   "created_at": 1234567890,
   "status": "completed",
   "model": "S5.1",
-  "reasoning": {"effort": "none"},
+  "reasoning": {"effort": "low"},
   "output": [
+    {
+      "id": "rs_6f1c0d3e",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABp...",
+      "summary": []
+    },
     {
       "id": "fc-abc123",
       "type": "function_call",
@@ -372,8 +386,9 @@ Nos modelos S5, o item `reasoning` é o primeiro item de saída (`output_index` 
   ],
   "usage": {
     "input_tokens": 25,
-    "output_tokens": 15,
-    "total_tokens": 40
+    "output_tokens": 31,
+    "total_tokens": 56,
+    "output_tokens_details": {"reasoning_tokens": 16}
   }
 }
 ```

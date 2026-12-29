@@ -15,7 +15,9 @@ Use o S5.1 para analisar documentos, programar e combinar várias chamadas de fe
 
 Na API, informe `S5.1` no campo `model`. O modelo aceita até **131.072 tokens de saída** em uma janela de **1.000.000 de tokens**. O raciocínio e a resposta final compartilham o limite de saída.
 
-O S5.1 tem os mesmos [preços](precos) e [limites por minuto](rate-limits) do S5 nas chamadas em tempo real. Cada modelo tem sua própria cota. Para Batch ou Flex, use o `S5`.
+Para ajustar o raciocínio, use `reasoning_effort` em Chat Completions ou `reasoning.effort` na Responses API. O `S5.1` e o `S5.1-br-sp` aceitam `none`, `low` e `xhigh`. Use `none` para desativar o raciocínio. O padrão na API é `xhigh`.
+
+O S5.1 tem os mesmos [preços](precos) e [limites por minuto](rate-limits) do S5 nas chamadas em tempo real. Cada modelo tem sua própria cota. O `S5.1` e o `S5` aceitam [Flex](flex-tier). Para Batch, use o `S5`.
 
 [Resultados do S5.1 nos 16 benchmarks e instruções de reprodução](https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5.1)
 
@@ -43,7 +45,7 @@ Versão compacta do S5, com **pesos abertos** ([maritaca-ai/S5-nano no Hugging F
 
 **Exemplos de uso:** Classificação e extração de informações em alto volume, atendimento e conversas com respostas rápidas, roteamento e triagem em fluxos agênticos, e tarefas simples em que custo e latência importam mais que o máximo de qualidade.
 
-`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam valores de `temperature` de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado.
+Os modelos da família S5 aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
 
 ## Modelos da geração anterior {#previous-generation-models}
 

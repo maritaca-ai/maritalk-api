@@ -92,7 +92,7 @@ llm = ChatOpenAI(
     model="S5.1",
     base_url="https://chat.maritaca.ai/api",
     api_key=os.environ["MARITACA_API_KEY"],
-    reasoning_effort="none",
+    reasoning_effort="low",
 )
 answer = llm.invoke([
     ("system", "Responda em uma frase com base apenas nos trechos do edital. "

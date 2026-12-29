@@ -15,7 +15,7 @@ O S5.1 e o S5 têm os mesmos preços e limites por minuto em tempo real. As cota
 
 | Nome na API | Para quê | Preço |
 |---|---|---|
-| `S5.1` | Chamadas em tempo real com até 131.072 tokens de saída. | R$ 0,50 (entrada) e R$ 2,50 (saída) por 1M de tokens |
+| `S5.1` | Até 131.072 tokens de saída. Aceita [Flex](flex-tier). | R$ 0,50 (entrada) e R$ 2,50 (saída) por 1M de tokens na tarifa padrão |
 | `S5.1-br-sp` | Versão BR-SP do S5.1 para chamadas em tempo real. | R$ 0,65 (entrada) e R$ 3,25 (saída) por 1M de tokens |
 | `S5` | Até 65.536 tokens de saída. Também aceita Batch e Flex. | R$ 0,50 (entrada) e R$ 2,50 (saída) por 1M de tokens na tarifa padrão |
 | `S5-br-sp` | O mesmo S5, com inferência 100% no Brasil. | 30% acima do `S5` |
@@ -34,7 +34,7 @@ export MARITACA_API_KEY='sua_chave'
 
 A API é compatível com a da OpenAI. Basta apontar a `base_url` para a Maritaca.
 
-O parâmetro `temperature` é opcional e aceita valores de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado.
+O parâmetro `temperature` é opcional. O S5.1 aceita valores de `0` a `2` e usa `0.7` com `none` ou `1` com `low` e `xhigh`.
 
 ```bash
 pip install openai
@@ -74,18 +74,16 @@ curl https://chat.maritaca.ai/api/chat/completions \
 
 ## 3. Ajuste o raciocínio
 
-O S5.1 pensa antes de responder. O parâmetro `reasoning_effort` controla quanto: `none` (desliga o raciocínio, respostas mais rápidas), `low` (ou `minimal`), `medium` ou `xhigh` (o padrão, também aceito como `high`). Só a resposta final é devolvida; o raciocínio fica interno.
+Use `reasoning_effort="none"` para desativar o raciocínio, `reasoning_effort="low"` para respostas rápidas ou `reasoning_effort="xhigh"` para tarefas com várias etapas. Se você omitir o parâmetro, a API usará `xhigh`.
 
 ```python
 response = client.chat.completions.create(
     model="S5.1",
-    reasoning_effort="low",  # none, low, medium ou xhigh
+    reasoning_effort="low",
     messages=[{"role": "user", "content": "Qual é o maior divisor comum de 84 e 120?"}],
 )
 print(response.choices[0].message.content)
 ```
-
-Use `none` ou `low` para conversas e extração simples, e deixe o padrão para problemas com várias etapas.
 
 ## 4. Receba a resposta em streaming
 
