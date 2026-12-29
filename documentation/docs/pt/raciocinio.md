@@ -38,20 +38,21 @@ Com o raciocínio ativado, o item `reasoning` aparece antes da mensagem em `outp
 
 ## Esforço de raciocínio
 
-No `S5.1` e no `S5.1-br-sp`, escolha um dos dois níveis de `reasoning.effort`.
+No `S5.1` e no `S5.1-br-sp`, escolha um dos três valores de `reasoning.effort`.
 
 | Valor | Quando usar |
 |---|---|
+| `none` | Para responder diretamente, sem gerar tokens de raciocínio. |
 | `low` | Para respostas rápidas, como extrair um dado de um documento. |
 | `xhigh` | Para problemas com várias etapas, como investigar um erro no código. |
 
-A API usa `xhigh` quando você omite o parâmetro ou envia `null`. Outros valores retornam HTTP 400. No chat, o padrão é **Baixo (recomendado)** (`low`). Selecione **Máximo** para usar `xhigh`.
+A API usa `xhigh` quando você omite o parâmetro ou envia `null`. Outros valores retornam HTTP 400. No chat, o padrão é **Baixo (recomendado)** (`low`). Selecione **Sem raciocínio** para usar `none` ou **Máximo** para usar `xhigh`.
 
 O mesmo controle existe na Chat Completions API, pelo parâmetro `reasoning_effort` (veja [Primeiros passos com o S5.1](primeiros-passos-s5)).
 
 ## Temperatura
 
-O `S5.1` e o `S5.1-br-sp` aceitam `temperature` de `0` a `2` e sempre usam `1` na geração. O `S5`, o `S5-br-sp` e o `S5-nano` aceitam o mesmo intervalo e usam `1` com raciocínio ou `0.7` com o raciocínio desativado.
+Os modelos da família S5 aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
 
 ## Como o raciocínio funciona
 

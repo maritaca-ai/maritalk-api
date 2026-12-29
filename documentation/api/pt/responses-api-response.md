@@ -102,7 +102,7 @@ Configuração de raciocínio usada (modelos S5). Não contém o texto do racioc
 <details>
 <summary>Mostrar propriedades</summary>
 
-- **effort** (string) — No `S5.1` e no `S5.1-br-sp`, o valor é `low` ou `xhigh` (padrão).
+- **effort** (string) — No `S5.1` e no `S5.1-br-sp`, o valor é `none` (sem raciocínio), `low` ou `xhigh` (padrão).
 - **summary** (string ou null): Tipo de resumo pedido (`auto` aparece como `detailed`).
 - **context** (string): `all_turns` ou `current_turn`.
 - **mode** (string): Sempre `"standard"`.
@@ -171,7 +171,7 @@ Instruções de sistema enviadas na requisição.
 
 ### temperature `float ou null`
 
-Temperatura usada na geração. O `S5.1` e o `S5.1-br-sp` retornam `1` nos dois níveis de raciocínio.
+Temperatura usada na geração. O `S5.1` e o `S5.1-br-sp` retornam `0.7` com `none` e `1` com `low` ou `xhigh`.
 
 ---
 

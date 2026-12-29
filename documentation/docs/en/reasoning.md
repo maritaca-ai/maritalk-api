@@ -38,20 +38,21 @@ When reasoning is enabled, the `reasoning` item comes before the message in `out
 
 ## Reasoning effort
 
-For `S5.1` and `S5.1-br-sp`, choose one of two values for `reasoning.effort`.
+For `S5.1` and `S5.1-br-sp`, choose one of three values for `reasoning.effort`.
 
 | Value | When to use it |
 |---|---|
+| `none` | For a direct answer without generating reasoning tokens. |
 | `low` | For quick answers, such as extracting a fact from a document. |
 | `xhigh` | For tasks with several steps, such as debugging code. |
 
-The API uses `xhigh` if you omit the parameter or send `null`. Other values return HTTP 400. Chat defaults to **Baixo (recomendado)** (`low`). Select **Máximo** to use `xhigh`.
+The API uses `xhigh` if you omit the parameter or send `null`. Other values return HTTP 400. Chat defaults to **Baixo (recomendado)** (`low`). Select **Sem raciocínio** for `none` or **Máximo** for `xhigh`.
 
 The same control exists in the Chat Completions API through the `reasoning_effort` parameter (see [S5.1 quick start](s5-quick-start)).
 
 ## Temperature
 
-`S5.1` and `S5.1-br-sp` accept `temperature` from `0` to `2` and always use `1` for generation. `S5`, `S5-br-sp`, and `S5-nano` accept the same range and use `1` with reasoning enabled or `0.7` with reasoning disabled.
+S5 family models accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
 
 ## How reasoning works
 

@@ -67,7 +67,7 @@ Messages sent to the model. A list of messages is expected, each with "role" (ro
 ---
 
 ### reasoning_effort `string or null` <sup class="sup-opcional">Optional</sup>
-`S5.1` and `S5.1-br-sp` accept only `low` and `xhigh`. The API defaults to `xhigh`. Use `low` for faster answers and `xhigh` for multi-step tasks. Omitting the parameter or sending `null` selects the default. Other values return HTTP 400.
+`S5.1` and `S5.1-br-sp` accept `none`, `low`, and `xhigh`. Use `none` to disable reasoning. The API defaults to `xhigh`. Use `low` for faster answers and `xhigh` for multi-step tasks. Omitting the parameter or sending `null` selects the default. Other values return HTTP 400.
 
 For `S5`, `S5-br-sp`, and `S5-nano`, see the [model details](/en/models).
 
@@ -102,7 +102,7 @@ Options to control streaming behavior, used only if stream=True. Available optio
 
 ---
 ### temperature `float or null` <sup class="sup-opcional">Optional</sup>
-`S5.1` and `S5.1-br-sp` accept `temperature` from `0` to `2` and always use `1` for generation. `S5`, `S5-br-sp`, and `S5-nano` accept the same range and use `1` with reasoning enabled or `0.7` with reasoning disabled.
+S5 family models accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
 
 Some earlier models use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
 

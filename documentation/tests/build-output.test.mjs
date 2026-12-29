@@ -37,18 +37,18 @@ function tableRows(table) {
 for (const lang of ['pt', 'en']) {
   const read = slug => readFileSync(output(lang + '/' + slug + '.html'), 'utf8');
   const pt = lang === 'pt';
-  test(lang + ' limits S5.1 reasoning to low and xhigh', () => {
+  test(lang + ' documents none, low and xhigh for S5.1', () => {
     const guide = read(pt ? 'raciocinio' : 'reasoning');
     const levels = tableRows(guide.match(/<table>.*?<\/table>/s)[0]).slice(1);
-    assert.deepEqual(levels.map(row => row[0]), ['low', 'xhigh']);
+    assert.deepEqual(levels.map(row => row[0]), ['none', 'low', 'xhigh']);
     for (const slug of ['completion', 'responses-api']) {
       const reference = readFileSync(output('api/' + lang + '/' + slug + '.html'), 'utf8');
-      assert.match(reference.replace(/<[^>]+>/g, ''), /S5\.1-br-sp.{0,45}\blow\b.{0,8}\bxhigh\b/);
+      assert.match(reference.replace(/<[^>]+>/g, ''), /S5\.1-br-sp.{0,45}\bnone\b.{0,8}\blow\b.{0,8}\bxhigh\b/);
     }
     for (const page of [guide, read(pt ? 'primeiros-passos-s5' : 's5-quick-start'),
       read('embeddings-rag'), read('responses-api'), read('precos')]) {
       const code = page.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"');
-      assert.doesNotMatch(code, /(?:reasoning_effort=|"effort":\s*)"(?:medium|high|none|minimal|max)"/);
+      assert.doesNotMatch(code, /(?:reasoning_effort=|"effort":\s*)"(?:medium|high|minimal|max)"/);
     }
   });
 

@@ -229,9 +229,9 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
 
 ## Reasoning (S5)
 
-On S5 models, `output` starts with a `reasoning` item, with the model's reasoning encrypted in `encrypted_content`, and the message comes after it. On `S5-nano` (open weights), the reasoning comes as plain text in `content`, unencrypted. Read the answer with `response.output_text`. To let the model resume its reasoning across calls (for example, after a function call), use `previous_response_id` or pass the `output` items back as input. Effort is set with `reasoning.effort` (`reasoning_effort` in Chat Completions). `S5.1` and `S5.1-br-sp` accept only `low` and `xhigh`. The API defaults to `xhigh`.
+On S5 models with reasoning enabled, `output` starts with a `reasoning` item, with the model's reasoning encrypted in `encrypted_content`, and the message comes after it. On `S5-nano` (open weights), the reasoning comes as plain text in `content`, unencrypted. Read the answer with `response.output_text`. To let the model resume its reasoning across calls (for example, after a function call), use `previous_response_id` or pass the `output` items back as input. Effort is set with `reasoning.effort` (`reasoning_effort` in Chat Completions). `S5.1` and `S5.1-br-sp` accept `none`, `low`, and `xhigh`. Use `none` to disable reasoning. The API defaults to `xhigh`.
 
-`S5.1` and `S5.1-br-sp` accept `temperature` from `0` to `2` and always use `1` for generation. `S5`, `S5-br-sp`, and `S5-nano` accept the same range and use `1` with reasoning enabled or `0.7` with reasoning disabled. The `response.temperature` field reports the temperature used for generation, including in streaming events.
+S5 family models accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`). The `response.temperature` field reports the temperature used for generation, including in streaming events.
 
 ```python
 response = client.responses.create(

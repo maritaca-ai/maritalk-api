@@ -34,7 +34,7 @@ export MARITACA_API_KEY='your_key'
 
 The API is OpenAI-compatible. Point the `base_url` to Maritaca.
 
-The `temperature` parameter is optional. S5.1 accepts values from `0` to `2` and always uses `1` for generation.
+The `temperature` parameter is optional. S5.1 accepts values from `0` to `2` and uses `0.7` for `none` and `1` for `low` or `xhigh`.
 
 ```bash
 pip install openai
@@ -74,7 +74,7 @@ curl https://chat.maritaca.ai/api/chat/completions \
 
 ## 3. Tune the reasoning
 
-Use `reasoning_effort="low"` for faster answers or `reasoning_effort="xhigh"` for tasks with several steps. If you omit the parameter, the API uses `xhigh`.
+Use `reasoning_effort="none"` to disable reasoning, `reasoning_effort="low"` for faster answers, or `reasoning_effort="xhigh"` for tasks with several steps. If you omit the parameter, the API uses `xhigh`.
 
 ```python
 response = client.chat.completions.create(

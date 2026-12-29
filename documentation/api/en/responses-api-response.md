@@ -102,7 +102,7 @@ Reasoning configuration used (S5 models). Does not contain the reasoning text.
 <details>
 <summary>Show properties</summary>
 
-- **effort** (string) — For `S5.1` and `S5.1-br-sp`, the value is `low` or `xhigh` (default).
+- **effort** (string) — For `S5.1` and `S5.1-br-sp`, the value is `none` (reasoning disabled), `low`, or `xhigh` (default).
 - **summary** (string or null): Requested summary type (`auto` shows up as `detailed`).
 - **context** (string): `all_turns` or `current_turn`.
 - **mode** (string): Always `"standard"`.
@@ -171,7 +171,7 @@ System instructions sent in the request.
 
 ### temperature `float or null`
 
-The temperature used for generation. `S5.1` and `S5.1-br-sp` return `1` at both reasoning levels.
+The temperature used for generation. `S5.1` and `S5.1-br-sp` return `0.7` for `none` and `1` for `low` or `xhigh`.
 
 ---
 

@@ -66,7 +66,7 @@ Mensagens enviadas ao modelo. Espera-se uma lista de mensagens, cada uma com "ro
 ---
 
 ### reasoning_effort `string ou null` <sup class="sup-opcional">Opcional</sup>
-O `S5.1` e o `S5.1-br-sp` aceitam apenas `low` e `xhigh`. O padrão na API é `xhigh`. Use `low` para respostas rápidas e `xhigh` para tarefas com várias etapas. Omitir o parâmetro ou enviar `null` seleciona o padrão. Outros valores retornam HTTP 400.
+O `S5.1` e o `S5.1-br-sp` aceitam `none`, `low` e `xhigh`. Use `none` para desativar o raciocínio. O padrão na API é `xhigh`. Use `low` para respostas rápidas e `xhigh` para tarefas com várias etapas. Omitir o parâmetro ou enviar `null` seleciona o padrão. Outros valores retornam HTTP 400.
 
 Para o `S5`, o `S5-br-sp` e o `S5-nano`, consulte os níveis do [modelo](/pt/modelos).
 
@@ -101,7 +101,7 @@ Opções para controlar o comportamento do streaming. Usada apenas se stream=Tru
 
 ---
 ### temperature `float ou null` <sup class="sup-opcional">Opcional</sup>
-O `S5.1` e o `S5.1-br-sp` aceitam `temperature` de `0` a `2` e sempre usam `1` na geração. O `S5`, o `S5-br-sp` e o `S5-nano` aceitam o mesmo intervalo e usam `1` com raciocínio ou `0.7` com o raciocínio desativado.
+Os modelos da família S5 aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
 
 Em alguns modelos anteriores, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
 

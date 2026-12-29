@@ -80,7 +80,7 @@ Configuração do raciocínio (modelos S5). Se `reasoning` ou `reasoning.effort`
 <details>
 <summary>Mostrar propriedades</summary>
 
-- **effort** (string ou null) — O `S5.1` e o `S5.1-br-sp` aceitam apenas `low` e `xhigh`. O padrão na API é `xhigh`.
+- **effort** (string ou null) — O `S5.1` e o `S5.1-br-sp` aceitam `none`, `low` e `xhigh`. Use `none` para desativar o raciocínio. O padrão na API é `xhigh`.
 - **summary** (string): Pede um resumo legível do raciocínio no item `reasoning`: `auto` (igual a `detailed`), `concise` ou `detailed`. Padrão: sem resumo.
 - **context** (string): Raciocínio de quais turnos o modelo vê: `all_turns` (padrão, todos os turnos anteriores devolvidos) ou `current_turn` (só o gerado depois da última mensagem do usuário).
 
@@ -100,7 +100,7 @@ Instruções de sistema que definem o comportamento do modelo (ex: "Responda sem
 
 ---
 ### temperature `float ou null` <sup class="sup-opcional">Opcional</sup>
-O `S5.1` e o `S5.1-br-sp` aceitam `temperature` de `0` a `2` e sempre usam `1` na geração. O `S5`, o `S5-br-sp` e o `S5-nano` aceitam o mesmo intervalo e usam `1` com raciocínio ou `0.7` com o raciocínio desativado.
+Os modelos da família S5 aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
 
 Em alguns modelos anteriores, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
 
