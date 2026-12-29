@@ -17,7 +17,7 @@ Na API, informe `S5.1` no campo `model`. O modelo aceita até **131.072 tokens d
 
 Para ajustar o raciocínio, use `reasoning_effort` em Chat Completions ou `reasoning.effort` na Responses API. O `S5.1` e o `S5.1-br-sp` aceitam apenas `low` e `xhigh`. O padrão na API é `xhigh`.
 
-O S5.1 tem os mesmos [preços](precos) e [limites por minuto](rate-limits) do S5 nas chamadas em tempo real. Cada modelo tem sua própria cota. Para Batch ou Flex, use o `S5`.
+O S5.1 tem os mesmos [preços](precos) e [limites por minuto](rate-limits) do S5 nas chamadas em tempo real. Cada modelo tem sua própria cota. O `S5.1` e o `S5` aceitam [Flex](flex-tier). Para Batch, use o `S5`.
 
 [Resultados do S5.1 nos 16 benchmarks e instruções de reprodução](https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5.1)
 

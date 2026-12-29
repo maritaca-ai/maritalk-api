@@ -59,8 +59,11 @@ for (const lang of ['pt', 'en']) {
     assert.deepEqual(rows.slice(0, 5).map(r => r[1]), ['0.50', '2.50', '0.05', '0.35', '1.75']
       .map(price => 'R$ ' + (pt ? price.replace('.', ',') : price)));
     for (const [label, s51, s5] of rows) {
-      assert.equal(s51, /Flex|Batch/.test(label) ? '—' : s5, label);
+      assert.equal(s51, /Batch/.test(label) ? '—' : s5, label);
     }
+    assert.deepEqual(rows.slice(5, 7).map(r => r[1]), pt ? ['R$ 0,25', 'R$ 1,25'] : ['R$ 0.25', 'R$ 1.25']);
+    const example = read('flex-tier').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"');
+    assert.match(example, /model="S5\.1"[^]*?"service_tier": "flex"/);
   });
 
   test(lang + ' documents the S5.1 BR-SP identifier, limits and real-time rates', () => {

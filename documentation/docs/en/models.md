@@ -17,7 +17,7 @@ Set `model` to `S5.1` in the API request. The model supports up to **131,072 out
 
 Set `reasoning_effort` in Chat Completions or `reasoning.effort` in the Responses API to control reasoning. `S5.1` and `S5.1-br-sp` accept only `low` and `xhigh`. The API defaults to `xhigh`.
 
-S5.1 has the same [prices](precos) and [per-minute limits](rate-limits) as S5 for real-time requests. Each model has its own quota. For Batch or Flex, use `S5`.
+S5.1 has the same [prices](precos) and [per-minute limits](rate-limits) as S5 for real-time requests. Each model has its own quota. Both `S5.1` and `S5` support [Flex](flex-tier). For Batch, use `S5`.
 
 [S5.1 results on 16 benchmarks and reproduction instructions](https://github.com/maritaca-ai/observatorio-maritaca/tree/main/comparisons/s5.1)
 

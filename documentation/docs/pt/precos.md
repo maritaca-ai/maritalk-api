@@ -16,12 +16,12 @@ Todos os preços são por milhão de tokens processados. A cobrança considera t
 | **Input em cache ¹** | R$ 0,05 | R$ 0,05 | R$ 0,01 |
 | **Input noturno ²** | R$ 0,35 | R$ 0,35 | R$ 0,07 |
 | **Output noturno ²** | R$ 1,75 | R$ 1,75 | R$ 0,42 |
-| **Input Flex ³** | — | R$ 0,25 | R$ 0,05 |
-| **Output Flex ³** | — | R$ 1,25 | R$ 0,30 |
+| **Input Flex ³** | R$ 0,25 | R$ 0,25 | R$ 0,05 |
+| **Output Flex ³** | R$ 1,25 | R$ 1,25 | R$ 0,30 |
 | **Input Batch API** | — | R$ 0,25 | R$ 0,05 |
 | **Output Batch API** | — | R$ 1,25 | R$ 0,30 |
 
-O S5.1 aceita chamadas em tempo real, com as mesmas tarifas padrão, de cache e noturnas do S5. O traço indica que a modalidade não está disponível.
+O S5.1 e o S5 têm as mesmas tarifas padrão, de cache, noturnas e [Flex](flex-tier). O traço indica que a modalidade não está disponível.
 
 ### Modelos da geração anterior {#previous-generation-pricing}
 

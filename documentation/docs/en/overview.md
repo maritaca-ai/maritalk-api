@@ -18,7 +18,7 @@ Try S5.1 in [chat](https://chat.maritaca.ai/) or integrate S5.1 and S5-nano into
 
 Use **S5.1** to analyze documents, write code, and work with data. It supports up to 131,072 output tokens and has the same prices and per-minute limits as **S5** for real-time requests.
 
-For Batch or Flex, use `S5`. For the BR-SP versions, use `S5.1-br-sp` or `S5-br-sp`.
+Both `S5.1` and `S5` support [Flex](flex-tier). For Batch, use `S5`. For the BR-SP versions, use `S5.1-br-sp` or `S5-br-sp`.
 
 **S5-nano** is the compact, [open-weights](https://huggingface.co/maritaca-ai/S5-nano) version for simple, high-volume tasks. In the API, use `S5-nano`.
 

@@ -55,7 +55,7 @@ The cache discount (90% for the S5 family and 75% for other models) applies only
 
 Batch API, Flex, and off-peak are mutually exclusive — only one of them is applied per request.
 
-S5.1 supports standard and off-peak rates. Batch and Flex are available on S5.
+S5.1 and S5 support standard, off-peak, and Flex rates. S5 also supports Batch.
 
 | Scenario | Non-cached input and output | Cached tokens |
 |---|---|---|

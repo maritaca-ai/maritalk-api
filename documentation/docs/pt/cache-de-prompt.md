@@ -55,7 +55,7 @@ O desconto de cache (90% na família S5 e 75% nos demais modelos) se aplica apen
 
 Batch API, Flex e horário noturno são mutuamente exclusivos — apenas um deles é aplicado por requisição.
 
-O S5.1 aceita as tarifas padrão e noturna. Batch e Flex estão disponíveis no S5.
+O S5.1 e o S5 aceitam as tarifas padrão, noturna e Flex. O S5 também aceita Batch.
 
 | Cenário | Input não cacheado e output | Tokens em cache |
 |---|---|---|
