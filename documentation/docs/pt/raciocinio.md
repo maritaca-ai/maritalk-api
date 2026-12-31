@@ -52,7 +52,7 @@ O mesmo controle existe na Chat Completions API, pelo parâmetro `reasoning_effo
 
 ## Temperatura
 
-Os modelos da família S5 aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
 
 ## Como o raciocínio funciona
 

@@ -49,7 +49,7 @@ The cache discount (90% for the S5 family and 75% for other models) applies only
 
 ## BR-SP models
 
-Set `model` to `S5.1-br-sp` or `S5-br-sp`. Both versions have the same standard, cached input and off-peak rates. Only `S5-br-sp` supports Flex and Batch.
+To run inference entirely in Brazil, set `model` to `S5.1-br-sp` or `S5-br-sp`. Both versions have the same standard, cached input and off-peak rates, 30% above the corresponding rates for S5.1 and S5. Only `S5-br-sp` supports Flex and Batch.
 
 | | **S5.1 BR-SP** | **S5 BR-SP** |
 |---|---|---|

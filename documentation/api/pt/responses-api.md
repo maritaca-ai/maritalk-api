@@ -100,7 +100,7 @@ Instruções de sistema que definem o comportamento do modelo (ex: "Responda sem
 
 ---
 ### temperature `float ou null` <sup class="sup-opcional">Opcional</sup>
-Os modelos da família S5 aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
 
 Em alguns modelos anteriores, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
 

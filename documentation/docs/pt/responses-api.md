@@ -231,7 +231,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
 
 Nos modelos S5 com raciocínio ativado, o `output` começa com um item `reasoning`, com o raciocínio do modelo cifrado em `encrypted_content`, e a mensagem vem depois. No `S5-nano` (pesos abertos), o raciocínio vem em texto, em `content`, sem cifra. Leia a resposta com `response.output_text`. Para o modelo retomar o raciocínio entre chamadas (por exemplo, depois de uma chamada de função), use `previous_response_id` ou devolva os itens do `output` na entrada. O esforço é ajustado com `reasoning.effort` (em Chat Completions, `reasoning_effort`). O `S5.1` e o `S5.1-br-sp` aceitam `none`, `low` e `xhigh`. Use `none` para desativar o raciocínio. O padrão na API é `xhigh`.
 
-Os modelos da família S5 aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`). O campo `response.temperature` informa a temperatura usada na geração, inclusive nos eventos de streaming.
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`). O campo `response.temperature` informa a temperatura usada na geração, inclusive nos eventos de streaming.
 
 ```python
 response = client.responses.create(

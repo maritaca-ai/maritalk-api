@@ -100,7 +100,7 @@ System instructions that define the model's behavior (e.g., "Always respond in P
 
 ---
 ### temperature `float or null` <sup class="sup-opcional">Optional</sup>
-S5 family models accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
 
 Some earlier models use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
 

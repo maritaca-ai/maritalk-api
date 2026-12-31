@@ -49,7 +49,7 @@ O desconto de cache (90% na família S5 e 75% nos demais modelos) se aplica apen
 
 ## Modelos BR-SP
 
-Use `S5.1-br-sp` ou `S5-br-sp` no campo `model`. As duas versões têm as mesmas tarifas padrão, de cache e noturnas. Apenas o `S5-br-sp` aceita Flex e Batch.
+Para fazer a inferência 100% no Brasil, use `S5.1-br-sp` ou `S5-br-sp` no campo `model`. As tarifas padrão, de cache e noturnas são iguais nas duas versões e ficam 30% acima das tarifas dos modelos correspondentes sem o sufixo `-br-sp`. Apenas o `S5-br-sp` aceita Flex e Batch.
 
 | | **S5.1 BR-SP** | **S5 BR-SP** |
 |---|---|---|

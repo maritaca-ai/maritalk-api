@@ -23,7 +23,7 @@ S5.1 has the same [prices](precos) and [per-minute limits](rate-limits) as S5 fo
 
 ### <span className="inline-title"><span className="geo-icon geo-icon-model geo-icon-small" aria-hidden="true"></span><span>S5.1 BR-SP</span></span>
 
-Set `model` to `S5.1-br-sp` to use the BR-SP version. It has the same 1,000,000-token context window and 131,072-token output limit as S5.1. Real-time [rates](precos) match S5 BR-SP. Batch and Flex are unavailable.
+S5.1 BR-SP runs **inference entirely in Brazil**. Set `model` to `S5.1-br-sp` or `s5.1-br-sp`. It has the same 1,000,000-token context window and 131,072-token output limit as S5.1. Real-time [rates](precos) are 30% higher than for S5.1 and match those of S5 BR-SP. Batch and Flex are unavailable.
 
 ### <span className="inline-title"><span className="geo-icon geo-icon-model geo-icon-small" aria-hidden="true"></span><span>S5</span></span>
 
@@ -45,7 +45,7 @@ A compact version of S5, with **open weights** ([maritaca-ai/S5-nano on Hugging 
 
 **Use cases:** High-volume classification and information extraction, customer support and chat with fast responses, routing and triage in agentic flows, and simple tasks where cost and latency matter more than peak quality.
 
-S5 family models accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
 
 ## Previous-generation models {#previous-generation-models}
 

@@ -52,7 +52,7 @@ The same control exists in the Chat Completions API through the `reasoning_effor
 
 ## Temperature
 
-S5 family models accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
 
 ## How reasoning works
 

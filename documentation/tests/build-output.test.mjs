@@ -37,6 +37,23 @@ function tableRows(table) {
 for (const lang of ['pt', 'en']) {
   const read = slug => readFileSync(output(lang + '/' + slug + '.html'), 'utf8');
   const pt = lang === 'pt';
+  test(lang + ' lists S5.1 BR-SP across the S5 BR-SP guides', () => {
+    const regional = pt
+      ? ['modelos', 'primeiros-passos-s5', 'visao-geral', 'precos']
+      : ['models', 's5-quick-start', 'overview', 'precos'];
+    const guides = [...regional, 'rate-limits', 'responses-api', 'batch-api', 'flex-tier',
+      pt ? 'cache-de-prompt' : 'prompt-caching', pt ? 'raciocinio' : 'reasoning',
+      pt ? 'ferramentas' : 'tools', pt ? 'geracao-de-imagens' : 'image-generation'];
+    for (const slug of guides) {
+      const page = read(slug).replace(/<[^>]+>/g, '');
+      assert.ok(page.includes('S5.1-br-sp'), slug);
+      assert.ok(page.includes('S5-br-sp'), slug);
+      if (regional.includes(slug)) {
+        assert.match(page, pt ? /inferência 100% no Brasil/ : /inference entirely in Brazil/, slug);
+      }
+    }
+  });
+
   test(lang + ' documents none, low and xhigh for S5.1', () => {
     const guide = read(pt ? 'raciocinio' : 'reasoning');
     const levels = tableRows(guide.match(/<table>.*?<\/table>/s)[0]).slice(1);
@@ -82,7 +99,8 @@ for (const lang of ['pt', 'en']) {
     assert.equal(specs[2][2], pt ? '131.072' : '131,072');
     assert.ok(specs[3][2].includes('S5.1-br-sp'));
     for (const slug of ['completion', 'responses-api']) {
-      assert.ok(readFileSync(output('api/' + lang + '/' + slug + '.html'), 'utf8').includes('S5.1-br-sp'));
+      const page = readFileSync(output('api/' + lang + '/' + slug + '.html'), 'utf8');
+      assert.ok(page.includes('S5.1-br-sp') && page.includes('S5-br-sp'), slug);
     }
   });
 
@@ -95,7 +113,9 @@ for (const lang of ['pt', 'en']) {
       for (const [model] of rows) {
         assert.doesNotMatch(model, /^(?:Geração|Generation|Sabi[aá](?:zinho)?)[ -]3\b/i, `Tier ${i}: ${model}`);
       }
-      const [, s51, br51, s5] = rows;
+      const [, s51, br51, s5, br5] = rows;
+      assert.equal(br5[0], 'S5-br-sp');
+      assert.deepEqual(br51.slice(1), br5.slice(1));
       assert.equal(br51[0], 'S5.1-br-sp');
       assert.deepEqual(br51.slice(1), s51.slice(1));
       assert.equal(s51[0], 'S5.1');
