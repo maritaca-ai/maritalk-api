@@ -55,24 +55,34 @@ As versões BR-SP executam a inferência no Brasil e custam 30% a mais que as ve
 
 ## Especificações
 
+<div className="model-table-scroll" role="region" aria-label="Especificações dos modelos" tabIndex={0}>
+
 | | **S5.1** | **S5.1 BR-SP** | **S5** | **S5 BR-SP** | **S5-nano** |
 |---|---|---|---|---|---|
 | **Contexto máximo** | 1M | 1M | 1M | 1M | 256K |
 | **Máximo de tokens de saída** | 131.072 | 131.072 | 64K | 64K | 32K |
 | **Nomes aceitos (alias)** | S5.1<br />s5.1 | S5.1-br-sp<br />s5.1-br-sp | S5<br />s5 | S5-br-sp<br />s5-br-sp | S5-nano<br />s5-nano |
 
+</div>
+
 ### Modelos da geração anterior {#previous-generation-specs}
+
+<div className="model-table-scroll model-table-details" role="region" aria-label="Especificações da geração anterior" tabIndex={0}>
 
 | | **Geração 4, raciocínio** | **Geração 4, raciocínio BR-SP** | **Geração 4, geral** | **Geração 4, geral BR-SP** | **Geração 4, compacto** | **Geração 4, compacto BR-SP** |
 |---|---|---|---|---|---|---|
 | **Contexto máximo** | 1M | 1M | 128K | 128K | 128K | 128K |
 | **Máximo de tokens de saída** | 32K | 32K | 32K | 32K | 32K | 32K |
 
+</div>
+
 Para informações sobre preços, consulte a página de [Preços](precos).
 
 ## Modelos descontinuados
 
 Conforme lançamos modelos mais seguros e avançados, descontinuamos regularmente os modelos antigos. Na tabela abaixo, você encontrará uma lista completa de modelos descontinuados, além das recomendações de substituição.
+
+<div className="model-table-scroll model-table-details" role="region" aria-label="Modelos descontinuados" tabIndex={0}>
 
 | Modelo | Data de encerramento | Substituição recomendada |
 |-------|--------|-------|
@@ -83,26 +93,4 @@ Conforme lançamos modelos mais seguros e avançados, descontinuamos regularment
 | Geração 3 (2024-09-09) | 2025-02-17 | Geração 4, compacto |
 | Geração 3, compacto (2024-11-13) | 2025-03-06 | Geração 4, compacto |
 
-
-<style>
-  {`
-    .markdown table,
-    .theme-doc-markdown table {
-      display: table;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 100%;
-      table-layout: fixed;
-      overflow-x: auto;
-      border-collapse: collapse;
-    }
-    .markdown table th,
-    .markdown table td,
-    .theme-doc-markdown table th,
-    .theme-doc-markdown table td {
-      white-space: normal;
-      word-break: normal;
-      overflow-wrap: break-word;
-    }
-  `}
-</style>
+</div>

@@ -3,8 +3,6 @@ id: primeiros-passos-s5
 title: Primeiros passos com o S5.1
 ---
 
-<style>{`.markdown table td:first-child code { white-space: nowrap; }`}</style>
-
 # Primeiros passos com o S5.1
 
 Faça sua primeira chamada ao S5.1 em Python ou cURL.
@@ -13,12 +11,16 @@ Faça sua primeira chamada ao S5.1 em Python ou cURL.
 
 O S5.1 e o S5 têm os mesmos preços e limites por minuto em tempo real. As cotas são independentes.
 
+<div className="model-table-scroll model-table-guide" role="region" aria-label="Nomes e preços na API" tabIndex={0}>
+
 | Nome na API | Para quê | Preço |
 |---|---|---|
 | `S5.1` | Até 131.072 tokens de saída. Aceita [Flex](flex-tier). | R$ 0,50 (entrada) e R$ 2,50 (saída) por 1M de tokens na tarifa padrão |
 | `S5.1-br-sp` | S5.1 com inferência 100% no Brasil, em tempo real. Sem Batch ou Flex. | R$ 0,65 (entrada) e R$ 3,25 (saída) por 1M de tokens |
 | `S5` | Até 65.536 tokens de saída. Também aceita Batch e Flex. | R$ 0,50 (entrada) e R$ 2,50 (saída) por 1M de tokens na tarifa padrão |
 | `S5-br-sp` | O mesmo S5, com inferência 100% no Brasil. | 30% acima do `S5` |
+
+</div>
 
 Os nomes também são aceitos em minúsculas (`s5.1`, `s5.1-br-sp`, `s5`, `s5-br-sp`). Detalhes em [Modelos](modelos), [Preços](precos) e [Rate Limits](rate-limits).
 

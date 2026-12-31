@@ -9,6 +9,8 @@ Todos os preços são por milhão de tokens processados. A cobrança considera t
 
 ## Modelos
 
+<div className="model-table-scroll" role="region" aria-label="Preços dos modelos" tabIndex={0}>
+
 | | **S5.1** | **S5** | **S5-nano** |
 |---|---|---|---|
 | **Input** | R$ 0,50 | R$ 0,50 | R$ 0,10 |
@@ -21,9 +23,13 @@ Todos os preços são por milhão de tokens processados. A cobrança considera t
 | **Input Batch API** | — | R$ 0,25 | R$ 0,05 |
 | **Output Batch API** | — | R$ 1,25 | R$ 0,30 |
 
+</div>
+
 O S5.1 e o S5 têm as mesmas tarifas padrão, de cache, noturnas e [Flex](flex-tier). O traço indica que a modalidade não está disponível.
 
 ### Modelos da geração anterior {#previous-generation-pricing}
+
+<div className="model-table-scroll model-table-details" role="region" aria-label="Preços da geração anterior" tabIndex={0}>
 
 | | **Geração 4, raciocínio** | **Geração 4, geral** | **Geração 4, compacto** |
 |---|---|---|---|
@@ -36,6 +42,8 @@ O S5.1 e o S5 têm as mesmas tarifas padrão, de cache, noturnas e [Flex](flex-t
 | **Output Flex ³** | R$ 20,00 | R$ 10,00 | R$ 2,00 |
 | **Input Batch API** | R$ 2,50 | R$ 2,50 | R$ 0,50 |
 | **Output Batch API** | R$ 20,00 | R$ 10,00 | R$ 2,00 |
+
+</div>
 
 <small>¹ Tokens de input reutilizados entre requisições são cobrados com 75% de desconto (1/4 do preço); nos modelos S5 (incluindo o S5-nano), com 90% de desconto (1/10 do preço). Saiba mais em [Cache de Prompt](cache-de-prompt).</small>
 
@@ -51,6 +59,8 @@ O desconto de cache (90% na família S5 e 75% nos demais modelos) se aplica apen
 
 Para fazer a inferência 100% no Brasil, use `S5.1-br-sp` ou `S5-br-sp` no campo `model`. As tarifas padrão, de cache e noturnas são iguais nas duas versões e ficam 30% acima das tarifas dos modelos correspondentes sem o sufixo `-br-sp`. Apenas o `S5-br-sp` aceita Flex e Batch.
 
+<div className="model-table-scroll" role="region" aria-label="Preços dos modelos BR-SP" tabIndex={0}>
+
 | | **S5.1 BR-SP** | **S5 BR-SP** |
 |---|---|---|
 | **Input** | R$ 0,65 | R$ 0,65 |
@@ -63,7 +73,11 @@ Para fazer a inferência 100% no Brasil, use `S5.1-br-sp` ou `S5-br-sp` no campo
 | **Input Batch API** | — | R$ 0,325 |
 | **Output Batch API** | — | R$ 1,625 |
 
+</div>
+
 ### Modelos da geração anterior {#previous-generation-br-sp}
+
+<div className="model-table-scroll model-table-details" role="region" aria-label="Preços BR-SP da geração anterior" tabIndex={0}>
 
 | | **Geração 4, raciocínio BR-SP** | **Geração 4, geral BR-SP** | **Geração 4, compacto BR-SP** |
 |---|---|---|---|
@@ -77,9 +91,13 @@ Para fazer a inferência 100% no Brasil, use `S5.1-br-sp` ou `S5-br-sp` no campo
 | **Input Batch API** | R$ 3,25 | R$ 3,25 | R$ 0,65 |
 | **Output Batch API** | R$ 26,00 | R$ 13,00 | R$ 2,60 |
 
+</div>
+
 ## Ferramentas integradas
 
 As [ferramentas integradas](ferramentas.md) (busca na web, execução de código, Data Ocean e geração de imagens) são cobradas por uso, além dos custos normais de tokens. As cobranças são reportadas em `usage.tool_execution_details` e na sua fatura.
+
+<div className="model-table-scroll model-table-details" role="region" aria-label="Preços das ferramentas" tabIndex={0}>
 
 | Ferramenta | Unidade | Preço (BRL) |
 |---|---|---|
@@ -89,6 +107,8 @@ As [ferramentas integradas](ferramentas.md) (busca na web, execução de código
 | Execução de código | por minuto (arredondado para cima) | R$ 0,016 |
 | Geração de imagens | por imagem gerada | R$ 0,25 |
 | Geração de imagens: imagem de referência | por imagem enviada usada na geração | R$ 0,10 |
+
+</div>
 
 Uma única requisição com `web_search` pode gerar cobranças tanto de `web_search_calls` quanto de `page_reads`: o modelo busca e depois lê uma ou mais páginas de resultado. O tempo de execução de código é o tempo total de computação no sandbox ao longo da requisição, arredondado para o próximo minuto inteiro.
 
@@ -119,26 +139,3 @@ print("Entrada sem cache", usage.prompt_tokens - cached)
 print("Entrada em cache", cached)
 print("Saída", usage.completion_tokens)
 ```
-
-<style>
-  {`
-    .markdown table,
-    .theme-doc-markdown table {
-      display: table;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 100%;
-      table-layout: fixed;
-      overflow-x: auto;
-      border-collapse: collapse;
-    }
-    .markdown table th,
-    .markdown table td,
-    .theme-doc-markdown table th,
-    .theme-doc-markdown table td {
-      white-space: normal;
-      word-break: normal;
-      overflow-wrap: break-word;
-    }
-  `}
-</style>

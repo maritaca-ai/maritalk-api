@@ -1407,3 +1407,46 @@ html[data-theme='dark'] .theme-code-block button.clean-btn {
   color: var(--ifm-background-color);
   font-weight: 600;
 }
+
+/* Keep regional identifiers readable and let only the comparison scroll. */
+.model-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 24px;
+}
+
+.theme-doc-markdown .model-table-scroll table {
+  margin: 0;
+}
+
+.theme-doc-markdown .model-table-scroll :is(th, td) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.theme-doc-markdown .model-table-details :is(th, td) {
+  min-width: 8rem;
+  white-space: normal;
+}
+
+.theme-doc-markdown .model-table-guide td:not(:first-child) {
+  min-width: 12rem;
+  white-space: normal;
+}
+
+@media (max-width: 600px) {
+  .theme-doc-markdown .model-table-scroll :is(th, td) {
+    padding: 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  .theme-doc-markdown .model-table-scroll:not(.model-table-guide) td:first-child {
+    min-width: 6rem;
+    max-width: 8rem;
+    white-space: normal;
+  }
+
+  .theme-doc-markdown .tier-table td:first-child {
+    min-width: 6em;
+  }
+}

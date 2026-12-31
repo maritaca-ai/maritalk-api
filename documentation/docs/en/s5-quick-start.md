@@ -3,8 +3,6 @@ id: s5-quick-start
 title: Getting started with S5.1
 ---
 
-<style>{`.markdown table td:first-child code { white-space: nowrap; }`}</style>
-
 # Getting started with S5.1
 
 Make your first request to S5.1 with Python or cURL.
@@ -13,12 +11,16 @@ Make your first request to S5.1 with Python or cURL.
 
 S5.1 and S5 have the same real-time prices and per-minute limits. Their quotas are independent.
 
+<div className="model-table-scroll model-table-guide" role="region" aria-label="API names and prices" tabIndex={0}>
+
 | API name | Use it for | Price |
 |---|---|---|
 | `S5.1` | Up to 131,072 output tokens. Supports [Flex](flex-tier). | R$ 0.50 (input) and R$ 2.50 (output) per 1M tokens at standard rates |
 | `S5.1-br-sp` | S5.1 with real-time inference entirely in Brazil. No Batch or Flex. | R$ 0.65 (input) and R$ 3.25 (output) per 1M tokens |
 | `S5` | Up to 65,536 output tokens. Also supports Batch and Flex. | R$ 0.50 (input) and R$ 2.50 (output) per 1M tokens at standard rates |
 | `S5-br-sp` | The same S5, with inference 100% in Brazil. | 30% above `S5` |
+
+</div>
 
 Lowercase names are also accepted (`s5.1`, `s5.1-br-sp`, `s5`, `s5-br-sp`). Details in [Models](models), [Pricing](precos) and [Rate Limits](rate-limits).
 

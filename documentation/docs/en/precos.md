@@ -9,6 +9,8 @@ All prices are per million tokens processed. Billing considers both input and ou
 
 ## Models
 
+<div className="model-table-scroll" role="region" aria-label="Model pricing" tabIndex={0}>
+
 | | **S5.1** | **S5** | **S5-nano** |
 |---|---|---|---|
 | **Input** | R$ 0.50 | R$ 0.50 | R$ 0.10 |
@@ -21,9 +23,13 @@ All prices are per million tokens processed. Billing considers both input and ou
 | **Batch API input** | — | R$ 0.25 | R$ 0.05 |
 | **Batch API output** | — | R$ 1.25 | R$ 0.30 |
 
+</div>
+
 S5.1 and S5 have the same standard, cached input, off-peak, and [Flex](flex-tier) rates. A dash indicates that a service tier is unavailable.
 
 ### Previous-generation models {#previous-generation-pricing}
+
+<div className="model-table-scroll model-table-details" role="region" aria-label="Previous generation pricing" tabIndex={0}>
 
 | | **Generation 4, reasoning** | **Generation 4, general** | **Generation 4, compact** |
 |---|---|---|---|
@@ -36,6 +42,8 @@ S5.1 and S5 have the same standard, cached input, off-peak, and [Flex](flex-tier
 | **Flex output ³** | R$ 20.00 | R$ 10.00 | R$ 2.00 |
 | **Batch API input** | R$ 2.50 | R$ 2.50 | R$ 0.50 |
 | **Batch API output** | R$ 20.00 | R$ 10.00 | R$ 2.00 |
+
+</div>
 
 <small>¹ Reused input tokens are charged at a 75% discount (1/4 of the price); on S5 models (including S5-nano), at a 90% discount (1/10 of the price). Learn more at [Prompt Caching](prompt-caching).</small>
 
@@ -51,6 +59,8 @@ The cache discount (90% for the S5 family and 75% for other models) applies only
 
 To run inference entirely in Brazil, set `model` to `S5.1-br-sp` or `S5-br-sp`. Both versions have the same standard, cached input and off-peak rates, 30% above the corresponding rates for S5.1 and S5. Only `S5-br-sp` supports Flex and Batch.
 
+<div className="model-table-scroll" role="region" aria-label="BR-SP model pricing" tabIndex={0}>
+
 | | **S5.1 BR-SP** | **S5 BR-SP** |
 |---|---|---|
 | **Input** | R$ 0.65 | R$ 0.65 |
@@ -63,7 +73,11 @@ To run inference entirely in Brazil, set `model` to `S5.1-br-sp` or `S5-br-sp`. 
 | **Batch API input** | — | R$ 0.325 |
 | **Batch API output** | — | R$ 1.625 |
 
+</div>
+
 ### Previous-generation models {#previous-generation-br-sp}
+
+<div className="model-table-scroll model-table-details" role="region" aria-label="Previous generation BR-SP pricing" tabIndex={0}>
 
 | | **Generation 4, reasoning BR-SP** | **Generation 4, general BR-SP** | **Generation 4, compact BR-SP** |
 |---|---|---|---|
@@ -77,9 +91,13 @@ To run inference entirely in Brazil, set `model` to `S5.1-br-sp` or `S5-br-sp`. 
 | **Batch API input** | R$ 3.25 | R$ 3.25 | R$ 0.65 |
 | **Batch API output** | R$ 26.00 | R$ 13.00 | R$ 2.60 |
 
+</div>
+
 ## Built-in tools
 
 [Built-in tool](tools.md) executions (web search, code execution, Data Ocean, and image generation) are billed per use, in addition to the usual token costs. Charges are reported in `usage.tool_execution_details` and on your invoice.
+
+<div className="model-table-scroll model-table-details" role="region" aria-label="Tool pricing" tabIndex={0}>
 
 | Tool | Unit | Price (BRL) |
 |---|---|---|
@@ -89,6 +107,8 @@ To run inference entirely in Brazil, set `model` to `S5.1-br-sp` or `S5-br-sp`. 
 | Code execution | per minute (rounded up) | R$ 0.016 |
 | Image generation | per generated image | R$ 0.25 |
 | Image generation: reference image | per input image used in the generation | R$ 0.10 |
+
+</div>
 
 A single `web_search` request can incur both `web_search_calls` and `page_reads` charges: the model searches, then reads one or more result pages. Code execution time is the total sandbox compute time across the request, rounded up to the next whole minute.
 
@@ -119,26 +139,3 @@ print("Uncached input", usage.prompt_tokens - cached)
 print("Cached input", cached)
 print("Output", usage.completion_tokens)
 ```
-
-<style>
-  {`
-    .markdown table,
-    .theme-doc-markdown table {
-      display: table;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 100%;
-      table-layout: fixed;
-      overflow-x: auto;
-      border-collapse: collapse;
-    }
-    .markdown table th,
-    .markdown table td,
-    .theme-doc-markdown table th,
-    .theme-doc-markdown table td {
-      white-space: normal;
-      word-break: normal;
-      overflow-wrap: break-word;
-    }
-  `}
-</style>
