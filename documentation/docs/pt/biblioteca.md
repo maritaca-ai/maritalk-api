@@ -36,7 +36,7 @@ import maritalk
 
 model = maritalk.MariTalk(
     key="insira sua chave aqui. Ex: '100088...'",
-    model="sabiazinho-4"  # A lista completa de modelos está disponível em https://docs.maritaca.ai/pt/modelos
+    model="S5-nano"  # A lista completa de modelos está disponível em https://docs.maritaca.ai/pt/modelos
 )
 
 response = model.generate("Quanto é 25 + 27?", max_tokens=8000)
@@ -57,7 +57,7 @@ Para tarefas de geração de texto longo, como a criação de um artigo extenso 
 for response in model.generate(
     messages,
     do_sample=True,
-    max_tokens=200,
+    max_tokens=8000,
     temperature=0.7,
     top_p=0.95,
     stream=True,
@@ -75,7 +75,7 @@ import asyncio
 async_generator = model.generate(
     messages,
     do_sample=True,
-    max_tokens=200,
+    max_tokens=8000,
     temperature=0.7,
     top_p=0.95,
     stream=True,
@@ -108,7 +108,7 @@ messages = [
 answer = model.generate(
     messages,
     do_sample=True,
-    max_tokens=200,
+    max_tokens=8000,
     temperature=0.7,
     top_p=0.95)["answer"]
 
@@ -117,10 +117,10 @@ print(f"Resposta: {answer}")   # Deve imprimir algo como "nemo, dory e neptuno."
 
 ## Exemplos few-shot
 
-Embora o Sabiá seja capaz de responder a instruções sem nenhum exemplo de demonstração, fornecer alguns exemplos da tarefa pode melhorar significativamente a qualidade de suas respostas.
+Embora o modelo seja capaz de responder a instruções sem nenhum exemplo de demonstração, fornecer alguns exemplos da tarefa pode melhorar significativamente a qualidade de suas respostas.
 
 Abaixo mostramos como isso é feito para uma tarefa simples de análise de sentimento, i.e., classificar se uma resenha de filme é positiva ou negativa.
-Neste caso, passaremos dois exemplos few-shot, um positivo e outro negativo, e um terceiro exemplo, para o qual o Sabiá efetivamente fará a predição.
+Neste caso, passaremos dois exemplos few-shot, um positivo e outro negativo, e um terceiro exemplo, para o qual o modelo efetivamente fará a predição.
 ```python
 prompt = """Classifique a resenha de filme como "positiva" ou "negativa".
 
@@ -137,7 +137,7 @@ answer = model.generate(
     prompt,
     chat_mode=False,
     do_sample=False,
-    max_tokens=20,
+    max_tokens=8000,
     stopping_tokens=["\n"]
 )["answer"]
 
@@ -148,6 +148,4 @@ Note que usamos `chat_mode=False`, pois melhora a qualidade das respostas quando
 
 O argumento `stopping_tokens=["\n"]` é usado para interromper a geração quando o token "\n" é gerado. Isso é necessário porque, quando não estamos no modo chat, o modelo pode não saber quando interromper a geração.
 
-Para tarefas com apenas uma resposta correta, como no exemplo acima, é recomendado usar `do_sample=False`. Isso garante que a mesma resposta seja gerada dado um prompt específico.
-
-Para tarefas de geração de textos diversos ou longos, é recomendado usar `do_sample=True` e `temperature=0.7`. Quanto maior a temperatura, mais diversos serão os textos gerados, mas há maior chance de o modelo "alucinar" e gerar textos sem sentido. Quanto menor a temperatura, a resposta é mais conservadora, mas corre o risco de gerar textos repetidos.
+No S5.1 e no S5-nano, o modelo define a temperatura de geração conforme o modo de raciocínio. Consulte o [guia de raciocínio](raciocinio).

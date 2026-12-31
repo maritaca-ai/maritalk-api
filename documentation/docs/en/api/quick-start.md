@@ -35,7 +35,7 @@ Paste the created key into my_key.
 ```python
 model = maritalk.MariTalk(
     key=f"{my_key}", #Paste the key here Ex: '100088...'
-    model="sabiazinho-4" # The list of supported models is available at https://docs.maritaca.ai/en/models
+    model="S5-nano" # The list of supported models is available at https://docs.maritaca.ai/en/models
 )
 ```
 <details>
@@ -209,10 +209,10 @@ client = openai.OpenAI(
 )
 
 response = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   input="What is 25 + 27?",
 )
-answer = response.output[0].content[0].text
+answer = response.output_text
 
 print(f"Answer: {answer}")   # Should print something like "25 + 27 equals 52."
 ```

@@ -5,7 +5,7 @@ title: Reasoning
 
 # Reasoning
 
-The S5 models (`S5`, `S5-br-sp` and `S5-nano`) think before they answer. They produce an internal chain of reasoning, analyze the request, plan, and only then write the answer or call a tool. This makes them strong at multi-step problems, agentic workflows and chained function calls.
+The S5 models (`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` and `S5-nano`) think before they answer. They produce an internal chain of reasoning, analyze the request, plan, and only then write the answer or call a tool. This makes them strong at multi-step problems, agentic workflows and chained function calls.
 
 In the Responses API, reasoning shows up in `output` as an item of type `reasoning`. The reasoning text is **confidential**: it is always **encrypted**, in the `encrypted_content` field, and only Maritaca can read it. To let the model pick up where it left off, pass that item back on the next call, just like the flow for OpenAI's reasoning models.
 
@@ -23,8 +23,8 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="S5",
-    reasoning={"effort": "medium"},
+    model="S5.1",
+    reasoning={"effort": "low"},
     input="A train leaves Campinas at 8:00 at 80 km/h. Another leaves São Paulo, 90 km away, "
           "at 8:30 at 100 km/h, heading the opposite way. When do they meet?",
 )
@@ -33,31 +33,30 @@ print(response.output_text)
 ```
 
 :::tip Read the answer with `output_text`
-On S5 models the first item in `output` is the `reasoning` item, and the message comes after it. Use `response.output_text` (which joins the text of all messages) instead of `response.output[0].content[0].text`.
+When reasoning is enabled, the `reasoning` item comes before the message in `output`. Use `response.output_text` to read the answer.
 :::
 
 ## Reasoning effort
 
-The `reasoning.effort` parameter controls how much the model thinks before answering.
+For `S5.1` and `S5.1-br-sp`, choose one of three values for `reasoning.effort`.
 
-| Value | Behavior |
+| Value | When to use it |
 |---|---|
-| `none` | Turns reasoning off. Faster, cheaper answers. |
-| `minimal`, `low` | Short reasoning. `minimal` is the same as `low`. |
-| `medium` | Balance between quality and cost. |
-| `high`, `xhigh`, `max` | Longer reasoning, for hard problems. `high` and `max` are the same as `xhigh`. |
+| `none` | For a direct answer without generating reasoning tokens. |
+| `low` | For quick answers, such as extracting a fact from a document. |
+| `xhigh` | For tasks with several steps, such as debugging code. |
 
-Without `reasoning.effort`, the default is `xhigh`. Use `none` or `low` for chat and simple extraction, and keep the default for multi-step problems.
+The API uses `xhigh` if you omit the parameter or send `null`. Other values return HTTP 400. Chat defaults to **Baixo (recomendado)** (`low`). Select **Sem raciocínio** for `none` or **Máximo** for `xhigh`.
 
-The same control exists in the Chat Completions API through the `reasoning_effort` parameter (see [S5 quick start](s5-quick-start)).
+The same control exists in the Chat Completions API through the `reasoning_effort` parameter (see [S5.1 quick start](s5-quick-start)).
 
 ## Temperature
 
-Like Sabiá 4, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled.
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
 
 ## How reasoning works
 
-On every call, S5 generates **reasoning tokens** before the answer. They:
+With reasoning enabled, S5.1 generates **reasoning tokens** before the answer. They:
 
 - are billed as output tokens and show up in `usage.output_tokens_details.reasoning_tokens`;
 - take up room in the context window and count toward `max_output_tokens`;
@@ -80,7 +79,7 @@ On every call, S5 generates **reasoning tokens** before the answer. They:
       "content": [{"type": "output_text", "text": "They meet at about 8:47.", "annotations": []}]
     }
   ],
-  "reasoning": {"effort": "medium", "summary": null, "context": "all_turns", "mode": "standard"},
+  "reasoning": {"effort": "low", "summary": null, "context": "all_turns", "mode": "standard"},
   "usage": {
     "input_tokens": 61,
     "output_tokens": 812,
@@ -119,7 +118,7 @@ tools = [{
 }]
 
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     input="I'm going to Campinas today. Do I need an umbrella?",
     tools=tools,
 )
@@ -128,7 +127,7 @@ call = next(item for item in response.output if item.type == "function_call")
 result = {"temperature": 24, "rain": "heavy"}  # your real function here
 
 final = client.responses.create(
-    model="S5",
+    model="S5.1",
     previous_response_id=response.id,
     input=[{
         "type": "function_call_output",
@@ -150,7 +149,7 @@ If you don't want anything stored (for example, because of a data retention poli
 context = [{"role": "user", "content": "I'm going to Campinas today. Do I need an umbrella?"}]
 
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     input=context,
     tools=tools,
     store=False,
@@ -166,7 +165,7 @@ context.append({
     "output": json.dumps({"temperature": 24, "rain": "heavy"}),
 })
 
-final = client.responses.create(model="S5", input=context, tools=tools, store=False)
+final = client.responses.create(model="S5.1", input=context, tools=tools, store=False)
 print(final.output_text)
 ```
 
@@ -185,7 +184,7 @@ By default (`reasoning.context: "all_turns"`), the model sees the reasoning of e
 
 ```python
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     previous_response_id=previous.id,
     input="And tomorrow?",
     reasoning={"context": "current_turn"},
@@ -204,7 +203,7 @@ The reasoning itself is not exposed, but you can ask for a readable **summary** 
 
 ```python
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     input="What is 17 × 23? Explain.",
     reasoning={"effort": "low", "summary": "auto"},
 )
@@ -223,7 +222,7 @@ When streaming, the `reasoning` item is the first output item (`output_index` 0)
 
 ```python
 stream = client.responses.create(
-    model="S5",
+    model="S5.1",
     input="Explain in two sentences how Pix works.",
     reasoning={"effort": "low"},
     stream=True,
@@ -289,5 +288,5 @@ Differences from S5:
 ## Tips
 
 - **Agentic flows:** always pass the `reasoning` items back (or use `previous_response_id`). Without them the model restarts its reasoning at every step and spends more tokens.
-- **Cost and latency:** start with `low` or `medium` and only raise the effort if quality is not enough.
+- **Cost and latency:** start with `low` and compare answer quality with `xhigh`.
 - **Instructions:** state the goal and the constraints; there is no need to ask it to "think step by step", the model already does.

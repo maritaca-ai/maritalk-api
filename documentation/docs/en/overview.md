@@ -10,21 +10,23 @@ import S5NanoBenchmarks from '@site/src/components/S5NanoBenchmarks';
 
 # Overview
 
-Maritaca AI’s Sabiá models specialize in Portuguese and Brazilian contexts. Use them in [chat](https://chat.maritaca.ai/) or integrate them into your products through an OpenAI-compatible API.
+Try S5.1 in [chat](https://chat.maritaca.ai/) or integrate S5.1 and S5-nano into your products through the OpenAI-compatible API.
 
 <S5Cover lang="en" />
 
 ## Meet the models
 
-**S5** is our most intelligent model. Use it to analyze documents, work with data, write and edit text, and build assistants that perform tasks with tools. In the API, `S5-br-sp` offers the same model with inference entirely in Brazil.
+Use **S5.1** to analyze documents, write code, and work with data. It supports up to 131,072 output tokens and has the same prices and per-minute limits as **S5** for real-time requests.
 
-**S5 Nano** is the compact, [open-weights](https://huggingface.co/maritaca-ai/S5-nano) version for simple, high-volume tasks. In the API, use `S5-nano`.
+Both `S5.1` and `S5` support [Flex](flex-tier). For Batch, use `S5`. To run inference entirely in Brazil, use `S5.1-br-sp` or `S5-br-sp`. Of these two versions, only `S5-br-sp` supports Batch and Flex.
+
+**S5-nano** is the compact, [open-weights](https://huggingface.co/maritaca-ai/S5-nano) version for simple, high-volume tasks. In the API, use `S5-nano`.
 
 Billing accounts for input and output tokens. See [models and capabilities](models) and [pricing](precos).
 
 ## Get started
 
-- [Getting started with S5](s5-quick-start): complete Python and cURL examples.
+- [Getting started with S5.1](s5-quick-start): complete Python and cURL examples.
 - [Quick start](api/quick-start): get your key and make your first call.
 - [OpenAI compatibility](api/openai-compatibility): adapt your existing integration.
 
@@ -36,9 +38,9 @@ S5 results with `xhigh` reasoning effort, compared with Luna 6 max, Haiku 5.5 ma
 
 <S5Benchmarks lang="en" />
 
-### S5 Nano {#s5-nano}
+### S5-nano {#s5-nano}
 
-S5 Nano results in Thinking and Instruct modes, from the evaluation published in the Maritaca Observatory.
+S5-nano results in Thinking and Instruct modes, from the evaluation published in the Maritaca Observatory.
 
 <S5NanoBenchmarks lang="en" />
 

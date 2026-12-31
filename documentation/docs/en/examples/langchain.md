@@ -9,10 +9,7 @@ Maritaca's endpoint as the `base_url`.
 
 :::note Migrating from the old integration
 
-The `ChatMaritalk` class from `langchain-community` is a legacy integration.
-Examples that use `sabia-2-small` or `sabia-2-medium` are also outdated because
-those models have been discontinued. Use `ChatOpenAI` with a current model as
-shown below.
+The `ChatMaritalk` class in `langchain-community` is a legacy integration. For new projects, use `ChatOpenAI` with a current model.
 
 :::
 
@@ -39,7 +36,7 @@ import os
 from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(
-    model="sabia-4",
+    model="S5-nano",
     api_key=os.environ["MARITACA_API_KEY"],
     base_url="https://chat.maritaca.ai/api",
 )
@@ -58,14 +55,14 @@ Both models use the same configuration:
 
 | Model | When to use it |
 |---|---|
-| `sabia-4` | General use with a good balance of quality, speed, and cost. |
-| `sabia-4-thinking` | Complex tasks that benefit from reasoning before the answer. |
+| `S5-nano` | High-volume classification and data extraction. |
+| `S5.1` | Complex tasks that benefit from reasoning before the answer. |
 
-To use the reasoning model, change only the model name:
+To use S5.1, change only the model name.
 
 ```python
 llm = ChatOpenAI(
-    model="sabia-4-thinking",
+    model="S5.1",
     api_key=os.environ["MARITACA_API_KEY"],
     base_url="https://chat.maritaca.ai/api",
 )
@@ -96,7 +93,7 @@ def multiply(a: int, b: int) -> int:
 
 
 llm = ChatOpenAI(
-    model="sabia-4-thinking",
+    model="S5.1",
     api_key=os.environ["MARITACA_API_KEY"],
     base_url="https://chat.maritaca.ai/api",
 )
@@ -121,6 +118,6 @@ final_response = llm.bind_tools([multiply]).invoke(messages)
 print(final_response.content)  # 42
 ```
 
-This flow works with both `sabia-4` and `sabia-4-thinking`. For more information
+This flow works with both `S5-nano` and `S5.1`. For more information
 about messages, chains, and agents, see the
 [ChatOpenAI documentation](https://docs.langchain.com/oss/python/integrations/chat/openai).

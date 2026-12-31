@@ -36,7 +36,7 @@ Cole a chave criada em minha_chave.
 ```python
 model = maritalk.MariTalk(
     key=f"{minha_chave}", # Cole a chave aqui Ex: '100088...'
-    model="sabiazinho-4"  # A lista completa de modelos está disponível em https://docs.maritaca.ai/pt/modelos
+    model="S5-nano"  # A lista completa de modelos está disponível em https://docs.maritaca.ai/pt/modelos
 )
 ```
 <details>
@@ -211,10 +211,10 @@ client = openai.OpenAI(
 )
 
 response = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   input="Quanto é 25 + 27?",
 )
-answer = response.output[0].content[0].text
+answer = response.output_text
 
 print(f"Resposta: {answer}")   # Deve imprimir algo como "25 + 27 é igual a 52."
 ```

@@ -8,9 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # Compatibilidade com a OpenAI
 
-A Maritaca API é compatível com as bibliotecas de clientes da OpenAI, tornando fácil experimentar nossos modelos de código aberto em aplicações existentes.
-
-Isso significa que os modelos Sabiá podem ser utilizados em qualquer programa que use as bibliotecas da OpenAI.
+Você pode usar o S5.1 e o S5-nano com as bibliotecas da OpenAI.
 
 ### **Configurando a OpenAI para usar a Maritaca API**
 
@@ -23,7 +21,7 @@ pip install openai
 ```
 
 ### <span className="inline-heading"><span className="geo-icon geo-icon-chain geo-icon-small" aria-hidden="true"></span><span>Configurando o Cliente</span></span>
-A configuração do cliente OpenAI é o primeiro passo para utilizar a API. Certifique-se de fornecer sua chave de API e a URL base personalizada. Ou seja, para utilizar a Maritaca API, basta apontar o endpoint para `https://chat.maritaca.ai/api`, preencher a chave de API com uma chave obtida na plataforma (como descrito em início rápido) e usar um dos modelos Sabiá.
+Configure o cliente com a chave da Maritaca e a URL base `https://chat.maritaca.ai/api`. Informe o modelo em cada requisição.
 ```python
 import os
 import openai
@@ -37,19 +35,19 @@ client = openai.OpenAI(
 
 ### <span className="inline-heading"><span className="geo-icon geo-icon-chat geo-icon-small" aria-hidden="true"></span><span>Realizando uma Requisição</span></span>
 
-Você pode fazer uma requisição para o modelo sabia-4 usando a Responses API.
+Você pode fazer uma requisição para o modelo S5.1 usando a Responses API.
 
 <Tabs>
 <TabItem value="python" label="Python" default>
 ```python
 response = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   instructions="Você é um agente de viagem. Seja descritivo e gentil.",
   input="Me fale sobre o Cristo Redentor",
   max_output_tokens=8000
 )
 
-print(response.output[0].content[0].text)
+print(response.output_text)
 ```
 </TabItem>
 <TabItem value="curl" label="cURL">
@@ -58,7 +56,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer minha_chave" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "instructions": "Você é um agente de viagem. Seja descritivo e gentil.",
     "input": "Me fale sobre o Cristo Redentor",
     "max_output_tokens": 8000
@@ -75,7 +73,7 @@ Você também pode passar uma lista de mensagens como entrada para conversas mul
 <TabItem value="python" label="Python" default>
 ```python
 response = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   input=[
     {"role": "user", "content": "Meu nome é Alice."},
     {"role": "assistant", "content": "Olá Alice! Prazer em conhecê-la."},
@@ -84,7 +82,7 @@ response = client.responses.create(
   max_output_tokens=8000
 )
 
-print(response.output[0].content[0].text)
+print(response.output_text)
 ```
 </TabItem>
 <TabItem value="curl" label="cURL">
@@ -93,7 +91,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer minha_chave" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "input": [
       {"role": "user", "content": "Meu nome é Alice."},
       {"role": "assistant", "content": "Olá Alice! Prazer em conhecê-la."},
@@ -116,7 +114,7 @@ import os
 import openai
 
 stream = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   instructions="Você é um agente de viagem. Seja descritivo e gentil.",
   input="Me fale sobre o Cristo Redentor",
   stream=True,
@@ -133,7 +131,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer minha_chave" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "instructions": "Você é um agente de viagem. Seja descritivo e gentil.",
     "input": "Me fale sobre o Cristo Redentor",
     "stream": true,
@@ -149,7 +147,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
 <TabItem value="python" label="Python" default>
 ```python
 response = client.chat.completions.create(
-  model="sabia-4",
+  model="S5.1",
   messages=[
     {"role": "system", "content": "Você é um agente de viagem. Seja descritivo e gentil."},
     {"role": "user", "content": "Me fale sobre o Cristo Redentor"},
@@ -166,7 +164,7 @@ curl https://chat.maritaca.ai/api/chat/completions \
   -H "Authorization: Bearer minha_chave" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "messages": [{"role": "system", "content": "Você é um agente de viagem. Seja descritivo e gentil."},
                  {"role": "user", "content": "Me fale sobre o Cristo Redentor"}],
     "max_tokens": 8000

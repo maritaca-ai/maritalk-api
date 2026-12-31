@@ -14,8 +14,8 @@ pip install -U langchain langchain-openai langgraph
 export MARITACA_API_KEY="your-key-here"
 ```
 
-The example uses `sabia-4` by default. To use the reasoning model, set
-`MARITACA_MODEL=sabia-4-thinking`.
+The example uses `S5-nano` by default. To use S5.1, set
+`MARITACA_MODEL=S5.1`.
 
 ## Regular call and agent with a tool
 
@@ -27,7 +27,7 @@ from langchain.tools import tool
 from langchain_openai import ChatOpenAI
 
 
-model_name = os.getenv("MARITACA_MODEL", "sabia-4")
+model_name = os.getenv("MARITACA_MODEL", "S5-nano")
 llm = ChatOpenAI(
     model=model_name,
     api_key=os.environ["MARITACA_API_KEY"],
@@ -56,7 +56,7 @@ result = agent.invoke(
 print("Agent:", result["messages"][-1].content)  # 15
 ```
 
-The same code works with `sabia-4` and `sabia-4-thinking`. The agent executes
+The same code works with `S5-nano` and `S5.1`. The agent executes
 the tool locally and adds its result to the message history before requesting
 the final answer from the model.
 

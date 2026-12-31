@@ -23,7 +23,7 @@ Este endpoint faz chamada para o modelo para gerar respostas baseadas em entrada
 
 ---
 ### model `string` <sup class="sup-obrigatorio">Obrigatório</sup>
-Padrão é `sabia-4`. Modelo que irá gerar a resposta.
+Identificador do modelo que vai gerar a resposta. Use, por exemplo, `S5.1`, `S5.1-br-sp` ou `S5-nano`.
 
 ---
 ### messages `array` <sup class="sup-obrigatorio">Obrigatório</sup>
@@ -66,15 +66,9 @@ Mensagens enviadas ao modelo. Espera-se uma lista de mensagens, cada uma com "ro
 ---
 
 ### reasoning_effort `string ou null` <sup class="sup-opcional">Opcional</sup>
-Controla o nível de raciocínio do **S5**. Quando omitido, usa **`xhigh`**.
+O `S5.1` e o `S5.1-br-sp` aceitam `none`, `low` e `xhigh`. Use `none` para desativar o raciocínio. O padrão na API é `xhigh`. Use `low` para respostas rápidas e `xhigh` para tarefas com várias etapas. Omitir o parâmetro ou enviar `null` seleciona o padrão. Outros valores retornam HTTP 400.
 
-| Valor enviado | Nível efetivo no S5 |
-|---|---|
-| `none` | Raciocínio desligado |
-| `minimal` ou `low` | `low` |
-| `medium` | `medium` |
-| `high` ou `xhigh` | `xhigh` |
-| Omitido ou `null` | `xhigh` (padrão) |
+Para o `S5`, o `S5-br-sp` e o `S5-nano`, consulte os níveis do [modelo](/pt/modelos).
 
 ---
 ### frequency_penalty `float ou null` <sup class="sup-opcional">Opcional</sup>
@@ -82,7 +76,7 @@ Padrão é `0`. Intervalo entre -2.0 e 2.0. Valores positivos penalizam tokens c
 
 ---
 ### max_tokens `int ou null` <sup class="sup-opcional">Opcional</sup>
-Define um limite superior para o número de tokens gerados na resposta. Controla o custo para o texto gerado via API.
+Define o máximo de tokens de saída por resposta. Você também pode usar `max_completion_tokens`. No `S5.1` e no `S5.1-br-sp`, o limite é **131.072** tokens, incluindo o raciocínio e a resposta final. A soma da entrada e do limite solicitado deve caber na janela de 1.000.000 de tokens. No S5, o limite de saída continua em 65.536 tokens.
 
 ---
 ### n `int ou null` <sup class="sup-opcional">Opcional</sup> 
@@ -107,9 +101,9 @@ Opções para controlar o comportamento do streaming. Usada apenas se stream=Tru
 
 ---
 ### temperature `float ou null` <sup class="sup-opcional">Opcional</sup>
-`S5`, `S5-br-sp` e `S5-nano` aceitam a mesma faixa de `temperature` do Sabiá 4, de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado (`reasoning_effort="none"`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
 
-Em outros modelos, como o Sabiá 4, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
+Em alguns modelos anteriores, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
 
 Chat Completions omite `temperature` da resposta, dos eventos de streaming e do arquivo de saída do Batch. A mesma regra vale para requisições Flex.
 
@@ -165,7 +159,7 @@ client = openai.OpenAI(
 
 
 completion = client.chat.completions.create(
-  model="sabia-4",
+  model="S5.1",
   messages= [
     {
       "role": "system",
@@ -194,7 +188,7 @@ client = openai.OpenAI(
 
 
 completion = client.chat.completions.create(
-  model="sabia-4",
+  model="S5.1",
   messages= [
     {
       "role": "system",
@@ -241,7 +235,7 @@ functions = [
 
 # Definindo a conversa e o uso de function_call
 completion = client.chat.completions.create(
-    model="sabia-4",
+    model="S5.1",
     messages=[
         {
           "role": "system",
@@ -277,7 +271,7 @@ headers = {
 
 # Corpo da requisição
 data = {
-    "model": "sabia-4",
+    "model": "S5.1",
     "messages": [
         {
             "role": "system",

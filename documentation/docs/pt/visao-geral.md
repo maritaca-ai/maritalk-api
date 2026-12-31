@@ -10,21 +10,23 @@ import S5NanoBenchmarks from '@site/src/components/S5NanoBenchmarks';
 
 # Visão Geral
 
-Os modelos Sabiá, da Maritaca AI, são especializados em português e no contexto brasileiro. Use-os no [chat](https://chat.maritaca.ai/) ou integre aos seus produtos por uma API compatível com a da OpenAI.
+Use o S5.1 no [chat](https://chat.maritaca.ai/) ou integre o S5.1 e o S5-nano aos seus produtos pela API compatível com a da OpenAI.
 
 <S5Cover lang="pt" />
 
 ## Conheça os modelos
 
-O **S5** é nosso modelo mais inteligente. Use-o para analisar documentos, trabalhar com dados, escrever e revisar textos e criar assistentes que executam tarefas com ferramentas. Na API, `S5-br-sp` oferece o mesmo modelo com inferência 100% no Brasil.
+Use o **S5.1** para analisar documentos, escrever código e trabalhar com dados. Ele aceita até 131.072 tokens de saída e tem os mesmos preços e limites por minuto do **S5** nas chamadas em tempo real.
 
-O **S5 Nano** é a versão compacta, com [pesos abertos](https://huggingface.co/maritaca-ai/S5-nano), para tarefas simples em alto volume. Na API, use `S5-nano`.
+O `S5.1` e o `S5` aceitam [Flex](flex-tier). Para Batch, use o `S5`. Para fazer a inferência 100% no Brasil, use `S5.1-br-sp` ou `S5-br-sp`. Entre essas duas versões, apenas o `S5-br-sp` aceita Batch e Flex.
+
+O **S5-nano** é a versão compacta, com [pesos abertos](https://huggingface.co/maritaca-ai/S5-nano), para tarefas simples em alto volume. Na API, use `S5-nano`.
 
 A cobrança considera os tokens de entrada e de saída. Veja os [modelos e suas capacidades](modelos) e os [preços](precos).
 
 ## Comece agora
 
-- [Primeiros passos com o S5](primeiros-passos-s5): exemplos completos em Python e cURL.
+- [Primeiros passos com o S5.1](primeiros-passos-s5): exemplos completos em Python e cURL.
 - [Começo rápido](api/comeco-rapido): obtenha sua chave e faça a primeira chamada.
 - [Compatibilidade com OpenAI](api/openai-compatibilidade): adapte sua integração existente.
 
@@ -36,9 +38,9 @@ Resultados do S5 com esforço `xhigh`, comparados a Luna 6 max, Haiku 5.5 max e 
 
 <S5Benchmarks lang="pt" />
 
-### S5 Nano {#s5-nano}
+### S5-nano {#s5-nano}
 
-Resultados do S5 Nano nos modos Thinking e Instruct, conforme a avaliação publicada no Observatório Maritaca.
+Resultados do S5-nano nos modos Thinking e Instruct, conforme a avaliação publicada no Observatório Maritaca.
 
 <S5NanoBenchmarks lang="pt" />
 

@@ -102,7 +102,7 @@ Reasoning configuration used (S5 models). Does not contain the reasoning text.
 <details>
 <summary>Show properties</summary>
 
-- **effort** (string): Effort used (`xhigh` when not set).
+- **effort** (string) — For `S5.1` and `S5.1-br-sp`, the value is `none` (reasoning disabled), `low`, or `xhigh` (default).
 - **summary** (string or null): Requested summary type (`auto` shows up as `detailed`).
 - **context** (string): `all_turns` or `current_turn`.
 - **mode** (string): Always `"standard"`.
@@ -171,7 +171,7 @@ System instructions sent in the request.
 
 ### temperature `float or null`
 
-The temperature used for generation, including on the Flex tier. For example, if you send `temperature=0.5` to S5, this field returns `1` with reasoning enabled and `0.7` with reasoning disabled.
+The temperature used for generation. `S5.1` and `S5.1-br-sp` return `0.7` for `none` and `1` for `low` or `xhigh`.
 
 ---
 
@@ -266,8 +266,16 @@ On S5 models, the `reasoning` item is the first output item (`output_index` 0) a
   "object": "response",
   "created_at": 1234567890,
   "status": "completed",
-  "model": "sabia-4",
+  "model": "S5.1",
+  "reasoning": {"effort": "low"},
   "output": [
+    {
+      "id": "rs_6f1c0d3e",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABp...",
+      "summary": []
+    },
     {
       "id": "msg-def456",
       "type": "message",
@@ -284,16 +292,16 @@ On S5 models, the `reasoning` item is the first output item (`output_index` 0) a
   ],
   "usage": {
     "input_tokens": 12,
-    "output_tokens": 8,
-    "total_tokens": 20,
+    "output_tokens": 24,
+    "total_tokens": 36,
     "input_tokens_details": {
       "cached_tokens": 0
     },
     "output_tokens_details": {
-      "reasoning_tokens": 0
+      "reasoning_tokens": 16
     }
   },
-  "temperature": 0.7,
+  "temperature": 1,
   "top_p": 0.95,
   "max_output_tokens": null,
   "instructions": null,
@@ -307,13 +315,13 @@ On S5 models, the `reasoning` item is the first output item (`output_index` 0) a
 }
 ```
 
-### Example with reasoning (S5)
+### Example with reasoning (S5.1)
 ```json
 {
   "id": "resp-7c1e9a2b",
   "object": "response",
   "status": "completed",
-  "model": "S5",
+  "model": "S5.1",
   "output": [
     {
       "id": "rs_6f1c0d3e",
@@ -357,8 +365,16 @@ On S5 models, the `reasoning` item is the first output item (`output_index` 0) a
   "object": "response",
   "created_at": 1234567890,
   "status": "completed",
-  "model": "sabia-4",
+  "model": "S5.1",
+  "reasoning": {"effort": "low"},
   "output": [
+    {
+      "id": "rs_6f1c0d3e",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABp...",
+      "summary": []
+    },
     {
       "id": "fc-abc123",
       "type": "function_call",
@@ -370,8 +386,9 @@ On S5 models, the `reasoning` item is the first output item (`output_index` 0) a
   ],
   "usage": {
     "input_tokens": 25,
-    "output_tokens": 15,
-    "total_tokens": 40
+    "output_tokens": 31,
+    "total_tokens": 56,
+    "output_tokens_details": {"reasoning_tokens": 16}
   }
 }
 ```

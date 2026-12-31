@@ -5,7 +5,7 @@ title: Raciocínio
 
 # Raciocínio
 
-Os modelos S5 (`S5`, `S5-br-sp` e `S5-nano`) pensam antes de responder. Eles geram uma cadeia interna de raciocínio, analisam o pedido, planejam e só então escrevem a resposta ou chamam uma ferramenta. Isso os torna bons em problemas com várias etapas, em fluxos agênticos e em chamadas de função encadeadas.
+Os modelos S5 (`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano`) pensam antes de responder. Eles geram uma cadeia interna de raciocínio, analisam o pedido, planejam e só então escrevem a resposta ou chamam uma ferramenta. Isso os torna bons em problemas com várias etapas, em fluxos agênticos e em chamadas de função encadeadas.
 
 Na Responses API, o raciocínio aparece no `output` como um item do tipo `reasoning`. O texto do raciocínio é **confidencial**: ele vem sempre **cifrado**, no campo `encrypted_content`, e só a Maritaca consegue lê-lo. Para o modelo continuar de onde parou, devolva esse item na próxima chamada, como no fluxo dos modelos de raciocínio da OpenAI.
 
@@ -23,8 +23,8 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="S5",
-    reasoning={"effort": "medium"},
+    model="S5.1",
+    reasoning={"effort": "low"},
     input="Um trem sai de Campinas às 8h a 80 km/h. Outro sai de São Paulo, a 90 km de distância, "
           "às 8h30 a 100 km/h, no sentido oposto. A que horas eles se cruzam?",
 )
@@ -33,31 +33,30 @@ print(response.output_text)
 ```
 
 :::tip Leia a resposta com `output_text`
-Nos modelos S5 o primeiro item de `output` é o `reasoning`, e a mensagem vem depois. Use `response.output_text` (que junta o texto de todas as mensagens) em vez de `response.output[0].content[0].text`.
+Com o raciocínio ativado, o item `reasoning` aparece antes da mensagem em `output`. Use `response.output_text` para ler o texto da resposta.
 :::
 
 ## Esforço de raciocínio
 
-O parâmetro `reasoning.effort` controla quanto o modelo pensa antes de responder.
+No `S5.1` e no `S5.1-br-sp`, escolha um dos três valores de `reasoning.effort`.
 
-| Valor | Comportamento |
+| Valor | Quando usar |
 |---|---|
-| `none` | Desliga o raciocínio. Respostas mais rápidas e baratas. |
-| `minimal`, `low` | Raciocínio curto. `minimal` equivale a `low`. |
-| `medium` | Equilíbrio entre qualidade e custo. |
-| `high`, `xhigh`, `max` | Raciocínio mais longo, para problemas difíceis. `high` e `max` equivalem a `xhigh`. |
+| `none` | Para responder diretamente, sem gerar tokens de raciocínio. |
+| `low` | Para respostas rápidas, como extrair um dado de um documento. |
+| `xhigh` | Para problemas com várias etapas, como investigar um erro no código. |
 
-Sem `reasoning.effort`, o padrão é `xhigh`. Use `none` ou `low` para conversas e extrações simples e deixe o padrão para problemas com várias etapas.
+A API usa `xhigh` quando você omite o parâmetro ou envia `null`. Outros valores retornam HTTP 400. No chat, o padrão é **Baixo (recomendado)** (`low`). Selecione **Sem raciocínio** para usar `none` ou **Máximo** para usar `xhigh`.
 
-O mesmo controle existe na Chat Completions API, pelo parâmetro `reasoning_effort` (veja [Primeiros passos com o S5](primeiros-passos-s5)).
+O mesmo controle existe na Chat Completions API, pelo parâmetro `reasoning_effort` (veja [Primeiros passos com o S5.1](primeiros-passos-s5)).
 
 ## Temperatura
 
-`S5`, `S5-br-sp` e `S5-nano` aceitam a mesma faixa de `temperature` do Sabiá 4, de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado.
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
 
 ## Como o raciocínio funciona
 
-A cada chamada, o S5 gera **tokens de raciocínio** antes da resposta. Eles:
+Com o raciocínio ativado, o S5.1 gera **tokens de raciocínio** antes da resposta. Eles:
 
 - são cobrados como tokens de saída e aparecem em `usage.output_tokens_details.reasoning_tokens`;
 - ocupam espaço na janela de contexto e contam no limite de `max_output_tokens`;
@@ -80,7 +79,7 @@ A cada chamada, o S5 gera **tokens de raciocínio** antes da resposta. Eles:
       "content": [{"type": "output_text", "text": "Eles se cruzam por volta das 8h47.", "annotations": []}]
     }
   ],
-  "reasoning": {"effort": "medium", "summary": null, "context": "all_turns", "mode": "standard"},
+  "reasoning": {"effort": "low", "summary": null, "context": "all_turns", "mode": "standard"},
   "usage": {
     "input_tokens": 61,
     "output_tokens": 812,
@@ -119,7 +118,7 @@ tools = [{
 }]
 
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     input="Vou a Campinas hoje. Preciso de guarda-chuva?",
     tools=tools,
 )
@@ -128,7 +127,7 @@ call = next(item for item in response.output if item.type == "function_call")
 resultado = {"temperatura": 24, "chuva": "forte"}  # sua função de verdade aqui
 
 final = client.responses.create(
-    model="S5",
+    model="S5.1",
     previous_response_id=response.id,
     input=[{
         "type": "function_call_output",
@@ -150,7 +149,7 @@ Se você não quer que nada fique guardado (por exemplo, por política de reten�
 context = [{"role": "user", "content": "Vou a Campinas hoje. Preciso de guarda-chuva?"}]
 
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     input=context,
     tools=tools,
     store=False,
@@ -166,7 +165,7 @@ context.append({
     "output": json.dumps({"temperatura": 24, "chuva": "forte"}),
 })
 
-final = client.responses.create(model="S5", input=context, tools=tools, store=False)
+final = client.responses.create(model="S5.1", input=context, tools=tools, store=False)
 print(final.output_text)
 ```
 
@@ -185,7 +184,7 @@ Por padrão (`reasoning.context: "all_turns"`), o modelo vê o raciocínio de to
 
 ```python
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     previous_response_id=anterior.id,
     input="E amanhã?",
     reasoning={"context": "current_turn"},
@@ -204,7 +203,7 @@ O raciocínio em si não é exposto, mas você pode pedir um **resumo** legível
 
 ```python
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     input="Quanto é 17 × 23? Explique.",
     reasoning={"effort": "low", "summary": "auto"},
 )
@@ -223,7 +222,7 @@ No streaming, o item `reasoning` é o primeiro item de saída (`output_index` 0)
 
 ```python
 stream = client.responses.create(
-    model="S5",
+    model="S5.1",
     input="Explique em duas frases como funciona o Pix.",
     reasoning={"effort": "low"},
     stream=True,
@@ -289,5 +288,5 @@ Diferenças em relação ao S5:
 ## Dicas
 
 - **Fluxos agênticos:** devolva sempre os itens `reasoning` (ou use `previous_response_id`). Sem eles o modelo recomeça o raciocínio a cada etapa e gasta mais tokens.
-- **Custo e latência:** comece com `low` ou `medium` e só suba o esforço se a qualidade não bastar.
+- **Custo e latência:** comece com `low` e compare a qualidade das respostas com `xhigh`.
 - **Instruções:** diga o objetivo e as restrições; não é preciso pedir "pense passo a passo", o modelo já faz isso.

@@ -9,10 +9,7 @@ endpoint da Maritaca em `base_url`.
 
 :::note Migração da integração antiga
 
-A classe `ChatMaritalk`, disponível em `langchain-community`, é uma integração
-legada. Exemplos que usam `sabia-2-small` ou `sabia-2-medium` também estão
-desatualizados, pois esses modelos foram descontinuados. Use a configuração
-abaixo com `ChatOpenAI` e um modelo atual.
+A integração `ChatMaritalk` do pacote `langchain-community` é legada. Para novos projetos, use `ChatOpenAI` com um modelo atual.
 
 :::
 
@@ -39,7 +36,7 @@ import os
 from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(
-    model="sabia-4",
+    model="S5-nano",
     api_key=os.environ["MARITACA_API_KEY"],
     base_url="https://chat.maritaca.ai/api",
 )
@@ -58,14 +55,14 @@ Os dois modelos podem ser usados com a mesma configuração:
 
 | Modelo | Quando usar |
 |---|---|
-| `sabia-4` | Uso geral, com bom equilíbrio entre qualidade, velocidade e custo. |
-| `sabia-4-thinking` | Tarefas complexas que se beneficiam de raciocínio antes da resposta. |
+| `S5-nano` | Classificação e extração de dados em alto volume. |
+| `S5.1` | Tarefas complexas que se beneficiam de raciocínio antes da resposta. |
 
-Para usar o modelo de raciocínio, altere somente o nome do modelo:
+Para usar o S5.1, altere apenas o nome do modelo.
 
 ```python
 llm = ChatOpenAI(
-    model="sabia-4-thinking",
+    model="S5.1",
     api_key=os.environ["MARITACA_API_KEY"],
     base_url="https://chat.maritaca.ai/api",
 )
@@ -96,7 +93,7 @@ def multiply(a: int, b: int) -> int:
 
 
 llm = ChatOpenAI(
-    model="sabia-4-thinking",
+    model="S5.1",
     api_key=os.environ["MARITACA_API_KEY"],
     base_url="https://chat.maritaca.ai/api",
 )
@@ -121,6 +118,6 @@ final_response = llm.bind_tools([multiply]).invoke(messages)
 print(final_response.content)  # 42
 ```
 
-Esse fluxo funciona tanto com `sabia-4` quanto com `sabia-4-thinking`. Para mais
+Esse fluxo funciona tanto com `S5-nano` quanto com `S5.1`. Para mais
 detalhes sobre mensagens, chains e agentes, consulte a
 [documentação do ChatOpenAI](https://docs.langchain.com/oss/python/integrations/chat/openai).

@@ -7,6 +7,8 @@ title: Flex Tier
 
 O Flex Tier oferece **50% de desconto** em requisições síncronas (tempo real), sujeitas a disponibilidade de capacidade. Quando não há capacidade disponível imediata, a requisição entra em uma fila e aguarda por **até 5 minutos** antes de retornar o código HTTP `429`. Se a fila estiver cheia no momento da requisição, a API retorna `429` imediatamente.
 
+O Flex está disponível para `S5.1`, `S5`, `S5-nano` e `S5-br-sp`. O `S5.1` tem uma fila independente da do `S5`. A versão `S5.1-br-sp` aceita apenas a modalidade padrão.
+
 ## Como usar
 
 Para ativar o Flex Tier, basta incluir o parâmetro `service_tier: "flex"` na sua requisição:
@@ -20,7 +22,7 @@ client = openai.OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="sabiazinho-4",
+    model="S5.1",
     messages=[
         {"role": "user", "content": "Qual a capital do Brasil?"},
     ],
@@ -62,7 +64,7 @@ client = openai.OpenAI(
     base_url="https://chat.maritaca.ai/api",
 )
 
-def chat_flex_with_retry(messages, model="sabiazinho-4", max_retries=5):
+def chat_flex_with_retry(messages, model="S5-nano", max_retries=5):
     for attempt in range(max_retries):
         try:
             response = client.chat.completions.create(

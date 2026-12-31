@@ -5,9 +5,9 @@ title: Geração de imagens
 
 # Geração de imagens
 
-A geração de imagens é uma [ferramenta integrada](ferramentas.md): o modelo Sabiá **cria imagens a partir de texto e edita ou combina imagens que você envia na própria requisição**. Assim como as demais ferramentas integradas, ela roda no servidor como um fluxo agêntico. O modelo decide quando gerar, escreve o prompt da imagem e devolve a resposta final junto com as imagens prontas.
+A geração de imagens é uma [ferramenta integrada](ferramentas.md): o modelo **cria imagens a partir de texto e edita ou combina imagens que você envia na própria requisição**. Assim como as demais ferramentas integradas, ela roda no servidor como um fluxo agêntico. O modelo decide quando gerar, escreve o prompt da imagem e devolve a resposta final junto com as imagens prontas.
 
-Disponível nos modelos com ferramentas integradas: **`S5`**, **`S5-nano`**, **`sabia-4`** e **`sabia-4-thinking`**. As imagens saem em JPEG, 1024×1024.
+Disponível nos modelos com ferramentas integradas: **`S5.1`**, **`S5.1-br-sp`**, **`S5`**, **`S5-br-sp`** e **`S5-nano`**. As imagens saem em JPEG, 1024×1024.
 
 ## Gerando uma imagem
 
@@ -20,7 +20,7 @@ curl https://chat.maritaca.ai/api/chat/completions \
   -H "Authorization: Bearer $MARITACA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "S5",
+    "model": "S5.1",
     "stream": false,
     "image_generation": true,
     "messages": [
@@ -36,7 +36,7 @@ from openai import OpenAI
 client = OpenAI(api_key=MARITACA_API_KEY, base_url="https://chat.maritaca.ai/api")
 
 response = client.chat.completions.create(
-    model="S5",
+    model="S5.1",
     stream=False,
     messages=[{"role": "user", "content": "Gere uma imagem de um farol no litoral catarinense ao amanhecer, estilo fotográfico."}],
     extra_body={"image_generation": True},
@@ -76,7 +76,7 @@ from openai import OpenAI
 client = OpenAI(api_key=MARITACA_API_KEY, base_url="https://chat.maritaca.ai/api")
 
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     input="Desenhe um ícone minimalista de uma maritaca verde, fundo branco.",
     tools=[{"type": "image_generation"}],
 )
@@ -118,7 +118,7 @@ with open("foto.jpg", "rb") as f:
     foto_b64 = base64.b64encode(f.read()).decode()
 
 response = client.chat.completions.create(
-    model="S5",
+    model="S5.1",
     stream=False,
     messages=[{
         "role": "user",
@@ -135,7 +135,7 @@ Na Responses API:
 
 ```python
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     tools=[{"type": "image_generation"}],
     input=[{
         "role": "user",
@@ -183,6 +183,6 @@ Os prompts e as imagens passam por filtros de segurança. Se um pedido for bloqu
 ## Observações e limitações
 
 - **Streaming não é suportado**: envie `stream: false`. Uma requisição em streaming com `image_generation` retorna erro `400` (`streaming_not_supported`).
-- Em modelos sem ferramentas integradas (por exemplo, `sabiazinho-4`), a API retorna erro `400` (`tool_not_supported_for_model`).
+- Em modelos sem ferramentas integradas, a API retorna erro `400` (`tool_not_supported_for_model`).
 - Ativar `image_generation` não obriga o modelo a gerar uma imagem: ele só gera quando o pedido pede uma. Requisições sem geração não têm a cobrança de imagem.
 - Você pode combinar `image_generation` com as outras [ferramentas integradas](ferramentas.md), como `web_search`, e com as suas próprias [ferramentas de função](chamada-funcao.md).

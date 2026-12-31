@@ -30,8 +30,8 @@ Adicione **OpenAI Chat Model** ao slot **Chat Model** da chain ou do agente e
 configure:
 
 - **Credential:** `Maritaca AI`.
-- **Model:** selecione o modo **ID** e informe `sabia-4` ou
-  `sabia-4-thinking`.
+- **Model:** selecione o modo **ID** e informe `S5-nano` ou
+  `S5.1`.
 - **Use Responses API:** desativado.
 
 Desativar **Use Responses API** faz o sub-nó usar Chat Completions, que é o
@@ -82,16 +82,16 @@ Para enviar uma chamada direta, configure um nó **HTTP Request**:
 
 ```json
 {
-  "model": "sabia-4",
+  "model": "S5-nano",
   "messages": [
     {
       "role": "user",
       "content": "Quanto é 25 + 27? Inclua 52 na resposta."
     }
   ],
+  "reasoning_effort": "none",
   "max_tokens": 100
 }
 ```
 
-Para usar o modelo de raciocínio, troque apenas `model` por
-`sabia-4-thinking`. Não coloque a chave diretamente no JSON do workflow.
+Para usar o S5.1, defina `model` como `S5.1`. Não coloque a chave diretamente no JSON do workflow.

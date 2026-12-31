@@ -8,7 +8,7 @@
 - [Exemplo de uso](#exemplo-de-uso)
 - [Exemplo de uso em JavaScript](https://docs.maritaca.ai/pt/examples/csharp-js)
 - [Exemplo de uso em C#](https://docs.maritaca.ai/pt/examples/csharp-js)
-- [Exemplo LangChain com Sabiá 4 e tools](https://docs.maritaca.ai/pt/examples/langchain)
+- [Exemplo de ferramentas com LangChain](https://docs.maritaca.ai/pt/examples/langchain)
 - [Exemplo Maritaca no LlamaIndex](https://docs.maritaca.ai/pt/examples/llama-index)
 - [Documentação da API](https://docs.maritaca.ai)
 
@@ -19,7 +19,7 @@
 
 # Introdução
 Este repositório contém o código e a documentação explicando como usar a API da MariTalk e a versão local para deploy on-premises.
-A MariTalk é uma assistente baseada nos modelos da família Sabiá, especialmente treinados para entender bem o português e o contexto brasileiro.
+A API permite integrar o S5.1 e o S5-nano aos seus aplicativos.
 
 A cobrança pelo uso dos modelos é baseada no volume de tokens, considerando tanto os dados de entrada quanto os de saída.
 
@@ -32,9 +32,7 @@ Novos usuários recebem R$20 em créditos da API ao cadastrarem um cartão de cr
 
 # A API da MariTalk é compatível com a API da Open AI
 
-Isso significa que os modelos Sabiá podem ser utilizados em qualquer programa que use as bibliotecas da Open AI.
-
-Para tanto, basta apontar o endpoint para `https://chat.maritaca.ai/api` e usar um dos modelos Sabiá.
+Configure o cliente da OpenAI com a URL base `https://chat.maritaca.ai/api`, a chave da Maritaca e o modelo que você quer usar.
 
 Veja o exemplo em Python a seguir:
 
@@ -53,10 +51,10 @@ client = openai.OpenAI(
 )
 
 response = client.responses.create(
-    model="sabia-4",   # ** Esta linha de código que foi trocada **
+    model="S5.1",   # ** Esta linha de código que foi trocada **
     input="Quanto é 25 + 27?",
 )
-answer = response.output[0].content[0].text
+answer = response.output_text
 
 print(answer)  # Deve imprimir algo como "25 + 27 é 52"
 ```
@@ -90,10 +88,10 @@ client = openai.OpenAI(
 )
 
 response = client.responses.create(
-    model="sabia-4",  # No momento, os modelos recomendados são sabia-4 e sabiazinho-4
+    model="S5-nano",
     input="Quanto é 25 + 27?",
 )
-answer = response.output[0].content[0].text
+answer = response.output_text
 
 print(f"Resposta: {answer}")   # Deve imprimir algo como "25 + 27 é igual a 52."
 ```
@@ -106,10 +104,10 @@ Para tarefas de geração de texto longo, como a criação de um artigo extenso 
 
 ```python
 stream = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input=messages,
     max_output_tokens=200,
-    temperature=0.7,
+    reasoning={"effort": "none"},
     stream=True,
 )
 for event in stream:
@@ -130,10 +128,10 @@ async def consume_stream():
         base_url="https://chat.maritaca.ai/api",
     )
     stream = await client.responses.create(
-        model="sabia-4",
+        model="S5.1",
         input=messages,
         max_output_tokens=200,
-        temperature=0.7,
+        reasoning={"effort": "none"},
         stream=True,
     )
     async for event in stream:
@@ -159,12 +157,12 @@ messages = [
 ]
 
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input=messages,
     max_output_tokens=200,
-    temperature=0.7,
+    reasoning={"effort": "none"},
 )
-answer = response.output[0].content[0].text
+answer = response.output_text
 
 print(f"Resposta: {answer}")   # Deve imprimir algo como "nemo, dory e neptuno."
 ```
@@ -189,34 +187,21 @@ Resenha: Apesar de longo, valeu o ingresso..
 Classe:"""
 
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input=prompt,
     max_output_tokens=20,
-    temperature=0.0,
+    reasoning={"effort": "none"},
 )
-answer = response.output[0].content[0].text
+answer = response.output_text
 
 print(f"Resposta: {answer.strip()}")  # Deve imprimir "positiva"
 ```
 
-Para tarefas com apenas uma resposta correta, como no exemplo acima, é recomendado usar `temperature=0.0`. Isso garante que a mesma resposta seja gerada dado um prompt específico.
+Com `reasoning={"effort": "none"}`, a resposta é gerada sem raciocínio. Veja o [guia de raciocínio](https://docs.maritaca.ai/pt/raciocinio).
 
-Para tarefas de geração de textos diversos ou longos, é recomendado usar `temperature=0.7`. Quanto maior a temperatura, mais diversos serão os textos gerados, mas há maior chance de o modelo "alucinar" e gerar textos sem sentido. Quanto menor a temperatura, a resposta é mais conservadora, mas corre o risco de gerar textos repetidos.
+## Como conferir o consumo de tokens?
 
-## Como saber o número de tokens que serão cobrados?
-Para saber de antemão o quanto suas requisições irão custar, use a função `count_tokens` para saber o número de tokens em um dado prompt.
-
-Exemplo de uso:
-```python
-from maritalk import count_tokens
-
-prompt = "Com quantos paus se faz uma canoa?"
-
-total_tokens = count_tokens(prompt, model="sabia-4")
-
-print(f'O prompt "{prompt}" contém {total_tokens} tokens.')
-```
-
+Na Responses API, consulte `response.usage.input_tokens` e `response.usage.output_tokens`. Para detalhes sobre cache e cobrança, consulte os [preços](https://docs.maritaca.ai/pt/precos).
 
 # Web Chat
 
@@ -227,12 +212,4 @@ Teste a MariTalk via interface web em:
 
 # Citação
 
-Para referenciar os modelos da família [Sabiá-2](https://www.maritaca.ai/sabia-2), por favor, cite nosso [relatório técnico](https://arxiv.org/abs/2403.09887).
-
-```bibtext
-@article{maritaca2024sabia2,
-  title={Sabi{\'a}-2: A New Generation of Portuguese Large Language Models},
-  author={Sales Almeida, Thales and Abonizio, Hugo and Nogueira, Rodrigo and Pires, Ramon},
-  year={2024}
-}
-```
+Para citar o [relatório técnico da segunda geração](https://arxiv.org/abs/2403.09887), use a [referência em BibTeX](CITATION.bib).

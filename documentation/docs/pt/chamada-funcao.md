@@ -4,9 +4,9 @@ title: Chamada de funções
 ---
 
 # Chamada de funções
-A chamada de função permite a conexão de modelos como o sabiá-3 a ferramentas e sistemas externos do lado do cliente. Com essa funcionalidade, é possível criar agentes que executam tarefas autônomas, interagindo com APIs e sistemas externos para realizar ações específicas, como consultar dados, automatizar processos ou tomar decisões.
+Com chamadas de função, o S5.1 e o S5-nano podem solicitar ações ao seu aplicativo. Você define as funções, executa as chamadas e devolve os resultados ao modelo.
 
-Aqui está um exemplo de como fornecer ferramentas para o sabiá-3 usando a Responses API:
+O exemplo usa a Responses API para fornecer ferramentas ao S5.1.
 
 ## Como usar a chamada de funções
 
@@ -86,7 +86,7 @@ client = openai.OpenAI(
 )
 
 response = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   instructions="Você é um assistente que fornece previsão do tempo.",
   input="Qual é a previsão do tempo para o Rio de Janeiro?",
   tools=tools,  # Aqui registramos as ferramentas que o assistente pode chamar
@@ -162,6 +162,7 @@ tools = [
 Agora, configuramos o cliente para que o assistente interaja com o usuário. O assistente receberá uma mensagem do usuário, que pede os IDs de dois clientes e deseja saber a soma desses dois IDs.
 
 ```python
+import os
 import openai
 import json
 
@@ -171,9 +172,8 @@ client = openai.OpenAI(
 )
 
 response = client.responses.create(
-  model="sabia-4",
+  model="S5.1",
   input="What is the id for the clients alexandre and helena? what is the sum of both of them",
-  temperature=0.0,
   tools=tools,  # Passamos as ferramentas registradas
 )
 ```
@@ -220,16 +220,16 @@ Depois de gerar os IDs para os clientes, preparamos a resposta final, que inclui
 
 ```python
 final_response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input=[
         {"role": "user", "content": "What is the id for the clients alexandre and helena? what is the sum of both of them"},
-        *[{"type": "function_call", "call_id": item.call_id, "name": item.name, "arguments": item.arguments} for item in response.output if item.type == "function_call"],
+        *response.output,
         *all_tool_outputs  # Incluímos os itens de saída das chamadas de função
     ],
 )
 
 # Imprimimos a resposta final do assistente
-print(final_response.output[0].content[0].text)
+print(final_response.output_text)
 
 ```
 <br/>

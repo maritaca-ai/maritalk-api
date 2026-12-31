@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # Responses API
 
-The Responses API is the primary interface for interacting with Sabiá models. It provides a single, cohesive surface for generating text, calling external functions, producing structured outputs, and building multi-turn conversation flows — all through one endpoint.
+The Responses API is the primary interface for interacting with Maritaca models. It provides a single, cohesive surface for generating text, calling external functions, producing structured outputs, and building multi-turn conversation flows — all through one endpoint.
 
 If you already use the Chat Completions API, the Responses API is its natural evolution: same compatibility with the OpenAI SDK, but with a more expressive interface and additional features that simplify complex integrations.
 
@@ -21,7 +21,7 @@ The Responses API replaces Chat Completions as the recommended interface for new
 | Endpoint | `POST /v1/chat/completions` | `POST /v1/responses` |
 | Input | `messages` (list of messages) | `input` (string or list of items) |
 | System instructions | Via message with `role: "system"` | Dedicated `instructions` parameter |
-| Output | `choices[0].message.content` | `output[0].content[0].text` |
+| Output | `choices[0].message.content` | `output_text` |
 | Streaming | (`chat.completion.chunk`) | (`response.output_text.delta`, `response.completed`, etc.) |
 | Function calling | Via `tool_calls` in message | Typed `function_call` items in output |
 | Structured outputs | `response_format` | `text.format` with `json_schema` |
@@ -35,12 +35,12 @@ Migration is straightforward. Compare the two equivalent examples:
 **Chat Completions:**
 ```python
 response = client.chat.completions.create(
-    model="sabia-4",
+    model="S5.1",
     messages=[
         {"role": "system", "content": "Respond concisely."},
         {"role": "user", "content": "What is the capital of Brazil?"},
     ],
-    max_tokens=200,
+    reasoning_effort="low",
 )
 print(response.choices[0].message.content)
 ```
@@ -48,15 +48,15 @@ print(response.choices[0].message.content)
 **Responses API:**
 ```python
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     instructions="Respond concisely.",
     input="What is the capital of Brazil?",
-    max_output_tokens=200,
+    reasoning={"effort": "low"},
 )
-print(response.output[0].content[0].text)
+print(response.output_text)
 ```
 
-The main changes are: `messages` becomes `input`, the `system` message becomes the `instructions` parameter, `max_tokens` becomes `max_output_tokens`, and accessing the response changes from `choices[0].message.content` to `output[0].content[0].text`.
+The main changes are: `messages` becomes `input`, the `system` message becomes the `instructions` parameter, `max_tokens` becomes `max_output_tokens`, and accessing the response changes from `choices[0].message.content` to `output_text`.
 
 ---
 
@@ -82,11 +82,11 @@ client = openai.OpenAI(
 )
 
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input="What is the capital of Brazil?",
 )
 
-print(response.output[0].content[0].text)
+print(response.output_text)
 # "The capital of Brazil is Brasília."
 ```
 
@@ -98,7 +98,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "input": "What is the capital of Brazil?"
   }'
 ```
@@ -117,7 +117,7 @@ Use when you have a single question, with no need for prior context:
 
 ```python
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input="What is the capital of Brazil?",
 )
 ```
@@ -128,7 +128,7 @@ Use when you need to maintain conversation history or define roles (user, assist
 
 ```python
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input=[
         {"role": "user", "content": "My name is Alice."},
         {"role": "assistant", "content": "Hello Alice! Nice to meet you."},
@@ -136,7 +136,7 @@ response = client.responses.create(
     ],
 )
 
-print(response.output[0].content[0].text)  # Should mention "Alice"
+print(response.output_text)  # Should mention "Alice"
 ```
 
 Supported roles: `user` (user), `assistant` (model), `system` (system instructions), and `developer` (developer instructions).
@@ -163,12 +163,12 @@ Supported roles: `user` (user), `assistant` (model), `system` (system instructio
 
 ```python
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     instructions="You are a history teacher. Respond in a didactic way.",
     input="Who was Dom Pedro I?",
 )
 
-print(response.output[0].content[0].text)
+print(response.output_text)
 ```
 
 ## Streaming (real-time response)
@@ -180,7 +180,7 @@ By default, the API waits for the model to generate the entire response before r
 
 ```python
 stream = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input="Tell a brief story about Brazil.",
     stream=True,
 )
@@ -198,7 +198,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "input": "Tell a brief story about Brazil.",
     "stream": true
   }'
@@ -229,13 +229,13 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
 
 ## Reasoning (S5)
 
-On S5 models, `output` starts with a `reasoning` item, with the model's reasoning encrypted in `encrypted_content`, and the message comes after it. On `S5-nano` (open weights), the reasoning comes as plain text in `content`, unencrypted. Read the answer with `response.output_text`. To let the model resume its reasoning across calls (for example, after a function call), use `previous_response_id` or pass the `output` items back as input. Effort is set with `reasoning.effort` (`reasoning_effort` in Chat Completions). For S5, `minimal` is equivalent to `low` and `high` is equivalent to `xhigh`. If omitted, it defaults to **`xhigh`**; `none` disables reasoning.
+On S5 models with reasoning enabled, `output` starts with a `reasoning` item, with the model's reasoning encrypted in `encrypted_content`, and the message comes after it. On `S5-nano` (open weights), the reasoning comes as plain text in `content`, unencrypted. Read the answer with `response.output_text`. To let the model resume its reasoning across calls (for example, after a function call), use `previous_response_id` or pass the `output` items back as input. Effort is set with `reasoning.effort` (`reasoning_effort` in Chat Completions). `S5.1` and `S5.1-br-sp` accept `none`, `low`, and `xhigh`. Use `none` to disable reasoning. The API defaults to `xhigh`.
 
-Like Sabiá 4, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled. The `response.temperature` field reports the temperature used for generation, including on Flex and in streaming events.
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`). The `response.temperature` field reports the temperature used for generation, including in streaming events.
 
 ```python
 response = client.responses.create(
-    model="S5",
+    model="S5.1",
     temperature=0.5,
     reasoning={"effort": "low"},
     input="What is the greatest common divisor of 84 and 120?",
@@ -302,14 +302,13 @@ tools = [
 ]
 
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input="What's the weather forecast in Rio de Janeiro?",
     tools=tools,
 )
 
 # Verify the model requested a function call
-tool_call = response.output[0]
-assert tool_call.type == "function_call"
+tool_call = next(item for item in response.output if item.type == "function_call")
 
 print(f"Function: {tool_call.name}")         # "get_weather"
 print(f"Arguments: {tool_call.arguments}")   # '{"latitude": -22.9068, "longitude": -43.1729}'
@@ -323,15 +322,10 @@ print(f"Real API data: {real_result}")
 
 # Send the result back to the model for the final response
 final_response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input=[
         {"role": "user", "content": "What's the weather forecast in Rio de Janeiro?"},
-        {
-            "type": "function_call",
-            "call_id": tool_call.call_id,
-            "name": tool_call.name,
-            "arguments": tool_call.arguments,
-        },
+        *response.output,
         {
             "type": "function_call_output",
             "call_id": tool_call.call_id,
@@ -341,7 +335,7 @@ final_response = client.responses.create(
     tools=tools,
 )
 
-print(final_response.output[0].content[0].text)
+print(final_response.output_text)
 # "The weather forecast in Rio de Janeiro indicates a current temperature of 24.8°C."
 ```
 
@@ -371,7 +365,7 @@ class ExtractedEvents(BaseModel):
 
 # 2. Send with structured format
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     instructions="Extract the events mentioned in the text.",
     input="The 2014 World Cup was held in Brazil. "
           "The 2016 Olympics took place in Rio de Janeiro.",
@@ -386,7 +380,7 @@ response = client.responses.create(
 )
 
 # 3. Parse and validate the result
-raw_json = response.output[0].content[0].text
+raw_json = response.output_text
 data = json.loads(raw_json)
 result = ExtractedEvents.model_validate(data)
 
@@ -411,7 +405,7 @@ client = openai.OpenAI(
 )
 
 stream = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input="Explain the importance of the Amazon Rainforest in 3 paragraphs.",
     stream=True,
 )
@@ -462,12 +456,12 @@ while True:
     history.append({"role": "user", "content": user_input})
 
     response = client.responses.create(
-        model="sabia-4",
+        model="S5.1",
         instructions="You are a friendly and helpful assistant.",
         input=history,
     )
 
-    assistant_message = response.output[0].content[0].text
+    assistant_message = response.output_text
     history.append({"role": "assistant", "content": assistant_message})
 
     print(f"Assistant: {assistant_message}")

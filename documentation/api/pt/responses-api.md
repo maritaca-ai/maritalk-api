@@ -23,7 +23,7 @@ Envia uma pergunta ao modelo e recebe uma resposta. Suporta texto simples, conve
 
 ---
 ### model `string` <sup class="sup-obrigatorio">Obrigatório</sup>
-Modelo a ser usado (ex: `sabia-4`).
+Identificador do modelo, como `S5.1` ou `S5.1-br-sp`.
 
 ---
 ### input `string ou array` <sup class="sup-obrigatorio">Obrigatório</sup>
@@ -80,7 +80,7 @@ Configuração do raciocínio (modelos S5). Se `reasoning` ou `reasoning.effort`
 <details>
 <summary>Mostrar propriedades</summary>
 
-- **effort** (string ou null): Quanto o modelo pensa antes de responder: `none`, `minimal`, `low`, `medium`, `high`, `xhigh` ou `max`. Padrão: `xhigh`. `minimal` equivale a `low`; `high` e `max` equivalem a `xhigh`; `none` desliga o raciocínio.
+- **effort** (string ou null) — O `S5.1` e o `S5.1-br-sp` aceitam `none`, `low` e `xhigh`. Use `none` para desativar o raciocínio. O padrão na API é `xhigh`.
 - **summary** (string): Pede um resumo legível do raciocínio no item `reasoning`: `auto` (igual a `detailed`), `concise` ou `detailed`. Padrão: sem resumo.
 - **context** (string): Raciocínio de quais turnos o modelo vê: `all_turns` (padrão, todos os turnos anteriores devolvidos) ou `current_turn` (só o gerado depois da última mensagem do usuário).
 
@@ -100,9 +100,9 @@ Instruções de sistema que definem o comportamento do modelo (ex: "Responda sem
 
 ---
 ### temperature `float ou null` <sup class="sup-opcional">Opcional</sup>
-`S5`, `S5-br-sp` e `S5-nano` aceitam a mesma faixa de `temperature` do Sabiá 4, de `0` a `2`, inclusive. Na geração, os modelos S5 ignoram o valor enviado e usam `1` com raciocínio ativado ou `0.7` com raciocínio desativado (`reasoning={"effort": "none"}`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp` e `S5-nano` aceitam `temperature` de `0` a `2`. Na geração, usam `1` com raciocínio e `0.7` com o raciocínio desativado (`none`).
 
-Em outros modelos, como o Sabiá 4, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
+Em alguns modelos anteriores, o valor enviado controla a amostragem. O padrão é `0.7`. Valores mais altos tendem a gerar respostas mais variadas.
 
 O campo `response.temperature` informa a temperatura usada na geração, inclusive em Flex e nos eventos de streaming.
 
@@ -214,11 +214,11 @@ client = openai.OpenAI(
 )
 
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input="Qual é a capital do Brasil?",
 )
 
-print(response.output[0].content[0].text)
+print(response.output_text)
 ```
 </TabItem>
 <TabItem value="python2" label="Streaming">
@@ -231,7 +231,7 @@ client = openai.OpenAI(
 )
 
 stream = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input="Conte uma história sobre o Brasil.",
     stream=True,
 )
@@ -270,13 +270,13 @@ tools = [
 ]
 
 response = client.responses.create(
-    model="sabia-4",
+    model="S5.1",
     input="Qual o clima em São Paulo?",
     tools=tools,
 )
 
 # Verificar function_call
-tool_call = response.output[0]
+tool_call = next(item for item in response.output if item.type == "function_call")
 print(f"Função: {tool_call.name}")
 print(f"Argumentos: {tool_call.arguments}")
 print(f"call_id: {tool_call.call_id}")
@@ -288,7 +288,7 @@ curl -X POST https://chat.maritaca.ai/api/v1/responses \
   -H "Authorization: Bearer SUA_CHAVE_API" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sabia-4",
+    "model": "S5.1",
     "input": "Qual é a capital do Brasil?"
   }'
 ```

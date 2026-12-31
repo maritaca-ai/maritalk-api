@@ -24,7 +24,7 @@ This endpoint calls the model to generate responses based on specified inputs. B
 
 ---
 ### model `string` <sup class="sup-obrigatorio">Required</sup>
-Default is `sabia-4`. The model that will generate the response.
+ID of the model that will generate the response, such as `S5.1`, `S5.1-br-sp`, or `S5-nano`.
 
 ---
 ### messages `array` <sup class="sup-obrigatorio">Required</sup>
@@ -67,15 +67,9 @@ Messages sent to the model. A list of messages is expected, each with "role" (ro
 ---
 
 ### reasoning_effort `string or null` <sup class="sup-opcional">Optional</sup>
-Controls the reasoning level for **S5**. When omitted, it defaults to **`xhigh`**.
+`S5.1` and `S5.1-br-sp` accept `none`, `low`, and `xhigh`. Use `none` to disable reasoning. The API defaults to `xhigh`. Use `low` for faster answers and `xhigh` for multi-step tasks. Omitting the parameter or sending `null` selects the default. Other values return HTTP 400.
 
-| Supplied value | Effective level in S5 |
-|---|---|
-| `none` | Reasoning disabled |
-| `minimal` or `low` | `low` |
-| `medium` | `medium` |
-| `high` or `xhigh` | `xhigh` |
-| Omitted or `null` | `xhigh` (default) |
+For `S5`, `S5-br-sp`, and `S5-nano`, see the [model details](/en/models).
 
 ---
 ### frequency_penalty `float or null` <sup class="sup-opcional">Optional</sup>
@@ -83,7 +77,7 @@ Default is `0`. Range is from -2.0 to 2.0. Positive values penalize tokens based
 
 ---
 ### max_tokens `int or null` <sup class="sup-opcional">Optional</sup>
-Sets an upper limit on the number of tokens generated in the response, controlling the cost for the text generated via the API.
+Sets the maximum number of output tokens per response. You can also use `max_completion_tokens`. `S5.1` and `S5.1-br-sp` allow up to **131,072** tokens, including reasoning and the final answer. The input and the requested output limit must fit within the 1,000,000-token context window. S5 still allows up to 65,536 output tokens.
 
 ---
 ### n `int or null` <sup class="sup-opcional">Optional</sup>
@@ -108,9 +102,9 @@ Options to control streaming behavior, used only if stream=True. Available optio
 
 ---
 ### temperature `float or null` <sup class="sup-opcional">Optional</sup>
-Like Sabiá 4, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`, inclusive. When generating a response, S5 models ignore the supplied value and use `1` with reasoning enabled or `0.7` with reasoning disabled (`reasoning_effort="none"`).
+`S5.1`, `S5.1-br-sp`, `S5`, `S5-br-sp`, and `S5-nano` accept `temperature` values from `0` to `2`. They use `1` for generation with reasoning enabled and `0.7` with reasoning disabled (`none`).
 
-Other models, such as Sabiá 4, use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
+Some earlier models use the supplied temperature for sampling. The default is `0.7`. Higher values tend to produce more varied responses.
 
 Chat Completions omits `temperature` from responses, streaming chunks, and Batch output. Flex requests follow the same response format.
 
@@ -166,7 +160,7 @@ client = openai.OpenAI(
 
 
 completion = client.chat.completions.create(
-  model="sabia-4",
+  model="S5.1",
   messages= [
     {
       "role": "system",
@@ -190,7 +184,7 @@ python import openai
 client = openai.OpenAI( api_key=maritaca_key, base_url="https://chat.maritaca.ai/api", )
 
 completion = client.chat.completions.create(
-  model="sabia-4", 
+  model="S5.1",
   messages= 
   [ 
     { "role": "system", "content": "You are a travel assistant specialized in providing information on tourist destinations, hotels, restaurants, and local activities." }, 
@@ -232,7 +226,7 @@ functions = [
 
 # Define the conversation and use of function_call
 completion = client.chat.completions.create(
-    model="sabia-4",
+    model="S5.1",
     messages=[
         {
           "role": "system",
@@ -268,7 +262,7 @@ headers = {
 
 # Request body
 data = {
-    "model": "sabia-4",
+    "model": "S5.1",
     "messages": [
         {
             "role": "system",

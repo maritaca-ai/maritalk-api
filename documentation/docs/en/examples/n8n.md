@@ -29,8 +29,8 @@ n8n credential.
 Add **OpenAI Chat Model** to the chain or agent's **Chat Model** slot and set:
 
 - **Credential:** `Maritaca AI`.
-- **Model:** select **ID** mode and enter `sabia-4` or
-  `sabia-4-thinking`.
+- **Model:** select **ID** mode and enter `S5-nano` or
+  `S5.1`.
 - **Use Responses API:** disabled.
 
 Disabling **Use Responses API** makes the sub-node use Chat Completions, which
@@ -81,16 +81,17 @@ For a direct request, configure an **HTTP Request** node:
 
 ```json
 {
-  "model": "sabia-4",
+  "model": "S5-nano",
   "messages": [
     {
       "role": "user",
       "content": "What is 25 + 27? Include 52 in the answer."
     }
   ],
+  "reasoning_effort": "none",
   "max_tokens": 100
 }
 ```
 
-To use the reasoning model, only change `model` to `sabia-4-thinking`. Do not
+To use S5.1, set `model` to `S5.1`. Do not
 put the API key directly in the workflow JSON.

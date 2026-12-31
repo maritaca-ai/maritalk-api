@@ -13,7 +13,7 @@ const pathMap = {
   '/pt/ferramentas': '/en/tools',
   '/pt/structured-outputs': '/en/structured-outputs',
   '/pt/api/batch-api': '/en/api/batch-api',
-  '/pt/embeddings+Sabia-4+RAG': '/en/embeddings+Sabia-4+RAG',
+  '/pt/embeddings-rag': '/en/embeddings-rag',
   '/pt/biblioteca': '/en/library',
   '/pt/casos-de-uso': '/en/use-cases',
   '/pt/glossario': '/en/glossary',
